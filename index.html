@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>حارس السكريات والمهام | Sugar Guard & To-Do Pro</title>
+    <title>حارس السكريات والمهام Pro | Sugar Guard & To-Do Pro</title>
 
     <!-- Google Fonts: Cairo -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,18 +21,13 @@
                         sans: ['Cairo', 'sans-serif'],
                     },
                     animation: {
-                        'pulse-slow': 'pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'pulse-slow': 'pulse 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
                         'sos-pulse': 'sosPulse 2s infinite',
-                        'breathe': 'breathe 8s ease-in-out infinite',
                     },
                     keyframes: {
                         sosPulse: {
-                            '0%, 100%': { boxShadow: '0 0 0 0 rgba(244, 63, 94, 0.55)' },
-                            '50%': { boxShadow: '0 0 0 14px rgba(244, 63, 94, 0)' },
-                        },
-                        breathe: {
-                            '0%, 100%': { transform: 'scale(1)', opacity: '0.6' },
-                            '50%': { transform: 'scale(1.18)', opacity: '1' },
+                            '0%, 100%': { boxShadow: '0 0 0 0 rgba(225, 29, 72, 0.55)' },
+                            '50%': { boxShadow: '0 0 0 14px rgba(225, 29, 72, 0)' },
                         }
                     }
                 }
@@ -51,7 +46,7 @@
         ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.45); }
 
         .glass {
-            background: rgba(15, 23, 42, 0.72);
+            background: rgba(15, 23, 42, 0.78);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
         }
@@ -71,55 +66,56 @@
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen pb-24 md:pb-10 selection:bg-emerald-500/30">
 
-    <!-- Background Glows -->
+    <!-- Ambient Background Glows -->
     <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
         <div class="absolute -top-40 -right-32 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl"></div>
-        <div class="absolute top-1/3 -left-32 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
-        <div class="absolute -bottom-40 right-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -left-32 w-96 h-96 bg-indigo-500/15 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-40 right-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl"></div>
     </div>
 
-    <!-- Toast Container -->
-    <div id="toast-container" class="fixed top-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 z-[70] flex flex-col gap-2.5 pointer-events-none"></div>
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="fixed top-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 z-[80] flex flex-col gap-2.5 pointer-events-none"></div>
 
     <!-- ========================================== -->
-    <!-- TOP BAR                                    -->
+    <!-- HEADER & DESKTOP NAVIGATION                -->
     <!-- ========================================== -->
     <header class="sticky top-0 z-40 glass border-b border-slate-800/80">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2.5">
             <!-- Brand -->
             <div class="flex items-center gap-2.5 min-w-0">
                 <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/25 shrink-0">
                     <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.5l2 2 3.5-4"/></svg>
                 </div>
                 <div class="truncate">
-                    <h1 class="text-base sm:text-lg font-black tracking-tight bg-gradient-to-l from-emerald-400 to-teal-300 bg-clip-text text-transparent truncate">
-                        حارس السكريات والمهام
+                    <h1 class="text-sm sm:text-lg font-black tracking-tight bg-gradient-to-l from-emerald-400 to-teal-300 bg-clip-text text-transparent truncate">
+                        حارس السكريات والمهام Pro
                     </h1>
-                    <p class="text-[11px] text-slate-400 font-semibold hidden sm:block">Sugar Guard & To-Do Pro</p>
+                    <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold text-slate-400">
+                        <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        <span id="sync-status-text">محلي فقط</span>
+                    </div>
                 </div>
             </div>
 
-            <!-- Right Controls: XP Pill + Sync/Google Auth -->
+            <!-- Right Controls: XP Pill + Google Sign-In -->
             <div class="flex items-center gap-2 shrink-0">
-                <!-- Live XP / Level Pill -->
-                <button onclick="switchView('achievements')" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-500/15 border border-purple-500/30 hover:bg-purple-500/25 transition-all">
+                <button onclick="switchView('achievements')" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 hover:bg-amber-500/25 transition-all">
                     <span class="text-sm">🏆</span>
                     <div class="text-right leading-tight">
-                        <div class="text-[11px] font-black text-amber-400" id="header-level">مستوى 1</div>
-                        <div class="text-[10px] font-bold text-purple-300" id="header-xp">0 XP</div>
+                        <div class="text-[10px] sm:text-[11px] font-black text-amber-400" id="header-level">مستوى 1</div>
+                        <div class="text-[9px] sm:text-[10px] font-bold text-amber-200/80" id="header-xp">0 XP</div>
                     </div>
                 </button>
 
-                <!-- Google Sign-In / Sync Button -->
-                <button id="auth-btn" onclick="handleAuthClick()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold transition-all">
-                    <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-                    <span id="auth-btn-text" class="hidden sm:inline">حفظ محلي (دخول جوجل)</span>
-                    <span id="auth-btn-text-mobile" class="sm:hidden">دخول</span>
+                <button id="header-auth-btn" onclick="handleAuthAction()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-extrabold transition-all">
+                    <img id="header-user-avatar" src="" alt="" class="hidden w-5 h-5 rounded-full object-cover">
+                    <span id="header-auth-icon">🔐</span>
+                    <span id="header-auth-label" class="hidden sm:inline">دخول بجوجل</span>
                 </button>
             </div>
         </div>
 
-        <!-- Desktop Navigation Tabs -->
+        <!-- Desktop Top Pill Tabs -->
         <nav class="hidden md:block border-t border-slate-800/60">
             <div class="max-w-5xl mx-auto px-4 flex items-center gap-2 py-2">
                 <button onclick="switchView('sugar')" data-nav="sugar" class="nav-tab flex-1 py-2 px-4 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2 transition-all">
@@ -130,30 +126,30 @@
                     <span id="nav-todo-badge" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-rose-500 text-white">0</span>
                 </button>
                 <button onclick="switchView('achievements')" data-nav="achievements" class="nav-tab flex-1 py-2 px-4 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2 transition-all">
-                    <span>🏆</span> الإنجازات والتحليلات
+                    <span>🏆</span> الإنجازات والمستويات
                 </button>
                 <button onclick="switchView('settings')" data-nav="settings" class="nav-tab flex-1 py-2 px-4 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2 transition-all">
-                    <span>⚙️</span> الإعدادات
+                    <span>⚙️</span> الإعدادات والمزامنة
                 </button>
             </div>
         </nav>
     </header>
 
     <!-- ========================================== -->
-    <!-- MAIN CONTENT CONTAINER                     -->
+    <!-- MAIN CONTENT                               -->
     <!-- ========================================== -->
     <main class="max-w-5xl mx-auto px-4 py-5">
 
         <!-- ====================================== -->
-        <!-- VIEW 1: SUGAR GUARD (حارس السكريات)    -->
+        <!-- SECTION 1: SUGAR GUARD (حارس السكريات) -->
         <!-- ====================================== -->
         <section id="view-sugar" class="view-section space-y-5">
 
-            <!-- Proactive Peak Craving Warning Banner (Dynamic) -->
+            <!-- Proactive Peak Weakness Warning Banner -->
             <div id="peak-warning-banner" class="hidden p-4 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center gap-3">
                 <span class="text-2xl shrink-0">⚠️</span>
                 <div class="text-xs sm:text-sm">
-                    <p class="font-extrabold text-amber-300">تنبيه ذكي لأوقات الضعف</p>
+                    <p class="font-extrabold text-amber-300">تنبيه ذكي لأكتر وقت بتضعف فيه</p>
                     <p id="peak-warning-text" class="text-slate-300 mt-0.5"></p>
                 </div>
             </div>
@@ -165,123 +161,144 @@
                         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
                         <h2 class="text-lg font-black">عداد الامتناع عن السكر</h2>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/20">
-                            أطول فترة: <span id="best-streak-text">0 يوم</span>
-                        </span>
-                        <button onclick="openEditStartModal()" class="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold" title="تعديل تاريخ البداية">
-                            ✏️
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="quickToggleReminders()" id="sugar-reminder-pill" class="text-[11px] font-extrabold px-3 py-1 rounded-full border transition-all">
+                            🔔 التنبيهات: متوقفة
+                        </button>
+                        <button onclick="openEditStartModal()" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition-all">
+                            ✏️ تعديل وقت البداية
                         </button>
                     </div>
                 </div>
 
-                <!-- 4-Box Live Timer -->
+                <!-- 4-Box Live Ticking Timer -->
                 <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center mb-5">
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3">
                         <div id="sg-days" class="text-2xl sm:text-4xl font-black text-emerald-400">0</div>
-                        <div class="text-[11px] font-bold text-slate-400 mt-1">يوم</div>
+                        <div class="text-[11px] font-bold text-slate-400 mt-1">الأيام</div>
                     </div>
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3">
                         <div id="sg-hours" class="text-2xl sm:text-4xl font-black text-slate-100">00</div>
-                        <div class="text-[11px] font-bold text-slate-400 mt-1">ساعة</div>
+                        <div class="text-[11px] font-bold text-slate-400 mt-1">الساعات</div>
                     </div>
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3">
                         <div id="sg-mins" class="text-2xl sm:text-4xl font-black text-slate-100">00</div>
-                        <div class="text-[11px] font-bold text-slate-400 mt-1">دقيقة</div>
+                        <div class="text-[11px] font-bold text-slate-400 mt-1">الدقايق</div>
                     </div>
                     <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3">
                         <div id="sg-secs" class="text-2xl sm:text-4xl font-black text-teal-400">00</div>
-                        <div class="text-[11px] font-bold text-slate-400 mt-1">ثانية</div>
+                        <div class="text-[11px] font-bold text-slate-400 mt-1">الثواني</div>
                     </div>
                 </div>
 
-                <!-- Calories & Money Saved Live Cards -->
+                <!-- Live Calories & Money Saved Cards -->
                 <div class="grid grid-cols-2 gap-3 mb-5">
-                    <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between">
+                    <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between">
                         <div>
                             <p class="text-[11px] font-bold text-emerald-300/80">سعرات وفّرتها</p>
                             <p id="sg-kcal-saved" class="text-xl sm:text-2xl font-black text-emerald-400 mt-0.5">0</p>
-                            <p class="text-[10px] text-slate-400">سعر حراري</p>
+                            <p class="text-[10px] text-slate-400">سعر حراري (kcal)</p>
                         </div>
                         <span class="text-2xl sm:text-3xl">🔥</span>
                     </div>
-                    <div class="p-3.5 rounded-2xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-between">
+                    <div class="p-3.5 rounded-2xl bg-teal-500/10 border border-teal-500/25 flex items-center justify-between">
                         <div>
                             <p class="text-[11px] font-bold text-teal-300/80">فلوس وفّرتها</p>
                             <p id="sg-money-saved" class="text-xl sm:text-2xl font-black text-teal-400 mt-0.5">0</p>
-                            <p class="text-[10px] text-slate-400">جنيه مصري</p>
+                            <p class="text-[10px] text-slate-400">جنيه مصري (ج.م)</p>
                         </div>
                         <span class="text-2xl sm:text-3xl">💰</span>
                     </div>
                 </div>
 
-                <!-- SOS & Relapse Actions -->
+                <!-- Prominent SOS & Relapse Actions -->
                 <div class="flex flex-col sm:flex-row gap-3">
-                    <button onclick="openSOSModal()" class="flex-1 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-rose-600 to-amber-500 hover:from-rose-500 hover:to-amber-400 text-white font-black text-sm sm:text-base animate-sos-pulse transition-all active:scale-95 flex items-center justify-center gap-2">
+                    <button onclick="openSOSModal()" class="flex-1 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-rose-600 to-red-500 hover:from-rose-500 hover:to-red-400 text-white font-black text-sm sm:text-base animate-sos-pulse transition-all active:scale-95 flex items-center justify-center gap-2">
                         <span>🚨</span>
-                        <span>طوارئ الرغبة (SOS) — نفسي في سكر!</span>
+                        <span>طوارئ! نفسي في سكر (SOS)</span>
                     </button>
                     <button onclick="openRelapseModal()" class="py-3.5 px-4 rounded-2xl bg-slate-900 hover:bg-rose-500/15 hover:text-rose-400 border border-slate-800 text-slate-400 font-bold text-xs sm:text-sm transition-all">
-                        لخبطت للأسف 😔
+                        انتكاسة / تصفير العداد 😔
                     </button>
                 </div>
             </div>
 
-            <!-- Daily Check-in Card (التأكيد اليومي) -->
+            <!-- Daily Check-in Card -->
             <div class="glass rounded-3xl border border-slate-800 p-5 sm:p-6">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <div>
                         <h3 class="text-base font-black flex items-center gap-2">
-                            <span>🌙</span> التأكيد اليومي (Daily Check-in)
+                            <span>🌙</span> تأكيد اليوم: عدّيت اليوم من غير سكر؟
                         </h3>
-                        <p class="text-xs text-slate-400 mt-0.5">وثّق يومك عشان الـ Streak يفضل حقيقي وتكسب XP</p>
+                        <p class="text-xs text-slate-400 mt-0.5">ضغطة واحدة كل يوم توثّق التزامك وتكسبك +50 XP</p>
                     </div>
                     <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/25 text-xs font-extrabold">
                         سلسلة موثقة: <span id="checkin-streak">0</span> يوم 🔥
                     </span>
                 </div>
 
-                <!-- Interactive Prompt for Today -->
-                <div id="daily-checkin-box" class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 mb-4">
-                    <!-- Rendered dynamically -->
+                <div id="daily-checkin-box" class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 mb-4"></div>
+
+                <!-- 7-Day Visual History Strip -->
+                <div id="seven-day-strip" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
+            </div>
+
+            <!-- Craving Tracker & Smart Weakness Analyzer Card -->
+            <div class="glass rounded-3xl border border-slate-800 p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-base font-black flex items-center gap-2">
+                            <span>🧠</span> محلل أوقات الضعف والرغبة (Craving Tracker)
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-0.5">بيسجل أوقات الـ SOS ويكتشف أكتر ساعة بتضعف فيها تلقائياً</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/25 text-xs font-extrabold">
+                        انتصارات SOS: <span id="craving-wins-count">0</span>
+                    </span>
                 </div>
 
-                <!-- Last 7 Days Visual Strip -->
-                <div id="seven-day-strip" class="grid grid-cols-7 gap-1.5 sm:gap-2">
-                    <!-- Rendered dynamically -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                    <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800">
+                        <p class="text-[11px] font-bold text-slate-400">أكتر ساعة بتضعف فيها</p>
+                        <p id="sugar-peak-hour" class="text-lg font-black text-amber-400 mt-1">غير محدد بعد</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800">
+                        <p class="text-[11px] font-bold text-slate-400">التنبيه الاستباقي الذكي</p>
+                        <p id="sugar-proactive-info" class="text-xs font-bold text-slate-300 mt-1.5">هيشتغل تلقائياً قبل ساعة الضعف بـ 30 دقيقة</p>
+                    </div>
                 </div>
+
+                <div id="cravings-recent-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
             </div>
 
         </section>
 
         <!-- ====================================== -->
-        <!-- VIEW 2: TO-DO WITH DEADLINES (المهام)  -->
+        <!-- SECTION 2: TO-DO WITH DEADLINES        -->
         <!-- ====================================== -->
         <section id="view-todo" class="view-section hidden space-y-5">
 
-            <!-- Top Action Bar -->
+            <!-- Header & Add Button -->
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h2 class="text-xl font-black flex items-center gap-2">
-                        <span>📝</span> قائمة المهام بـ Deadline
+                        <span>📝</span> المهام بـ Deadline
                     </h2>
-                    <p class="text-xs text-slate-400">خلص قبل الميعاد واكسب +40 XP (و +60 XP لمهمة اليوم الأهم)</p>
+                    <p class="text-xs text-slate-400">إنجاز في الميعاد: <strong class="text-indigo-400">+30 XP</strong> • مهمة اليوم الأهم: <strong class="text-amber-400">+50 XP</strong> • تأخير: <strong class="text-rose-400">-15 XP</strong></p>
                 </div>
-                <button onclick="openTaskModal()" class="py-2.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition-all active:scale-95 flex items-center gap-2">
+                <button onclick="openTaskModal()" class="py-2.5 px-5 rounded-2xl bg-gradient-to-r from-indigo-500 to-violet-600 hover:from-indigo-400 hover:to-violet-500 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/25 transition-all active:scale-95 flex items-center gap-2">
                     <span>+</span> مهمة جديدة
                 </button>
             </div>
 
-            <!-- Top Priority Pinned Slot (مهمة اليوم الأهم) -->
-            <div id="top-priority-container" class="hidden">
-                <!-- Rendered dynamically -->
-            </div>
+            <!-- Pinned Top Priority Spotlight -->
+            <div id="top-priority-container" class="hidden"></div>
 
-            <!-- Search & Filters -->
+            <!-- Filter Bar & Search -->
             <div class="glass rounded-2xl border border-slate-800 p-3.5 space-y-3">
                 <div class="flex flex-col sm:flex-row gap-2.5">
-                    <input type="text" id="todo-search" oninput="renderTasks()" placeholder="🔍 ابحث في مهامك..." class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-sm font-semibold focus:outline-none focus:border-emerald-500">
-                    <select id="todo-cat-filter" onchange="renderTasks()" class="bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-sm font-bold focus:outline-none focus:border-emerald-500">
+                    <input type="text" id="todo-search" oninput="renderTasks()" placeholder="🔍 ابحث في مهامك..." class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-sm font-semibold focus:outline-none focus:border-indigo-500">
+                    <select id="todo-cat-filter" onchange="renderTasks()" class="bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-sm font-bold focus:outline-none focus:border-indigo-500">
                         <option value="all">كل التصنيفات</option>
                         <option value="دراسة">📚 دراسة</option>
                         <option value="شغل">💼 شغل</option>
@@ -290,48 +307,67 @@
                     </select>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="setTaskFilter('all')" data-tfilter="all" class="tfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all">الكل</button>
-                    <button onclick="setTaskFilter('pending')" data-tfilter="pending" class="tfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all">قيد التنفيذ</button>
-                    <button onclick="setTaskFilter('overdue')" data-tfilter="overdue" class="tfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all">متأخرة 🔥</button>
-                    <button onclick="setTaskFilter('completed')" data-tfilter="completed" class="tfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all">مكتملة ✅</button>
+                    <button onclick="setTaskFilter('all')" data-tfilter="all" class="tfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all">الكل (<span id="cnt-all">0</span>)</button>
+                    <button onclick="setTaskFilter('active')" data-tfilter="active" class="tfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all">النشطة (<span id="cnt-active">0</span>)</button>
+                    <button onclick="setTaskFilter('overdue')" data-tfilter="overdue" class="tfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all">المتأخرة 🔥 (<span id="cnt-overdue">0</span>)</button>
+                    <button onclick="setTaskFilter('completed')" data-tfilter="completed" class="tfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all">المكتملة ✅ (<span id="cnt-completed">0</span>)</button>
                 </div>
             </div>
 
             <!-- Tasks List -->
-            <div id="tasks-list" class="space-y-3">
-                <!-- Rendered dynamically -->
-            </div>
+            <div id="tasks-list" class="space-y-3"></div>
 
         </section>
 
         <!-- ====================================== -->
-        <!-- VIEW 3: ACHIEVEMENTS & ANALYTICS       -->
+        <!-- SECTION 3: ACHIEVEMENTS & LEVELS       -->
         <!-- ====================================== -->
         <section id="view-achievements" class="view-section hidden space-y-5">
 
-            <!-- XP & Level Hero Card -->
-            <div class="glass rounded-3xl border border-purple-500/30 p-5 sm:p-6 bg-gradient-to-br from-purple-950/40 to-slate-900/80">
+            <!-- Level & XP Hero Card -->
+            <div class="glass rounded-3xl border border-amber-500/30 p-5 sm:p-6 bg-gradient-to-br from-amber-950/30 via-slate-900/90 to-indigo-950/30">
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
                     <div class="flex items-center gap-3.5">
-                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-purple-600 flex items-center justify-center text-3xl shadow-lg shadow-purple-500/25">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-3xl shadow-lg shadow-amber-500/25">
                             👑
                         </div>
                         <div>
                             <div class="flex items-center gap-2">
                                 <span id="ach-level-num" class="text-xl font-black text-amber-400">المستوى 1</span>
-                                <span id="ach-level-title" class="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 text-xs font-extrabold">بداية الطريق</span>
+                                <span id="ach-level-title" class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-xs font-extrabold">مبتدئ</span>
                             </div>
                             <p class="text-xs text-slate-400 mt-1">مجموع النقط: <strong id="ach-total-xp" class="text-slate-100">0 XP</strong></p>
                         </div>
                     </div>
-                    <div class="text-left">
-                        <p id="ach-next-level-text" class="text-xs font-bold text-purple-300">باقي 200 XP للمستوى الجاي</p>
-                    </div>
+                    <p id="ach-next-level-text" class="text-xs font-bold text-amber-300">باقي 200 XP للمستوى 2</p>
                 </div>
 
-                <!-- XP Progress Bar -->
                 <div class="w-full h-3.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
-                    <div id="ach-xp-bar" class="h-full bg-gradient-to-l from-amber-400 via-purple-500 to-indigo-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    <div id="ach-xp-bar" class="h-full bg-gradient-to-l from-amber-400 via-orange-400 to-yellow-300 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Stats Overview Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="glass rounded-2xl border border-slate-800 p-4 text-center">
+                    <div class="text-xl mb-1">🔥</div>
+                    <div id="stat-best-streak" class="text-lg sm:text-xl font-black text-emerald-400">0 يوم</div>
+                    <div class="text-[11px] font-bold text-slate-400 mt-0.5">أطول سلسلة نظيفة</div>
+                </div>
+                <div class="glass rounded-2xl border border-slate-800 p-4 text-center">
+                    <div class="text-xl mb-1">⚡</div>
+                    <div id="stat-ontime-tasks" class="text-lg sm:text-xl font-black text-indigo-400">0</div>
+                    <div class="text-[11px] font-bold text-slate-400 mt-0.5">مهام منجزة في ميعادها</div>
+                </div>
+                <div class="glass rounded-2xl border border-slate-800 p-4 text-center">
+                    <div class="text-xl mb-1">🛡️</div>
+                    <div id="stat-sos-wins" class="text-lg sm:text-xl font-black text-rose-400">0</div>
+                    <div class="text-[11px] font-bold text-slate-400 mt-0.5">انتصارات طوارئ SOS</div>
+                </div>
+                <div class="glass rounded-2xl border border-slate-800 p-4 text-center">
+                    <div class="text-xl mb-1">💰</div>
+                    <div id="stat-total-saved" class="text-lg sm:text-xl font-black text-teal-400">0 ج.م</div>
+                    <div class="text-[11px] font-bold text-slate-400 mt-0.5">إجمالي التوفير</div>
                 </div>
             </div>
 
@@ -339,131 +375,97 @@
             <div class="glass rounded-3xl border border-slate-800 p-5 sm:p-6">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="text-base font-black flex items-center gap-2">
-                        <span>🏅</span> الأوسمة والإنجازات
+                        <span>🏅</span> الأوسمة (8 إنجازات)
                     </h3>
                     <span id="badges-count" class="text-xs font-extrabold text-amber-400">0 / 8</span>
                 </div>
-                <div id="badges-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <!-- Rendered dynamically -->
-                </div>
-            </div>
-
-            <!-- Craving Insights Dashboard -->
-            <div class="glass rounded-3xl border border-slate-800 p-5 sm:p-6">
-                <h3 class="text-base font-black flex items-center gap-2 mb-4">
-                    <span>📊</span> تحليلات أوقات الضعف (Craving Insights)
-                </h3>
-                <div class="grid grid-cols-2 gap-3 mb-5">
-                    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
-                        <p class="text-xs text-slate-400 font-bold">مرات التغلب على الرغبة</p>
-                        <p id="insight-survived" class="text-2xl font-black text-emerald-400 mt-1">0</p>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800">
-                        <p class="text-xs text-slate-400 font-bold">أكتر ساعة بتضعف فيها</p>
-                        <p id="insight-peak-hour" class="text-xl font-black text-amber-400 mt-1">غير محدد بعد</p>
-                    </div>
-                </div>
-
-                <h4 class="text-xs font-extrabold text-slate-400 mb-3">أسباب الرغبة في السكر:</h4>
-                <div id="craving-reasons-chart" class="space-y-2.5">
-                    <!-- Rendered dynamically -->
-                </div>
-            </div>
-
-            <!-- Recent XP Activity Log -->
-            <div class="glass rounded-3xl border border-slate-800 p-5 sm:p-6">
-                <h3 class="text-base font-black flex items-center gap-2 mb-3">
-                    <span>⚡</span> آخر نشاط النقط (XP Log)
-                </h3>
-                <div id="xp-log-list" class="space-y-2 max-h-60 overflow-y-auto">
-                    <!-- Rendered dynamically -->
-                </div>
+                <div id="badges-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
             </div>
 
         </section>
 
         <!-- ====================================== -->
-        <!-- VIEW 4: SETTINGS & BACKUP              -->
+        <!-- SECTION 4: SETTINGS & SYNC             -->
         <!-- ====================================== -->
         <section id="view-settings" class="view-section hidden space-y-5">
 
-            <!-- Cloud Sync Card -->
+            <!-- Cloud Sync & Google Account Card -->
             <div class="glass rounded-3xl border border-slate-800 p-5 sm:p-6">
-                <h3 class="text-base font-black flex items-center gap-2 mb-2">
-                    <span>☁️</span> المزامنة السحابية (Firebase)
-                </h3>
-                <p id="settings-sync-status" class="text-xs text-slate-400 mb-4">البيانات محفوظة محلياً على جهازك. سجّل دخول بجوجل عشان تفتح نفس البيانات من الموبايل والكمبيوتر.</p>
-                <div class="flex flex-wrap gap-2.5">
-                    <button id="settings-google-btn" onclick="handleAuthClick()" class="py-2.5 px-5 rounded-xl bg-white text-slate-900 hover:bg-slate-200 font-extrabold text-xs sm:text-sm transition-all flex items-center gap-2">
-                        <span>🔐</span> <span id="settings-google-btn-text">تسجيل الدخول بجوجل</span>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <h3 class="text-base font-black flex items-center gap-2">
+                        <span>☁️</span> المزامنة السحابية وحساب جوجل
+                    </h3>
+                    <span id="settings-sync-badge" class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 text-[11px] font-extrabold">محلي فقط</span>
+                </div>
+
+                <!-- Signed-out View -->
+                <div id="auth-signed-out-box" class="space-y-3">
+                    <p class="text-xs text-slate-400 leading-relaxed">سجّل دخول بحساب جوجل عشان بياناتك تتزامن لحظياً بين الموبايل والكمبيوتر، ومتضيعش أبداً.</p>
+                    <button onclick="signInWithGoogle()" class="py-2.5 px-5 rounded-xl bg-white text-slate-900 hover:bg-slate-200 font-extrabold text-xs sm:text-sm transition-all flex items-center gap-2 shadow-lg">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.8-.4-2.8s.2-2 .4-2.8L1.6 6.4C.6 8.1 0 10 0 12s.6 3.9 1.6 5.6l3.7-2.8z"/><path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5L1.6 16.1C3.5 19.9 7.4 23 12 23z"/></svg>
+                        <span>تسجيل الدخول بحساب جوجل</span>
                     </button>
+                </div>
+
+                <!-- Signed-in Profile View -->
+                <div id="auth-signed-in-box" class="hidden space-y-4">
+                    <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-900/90 border border-slate-800">
+                        <img id="profile-photo" src="" alt="User" class="w-12 h-12 rounded-full border-2 border-emerald-500 object-cover">
+                        <div class="min-w-0 flex-1">
+                            <p id="profile-name" class="text-sm font-black text-slate-100 truncate"></p>
+                            <p id="profile-email" class="text-xs text-slate-400 truncate"></p>
+                            <p id="last-synced-label" class="text-[10px] text-emerald-400 font-bold mt-0.5">آخر مزامنة: الآن</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <button onclick="forceCloudSync()" class="py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs transition-all">
+                            🔄 مزامنة الآن
+                        </button>
+                        <button onclick="signOutGoogle()" class="py-2 px-4 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 border border-slate-700 text-slate-300 font-extrabold text-xs transition-all">
+                            تسجيل الخروج
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <!-- Sugar Guard Calculator & Sound Settings -->
+            <!-- Notifications & Sound Settings -->
             <div class="glass rounded-3xl border border-slate-800 p-5 sm:p-6 space-y-4">
                 <h3 class="text-base font-black flex items-center gap-2">
-                    <span>🧮</span> إعدادات حاسبة السكريات والصوت
+                    <span>🔔</span> التنبيهات والصوت
                 </h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-400 mb-1.5">متوسط سعرات الحلويات يومياً (kcal)</label>
-                        <input type="number" id="set-daily-kcal" min="0" step="10" onchange="saveCalculatorSettings()" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-emerald-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-400 mb-1.5">متوسط مصاريف الحلويات يومياً (ج.م)</label>
-                        <input type="number" id="set-daily-egp" min="0" step="5" onchange="saveCalculatorSettings()" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-emerald-500">
-                    </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="requestNotifPermission()" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border border-amber-500/30 text-xs font-extrabold">
+                        🔔 <span id="notif-perm-label">تفعيل إشعارات المتصفح</span>
+                    </button>
+                    <button onclick="testAlertAndSound()" class="px-3.5 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 text-xs font-extrabold">
+                        🔊 تجربة التنبيه والصوت
+                    </button>
                 </div>
 
                 <div class="flex items-center justify-between pt-3 border-t border-slate-800">
                     <div>
                         <p class="text-sm font-bold">صوت التنبيهات (Web Audio)</p>
-                        <p class="text-xs text-slate-400">تشغيل نغمة لطيفة عند التنبيهات والإنجازات</p>
+                        <p class="text-xs text-slate-400">تشغيل نغمة عند تنبيهات المهام والسكر</p>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <button onclick="playChime('normal')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold">تجربة 🔊</button>
-                        <label class="relative inline-flex items-center cursor-pointer">
-                            <input type="checkbox" id="set-sound-toggle" class="sr-only peer" onchange="toggleSoundSetting()">
-                            <div class="w-11 h-6 bg-slate-700 rounded-full peer peer-checked:after:-translate-x-full after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
-                        </label>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Smart Reminders Settings -->
-            <div class="glass rounded-3xl border border-slate-800 p-5 sm:p-6 space-y-4">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-base font-black flex items-center gap-2">
-                        <span>🔔</span> تنبيهات منع السكريات
-                    </h3>
                     <label class="relative inline-flex items-center cursor-pointer">
-                        <input type="checkbox" id="set-reminders-toggle" class="sr-only peer" onchange="toggleSugarReminders()">
+                        <input type="checkbox" id="set-sound-toggle" class="sr-only peer" onchange="toggleSoundSetting()">
                         <div class="w-11 h-6 bg-slate-700 rounded-full peer peer-checked:after:-translate-x-full after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
                     </label>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="requestNotifPermission()" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border border-amber-500/30 text-xs font-extrabold">
-                        🔔 <span id="notif-perm-label">تفعيل إشعارات المتصفح</span>
-                    </button>
-                    <button onclick="testSugarAlert()" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 text-xs font-extrabold">
-                        تجربة تنبيه السكر
-                    </button>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-400 mb-1.5">تنبيه دوري كل:</label>
+                <div class="pt-3 border-t border-slate-800">
+                    <label class="block text-xs font-bold text-slate-400 mb-1.5">تنبيه منع السكريات الدوري:</label>
                     <select id="set-reminder-interval" onchange="updateReminderInterval()" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-emerald-500">
+                        <option value="0">متوقف</option>
                         <option value="1">كل ساعة</option>
                         <option value="2">كل ساعتين</option>
                         <option value="3">كل 3 ساعات</option>
-                        <option value="4">كل 4 ساعات</option>
                     </select>
                 </div>
 
                 <div class="pt-3 border-t border-slate-800">
-                    <label class="block text-xs font-bold text-slate-400 mb-2">مواعيد يومية مخصصة (أوقات الضعف):</label>
+                    <label class="block text-xs font-bold text-slate-400 mb-2">مواعيد يومية مخصصة للتنبيه:</label>
                     <div class="flex gap-2 mb-3">
                         <input type="time" id="custom-time-input" class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-sm font-bold focus:outline-none focus:border-emerald-500">
                         <button onclick="addCustomTime()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs">+ إضافة</button>
@@ -472,20 +474,40 @@
                 </div>
             </div>
 
-            <!-- Fast JSON Backup -->
+            <!-- Sugar Savings Preferences -->
+            <div class="glass rounded-3xl border border-slate-800 p-5 sm:p-6 space-y-3">
+                <h3 class="text-base font-black flex items-center gap-2">
+                    <span>🧮</span> إعدادات التوفير اليومي للسكريات
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 mb-1.5">متوسط السعرات يومياً (kcal)</label>
+                        <input type="number" id="set-daily-kcal" min="0" step="10" onchange="saveSavingsSettings()" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 mb-1.5">متوسط المصاريف يومياً (ج.م)</label>
+                        <input type="number" id="set-daily-egp" min="0" step="5" onchange="saveSavingsSettings()" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Local Backup & Reset -->
             <div class="glass rounded-3xl border border-slate-800 p-5 sm:p-6">
                 <h3 class="text-base font-black flex items-center gap-2 mb-2">
-                    <span>💾</span> النسخ الاحتياطي السريع (JSON)
+                    <span>💾</span> النسخ الاحتياطي وإدارة البيانات
                 </h3>
-                <p class="text-xs text-slate-400 mb-4">احفظ نسخة من كل مهامك وسجلك على جهازك أو استرجعها في أي وقت بضغطة واحدة.</p>
-                <div class="flex flex-wrap gap-3">
+                <p class="text-xs text-slate-400 mb-4">احفظ نسخة JSON على جهازك أو استرجعها في أي وقت.</p>
+                <div class="flex flex-wrap gap-2.5">
                     <button onclick="exportJSON()" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm transition-all">
-                        ⬇️ تصدير نسخة احتياطية (Export)
+                        ⬇️ تصدير نسخة احتياطية (JSON)
                     </button>
                     <label class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-extrabold text-xs sm:text-sm transition-all cursor-pointer">
-                        ⬆️ استيراد نسخة (Import)
+                        ⬆️ استيراد نسخة احتياطية (JSON)
                         <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importJSON(event)">
                     </label>
+                    <button onclick="openResetModal()" class="py-2.5 px-4 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-400 font-extrabold text-xs sm:text-sm transition-all">
+                        🗑️ إعادة ضبط البيانات المحلية
+                    </button>
                 </div>
             </div>
 
@@ -494,7 +516,7 @@
     </main>
 
     <!-- ========================================== -->
-    <!-- MOBILE BOTTOM NAVIGATION BAR               -->
+    <!-- MOBILE FIXED BOTTOM NAVIGATION BAR         -->
     <!-- ========================================== -->
     <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 glass border-t border-slate-800/90 px-2 py-1.5">
         <div class="grid grid-cols-4 gap-1">
@@ -519,18 +541,17 @@
     </nav>
 
     <!-- ========================================== -->
-    <!-- MODAL 1: SOS 60s SURVIVAL & CRAVING LOG    -->
+    <!-- MODAL 1: SOS 60s SURVIVAL                  -->
     <!-- ========================================== -->
     <div id="sos-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
         <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
-            <button onclick="closeSOSModal(false)" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-rose-400 font-bold">✕</button>
+            <button onclick="closeSOSModal()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-rose-400 font-bold">✕</button>
 
-            <div class="text-center mb-4">
+            <div class="text-center mb-3">
                 <span class="inline-block px-3 py-1 rounded-full bg-rose-500/15 text-rose-400 text-xs font-extrabold mb-1.5">🚨 طوارئ مقاومة السكر</span>
                 <h3 class="text-lg font-black">60 ثانية وهتعدي يا بطل!</h3>
             </div>
 
-            <!-- Circular Progress Ring -->
             <div class="flex flex-col items-center my-4">
                 <div class="relative w-36 h-36 flex items-center justify-center">
                     <svg class="w-36 h-36" viewBox="0 0 120 120">
@@ -548,24 +569,19 @@
                 </p>
             </div>
 
-            <!-- Craving Reason Selector -->
             <div class="mb-5">
                 <p class="text-xs font-bold text-slate-400 mb-2">إيه السبب اللي خلاك تشتهي سكر دلوقتي؟</p>
-                <div id="sos-reasons-group" class="flex flex-wrap gap-2">
-                    <!-- Rendered dynamically -->
-                </div>
+                <div id="sos-reasons-group" class="flex flex-wrap gap-2"></div>
             </div>
 
-            <div class="flex gap-2.5">
-                <button id="sos-survive-btn" onclick="completeSOS(true)" class="flex-1 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm transition-all">
-                    عدّيت الرغبة بنجاح! 💪 (+25 XP)
-                </button>
-            </div>
+            <button onclick="completeSOS()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm transition-all">
+                عدّيتها بنجاح! 💪 (+15 XP)
+            </button>
         </div>
     </div>
 
     <!-- ========================================== -->
-    <!-- MODAL 2: ADD / EDIT TASK MODAL             -->
+    <!-- MODAL 2: ADD / EDIT TASK                   -->
     <!-- ========================================== -->
     <div id="task-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
         <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
@@ -577,13 +593,13 @@
 
                 <div>
                     <label class="block text-xs font-bold text-slate-400 mb-1">عنوان المهمة</label>
-                    <input type="text" id="tm-title" required placeholder="مثال: تسليم مشروع التخرج، مذاكرة شابتر 4..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-emerald-500">
+                    <input type="text" id="tm-title" required placeholder="مثال: تسليم المشروع، مذاكرة محاضرة..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-indigo-500">
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-400 mb-1">التصنيف</label>
-                        <select id="tm-category" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:border-emerald-500">
+                        <select id="tm-category" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold focus:outline-none focus:border-indigo-500">
                             <option value="دراسة">📚 دراسة</option>
                             <option value="شغل">💼 شغل</option>
                             <option value="شخصي">👤 شخصي</option>
@@ -591,8 +607,16 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-400 mb-1">الموعد النهائي (Deadline)</label>
-                        <input type="datetime-local" id="tm-deadline" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold focus:outline-none focus:border-emerald-500">
+                        <label class="block text-xs font-bold text-slate-400 mb-1">الأولوية</label>
+                        <select id="tm-priority" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold focus:outline-none focus:border-indigo-500">
+                            <option value="عالية">🔴 عالية</option>
+                            <option value="متوسطة" selected>🟡 متوسطة</option>
+                            <option value="عادية">🟢 عادية</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 mb-1">الـ Deadline</label>
+                        <input type="datetime-local" id="tm-deadline" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2.5 text-xs font-bold focus:outline-none focus:border-indigo-500">
                     </div>
                 </div>
 
@@ -600,30 +624,29 @@
                 <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800">
                     <p class="text-xs font-extrabold text-slate-300 mb-2">🔔 تنبيهات متعددة المراحل:</p>
                     <div class="grid grid-cols-2 gap-2 text-xs font-bold">
-                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="tm-alert-24h" class="accent-emerald-500 w-4 h-4"> قبلها بيوم (24 ساعة)</label>
-                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="tm-alert-1h" checked class="accent-emerald-500 w-4 h-4"> قبلها بساعة</label>
-                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="tm-alert-15m" checked class="accent-emerald-500 w-4 h-4"> قبلها بـ 15 دقيقة</label>
-                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="tm-alert-0m" checked class="accent-emerald-500 w-4 h-4"> عند الميعاد تماماً</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="tm-alert-24h" class="accent-indigo-500 w-4 h-4"> قبل بيوم</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="tm-alert-1h" checked class="accent-indigo-500 w-4 h-4"> قبل بساعة</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="tm-alert-15m" checked class="accent-indigo-500 w-4 h-4"> قبل 15 دقيقة</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="tm-alert-0m" checked class="accent-indigo-500 w-4 h-4"> عند انتهاء الوقت</label>
                     </div>
                 </div>
 
-                <!-- Dynamic Subtasks Builder -->
+                <!-- Subtasks Builder -->
                 <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800">
                     <p class="text-xs font-extrabold text-slate-300 mb-2">🪜 خطوات فرعية (Subtasks):</p>
                     <div class="flex gap-2 mb-2.5">
-                        <input type="text" id="tm-subtask-input" placeholder="اكتب خطوة واضغط إضافة..." class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-emerald-500" onkeydown="if(event.key==='Enter'){event.preventDefault();addDraftSubtask();}">
-                        <button type="button" onclick="addDraftSubtask()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-emerald-600 text-xs font-extrabold transition-all">+ خطوة</button>
+                        <input type="text" id="tm-subtask-input" placeholder="اكتب خطوة واضغط إضافة..." class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-indigo-500" onkeydown="if(event.key==='Enter'){event.preventDefault();addDraftSubtask();}">
+                        <button type="button" onclick="addDraftSubtask()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-indigo-600 text-xs font-extrabold transition-all">+ خطوة</button>
                     </div>
                     <div id="tm-subtasks-list" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
                 </div>
 
-                <!-- Pin as Top Priority -->
                 <label class="flex items-center gap-2.5 p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 cursor-pointer">
                     <input type="checkbox" id="tm-top-priority" class="accent-amber-500 w-4 h-4">
-                    <span class="text-xs font-extrabold text-amber-300">⭐ تثبيت كـ "مهمة اليوم الأهم" (+60 XP عند الإنجاز)</span>
+                    <span class="text-xs font-extrabold text-amber-300">⭐ تثبيت كـ "مهمة اليوم الأهم" (+50 XP)</span>
                 </label>
 
-                <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-black text-sm shadow-lg shadow-emerald-500/20">
+                <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-violet-600 hover:from-indigo-400 hover:to-violet-500 text-white font-black text-sm shadow-lg shadow-indigo-500/25">
                     حفظ المهمة ✅
                 </button>
             </form>
@@ -631,13 +654,13 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- MODAL 3: RELAPSE / EDIT START DATE         -->
+    <!-- MODAL 3: RELAPSE / EDIT START / RESET      -->
     <!-- ========================================== -->
     <div id="relapse-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
         <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl">
             <div class="text-4xl mb-2">😔</div>
-            <h3 class="text-lg font-black mb-2">لخبطت وأكلت سكر؟</h3>
-            <p class="text-xs text-slate-400 mb-5 leading-relaxed">ولا يهمك يا بطل! المهم إنك متستسلمش. هنصفر العداد دلوقتي ونبدأ صفحة جديدة، وهنحتفظ بأطول فترة حققتها.</p>
+            <h3 class="text-lg font-black mb-2">انتكاسة وتصفير العداد؟</h3>
+            <p class="text-xs text-slate-400 mb-5 leading-relaxed">ولا يهمك يا بطل! المهم إنك تكمل. هنصفر العداد دلوقتي ونحتفظ بأطول سلسلة حققتها.</p>
             <div class="flex gap-2.5">
                 <button onclick="confirmRelapse()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-xs">أيوة، ابدأ من جديد</button>
                 <button onclick="closeModal('relapse-modal')" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-extrabold text-xs">لأ، لسه صامد</button>
@@ -647,7 +670,7 @@
 
     <div id="edit-start-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
         <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl">
-            <h3 class="text-base font-black mb-3">📅 تعديل تاريخ بداية منع السكر</h3>
+            <h3 class="text-base font-black mb-3">📅 تعديل وقت بداية منع السكر</h3>
             <input type="datetime-local" id="edit-start-input" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-sm font-bold mb-4 focus:outline-none focus:border-emerald-500">
             <div class="flex gap-2.5">
                 <button onclick="saveStartDate()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs">حفظ</button>
@@ -656,57 +679,85 @@
         </div>
     </div>
 
+    <div id="reset-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl">
+            <div class="text-4xl mb-2">⚠️</div>
+            <h3 class="text-lg font-black mb-2 text-rose-400">إعادة ضبط البيانات المحلية؟</h3>
+            <p class="text-xs text-slate-400 mb-5 leading-relaxed">هيمسح كل المهام والعدادات المحفوظة حالياً ويبدأ من الصفر. يفضل تاخد نسخة احتياطية JSON الأول.</p>
+            <div class="flex gap-2.5">
+                <button onclick="confirmLocalReset()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-xs">أيوة، امسح وابدأ من جديد</button>
+                <button onclick="closeModal('reset-modal')" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-extrabold text-xs">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
     <!-- ========================================== -->
-    <!-- APPLICATION LOGIC (ES MODULE + FIREBASE)   -->
+    <!-- APPLICATION LOGIC (FIREBASE v10.12.2)      -->
     <!-- ========================================== -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, signInWithCustomToken, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         // ==========================================
-        // 1. CONSTANTS & DEFAULT STATE
+        // 1. HARDCODED FIREBASE CONFIGURATION
         // ==========================================
-        const LOCAL_KEY = 'sugar_guard_todo_pro_v2';
-        const CRAVING_REASONS = ['سهر', 'ضغط', 'زهق', 'جوع', 'قعدة صحاب', 'أخرى'];
+        const firebaseConfig = {
+            apiKey: "AIzaSyAhPVLgFnATmaQW4qCDZAz7r99LtH7mIeI",
+            authDomain: "traker-af06b.firebaseapp.com",
+            projectId: "traker-af06b",
+            storageBucket: "traker-af06b.firebasestorage.app",
+            messagingSenderId: "5972988323",
+            appId: "1:5972988323:web:d031625b2cbc7278b40a16",
+            measurementId: "G-HLB19QDGF8"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const googleProvider = new GoogleAuthProvider();
+
+        // ==========================================
+        // 2. CONSTANTS & DEFAULT STATE
+        // ==========================================
+        const CRAVING_REASONS = ['سهر', 'ضغط وتوتر', 'زهق', 'جوع', 'عادة بعد الأكل'];
         const SOS_TIPS = [
             'اشرب كوباية مية كبيرة ساقعة دلوقتي 💧',
-            'الرغبة في السكر بتوصل ذروتها وتهدى في خلال دقايق ⏳',
-            'افتكر هدفك والمستوى اللي وصلتله.. ماتضيعش تعبك 🏆',
-            'قوم اتمشى 3 دقايق أو اغسل سنانك بالمعجون 🪥',
+            'اغسل سنانك بالمعجون.. طعم النعناع بيقفل النفس عن السكر 🪥',
+            'قوم امشي 5 دقايق أو غيّر المكان اللي قاعد فيه 🚶',
+            'الرغبة في السكر موجة وبتهدى خلال دقايق.. اصمد! ⏳',
             'اعمل كوباية قهوة سادة أو شاي بنعناع من غير سكر ☕'
         ];
         const LEVEL_TITLES = [
-            { min: 1, title: 'بداية الطريق' },
-            { min: 2, title: 'بطل الإرادة' },
+            { min: 1, title: 'مبتدئ' },
+            { min: 2, title: 'ملتزم' },
             { min: 3, title: 'محارب السكر' },
-            { min: 4, title: 'منضبط محترف' },
-            { min: 5, title: 'أسطورة الالتزام' }
+            { min: 5, title: 'بطل الانضباط' },
+            { min: 8, title: 'أسطورة' }
         ];
         const BADGES_DEF = [
-            { id: 'first_step', icon: '🌱', name: 'أول خطوة', desc: 'أول يوم نظيف أو تأكيد يومي' },
-            { id: 'clean_week', icon: '🔥', name: 'أسبوع نظيف', desc: '7 أيام متواصلة بدون سكر' },
-            { id: 'craving_slayer', icon: '🛡️', name: 'قاهر الرغبة', desc: 'التغلب على 3 رغبات SOS' },
-            { id: 'documented_5', icon: '📅', name: 'التزام موثق', desc: '5 تأكيدات يومية نظيفة' },
-            { id: 'on_time_3', icon: '⚡', name: 'منجز قبل الميعاد', desc: 'إنجاز 3 مهام قبل الـ Deadline' },
-            { id: 'step_architect', icon: '🪜', name: 'مهندس الخطوات', desc: 'إنجاز مهمة فيها 3 خطوات فرعية أو أكتر' },
-            { id: 'saver_hero', icon: '💰', name: 'بطل التوفير', desc: 'توفير 500 ج.م أو 5,000 سعر حراري' },
-            { id: 'level_5', icon: '👑', name: 'نجم المستوى 5', desc: 'الوصول للمستوى الخامس' }
+            { id: 'first_day', icon: '🌱', name: 'أول خطوة', desc: 'أول يوم كامل من غير سكر' },
+            { id: 'three_days', icon: '💪', name: 'صمود 3 أيام', desc: '3 أيام متواصلة من غير سكر' },
+            { id: 'iron_week', icon: '🔥', name: 'أسبوع حديدي', desc: '7 أيام متواصلة من غير سكر' },
+            { id: 'sugar_month', icon: '🏆', name: 'شهر بدون سكر', desc: '30 يوم بدون سكر' },
+            { id: 'craving_slayer', icon: '🛡️', name: 'قاهر الرغبة', desc: 'الانتصار في طوارئ SOS مرتين أو أكتر' },
+            { id: 'first_ontime', icon: '⚡', name: 'منجز على الميعاد', desc: 'إنهاء أول مهمة قبل الـ Deadline' },
+            { id: 'task_machine', icon: '🚀', name: 'ماكينة إنجاز', desc: 'إنهاء 5 مهام قبل الـ Deadline' },
+            { id: 'priority_sniper', icon: '🎯', name: 'قناص الأولوية', desc: 'إنجاز مهمة اليوم الأهم في ميعادها' }
         ];
 
         function getDefaultState() {
-            const twoHoursLater = new Date(Date.now() + 2 * 60 * 60 * 1000);
+            const twoHoursLater = new Date(Date.now() + 2 * 3600000);
             return {
                 updatedAt: Date.now(),
                 sugar: {
                     startTime: Date.now(),
                     bestStreakMs: 0,
                     dailyKcal: 350,
-                    dailyEgp: 35,
+                    dailyEgp: 40,
                     checkIns: {}, // { 'YYYY-MM-DD': 'clean' | 'relapsed' }
                     cravings: [], // { id, timestamp, hour, reason, survived }
-                    remindersEnabled: false,
-                    reminderIntervalHours: 2,
+                    reminderIntervalHours: 0,
                     lastPeriodicReminder: Date.now(),
                     customTimes: ['16:00', '22:00'],
                     lastTriggered: {},
@@ -717,6 +768,7 @@
                         id: 'welcome-' + Date.now(),
                         title: 'اشرب 2 لتر مية النهاردة عشان تقلل الرغبة في السكر 💧',
                         category: 'صحة',
+                        priority: 'عالية',
                         deadline: toLocalDatetimeInput(twoHoursLater),
                         alerts: { d1: false, h1: true, m15: true, m0: true },
                         alerted: {},
@@ -732,8 +784,7 @@
                 ],
                 gamification: {
                     xp: 0,
-                    xpLog: [],
-                    badges: []
+                    badges: {} // { badgeId: unlockTimestamp }
                 },
                 settings: {
                     soundEnabled: true
@@ -742,164 +793,263 @@
         }
 
         let state = getDefaultState();
+        let currentUser = null;
+        let unsubscribeSnapshot = null;
+        let isApplyingRemote = false;
+        let lastSyncedAt = null;
         let currentView = 'sugar';
         let taskFilter = 'all';
         let draftSubtasks = [];
-        let selectedSOSReason = 'زهق';
+        let selectedSOSReason = CRAVING_REASONS[0];
         let sosInterval = null;
         let sosSeconds = 60;
         let audioCtx = null;
 
-        // Firebase references
-        let db = null;
-        let auth = null;
-        let currentUser = null;
-        let unsubscribeDoc = null;
-        let isRemoteUpdate = false;
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'sugar-guard-pro';
+        // ==========================================
+        // 3. ISOLATED STORAGE & FIRESTORE SYNC
+        // ==========================================
+        function getStorageKey(uid = null) {
+            return uid ? `sugar_guard_pro_${uid}` : 'sugar_guard_pro_guest';
+        }
 
-        // ==========================================
-        // 2. STORAGE & FIREBASE REAL-TIME SYNC
-        // ==========================================
-        function loadLocalState() {
+        function loadLocalForAccount(uid = null) {
             try {
-                const raw = localStorage.getItem(LOCAL_KEY);
+                const raw = localStorage.getItem(getStorageKey(uid));
                 if (raw) {
-                    const parsed = JSON.parse(raw);
-                    state = deepMerge(getDefaultState(), parsed);
+                    return deepMerge(getDefaultState(), JSON.parse(raw));
                 }
             } catch (e) {
-                console.warn('Local load error:', e);
+                console.warn('localStorage load error:', e);
+            }
+            return getDefaultState();
+        }
+
+        function saveLocalForAccount(data, uid = null) {
+            try {
+                localStorage.setItem(getStorageKey(uid), JSON.stringify(data));
+            } catch (e) {
+                console.warn('localStorage save error:', e);
             }
         }
 
-        function persistState() {
+        function setSyncStatus(mode, customText = null) {
+            const dot = document.getElementById('sync-status-dot');
+            const text = document.getElementById('sync-status-text');
+            const badge = document.getElementById('settings-sync-badge');
+
+            if (mode === 'synced') {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                text.textContent = customText || 'متزامن سحابياً';
+                badge.className = 'px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-extrabold';
+                badge.textContent = 'متزامن سحابياً ✅';
+            } else if (mode === 'syncing') {
+                dot.className = 'w-2 h-2 rounded-full bg-indigo-400 animate-ping';
+                text.textContent = customText || 'جاري المزامنة...';
+                badge.className = 'px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-300 text-[11px] font-extrabold';
+                badge.textContent = 'جاري المزامنة...';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                text.textContent = customText || 'محلي فقط';
+                badge.className = 'px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 text-[11px] font-extrabold';
+                badge.textContent = 'محلي فقط';
+            }
+        }
+
+        function persistState(pushToCloud = true) {
             state.updatedAt = Date.now();
-            try {
-                localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
-            } catch (e) { /* ignore quota */ }
+            const uid = currentUser ? currentUser.uid : null;
+            saveLocalForAccount(state, uid);
 
-            if (db && currentUser && !isRemoteUpdate) {
-                const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'appState', 'main');
-                setDoc(ref, { payload: JSON.stringify(state), updatedAt: state.updatedAt }, { merge: true })
-                    .catch(err => console.warn('Cloud save skipped:', err.message));
+            if (pushToCloud && currentUser && !isApplyingRemote) {
+                syncToFirestore(currentUser.uid);
             }
         }
 
-        async function initFirebase() {
+        async function syncToFirestore(uid) {
             try {
-                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-                    updateSyncUI(false, 'حفظ محلي');
-                    return;
-                }
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-
-                // Auth before queries
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token).catch(() => signInAnonymously(auth));
-                } else {
-                    await signInAnonymously(auth).catch(() => {});
-                }
-
-                onAuthStateChanged(auth, (user) => {
-                    currentUser = user;
-                    if (user) {
-                        const isGoogle = user.providerData && user.providerData.some(p => p.providerId === 'google.com');
-                        updateSyncUI(true, isGoogle ? `متزامن (${user.displayName?.split(' ')[0] || 'Google'})` : 'متزامن مع السحابة');
-                        subscribeToCloud(user.uid);
-                    } else {
-                        updateSyncUI(false, 'حفظ محلي');
-                        if (unsubscribeDoc) unsubscribeDoc();
-                    }
-                });
-            } catch (e) {
-                updateSyncUI(false, 'حفظ محلي');
+                setSyncStatus('syncing');
+                const userDocRef = doc(db, 'users', uid);
+                await setDoc(userDocRef, {
+                    ...state,
+                    updatedAt: state.updatedAt
+                }, { merge: true });
+                lastSyncedAt = Date.now();
+                updateLastSyncedLabel();
+                setSyncStatus('synced');
+            } catch (err) {
+                handleFirebaseError(err);
+                setSyncStatus('local', 'خطأ مزامنة (محفوظ محلياً)');
             }
         }
 
-        function subscribeToCloud(uid) {
-            if (!db) return;
-            if (unsubscribeDoc) unsubscribeDoc();
-            const ref = doc(db, 'artifacts', appId, 'users', uid, 'appState', 'main');
-            unsubscribeDoc = onSnapshot(ref, (snap) => {
-                if (snap.exists()) {
-                    const data = snap.data();
-                    if (data && data.payload) {
-                        try {
-                            const remoteState = JSON.parse(data.payload);
-                            if ((remoteState.updatedAt || 0) > (state.updatedAt || 0)) {
-                                isRemoteUpdate = true;
-                                state = deepMerge(getDefaultState(), remoteState);
-                                localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
-                                renderAll();
-                                isRemoteUpdate = false;
-                            }
-                        } catch (e) {}
-                    }
-                } else {
-                    persistState();
-                }
-            }, (err) => {
-                console.warn('Firestore snapshot error:', err.message);
-            });
+        function handleFirebaseError(err) {
+            const code = err?.code || '';
+            if (code === 'auth/unauthorized-domain') {
+                showToast(
+                    'الدومين غير مصرح به في Firebase ⚠️',
+                    'ادخل على Firebase Authentication ← Settings ← Authorized domains وضيف الدومين بتاعك (مثلاً username.github.io).',
+                    'rose'
+                );
+            } else if (code === 'permission-denied') {
+                showToast(
+                    'صلاحيات Firestore مقفولة 🔒',
+                    'ادخل على Firestore Database ← Rules وانشر القواعد (Publish) اللي بتسمح للقراءة والكتابة لـ request.auth != null.',
+                    'rose'
+                );
+            } else if (code === 'auth/popup-blocked') {
+                showToast(
+                    'المتصفح منع نافذة الدخول 🚫',
+                    'اسمح بالنوافذ المنبثقة (Pop-ups) للموقع ده وحاول تسجّل دخول بجوجل تاني.',
+                    'amber'
+                );
+            } else if (code !== 'auth/popup-closed-by-user') {
+                showToast('تنبيه Firebase', err?.message || 'حدث خطأ أثناء الاتصال بالسحابة. بياناتك محفوظة محلياً.', 'amber');
+            }
         }
 
-        window.handleAuthClick = async function() {
-            if (!auth) {
-                showToast('حفظ محلي شغال 💾', 'إعدادات Firebase غير مفعلة حالياً، بياناتك محفوظة بأمان على جهازك وتقدر تصدرها JSON.', 'amber');
+        function updateAuthUI(user) {
+            const headerAvatar = document.getElementById('header-user-avatar');
+            const headerIcon = document.getElementById('header-auth-icon');
+            const headerLabel = document.getElementById('header-auth-label');
+            const outBox = document.getElementById('auth-signed-out-box');
+            const inBox = document.getElementById('auth-signed-in-box');
+
+            if (user) {
+                if (user.photoURL) {
+                    headerAvatar.src = user.photoURL;
+                    headerAvatar.classList.remove('hidden');
+                    headerIcon.classList.add('hidden');
+                }
+                headerLabel.textContent = user.displayName?.split(' ')[0] || 'حسابي';
+                outBox.classList.add('hidden');
+                inBox.classList.remove('hidden');
+
+                document.getElementById('profile-photo').src = user.photoURL || 'https://placehold.co/96x96/0f172a/10b981?text=U';
+                document.getElementById('profile-name').textContent = user.displayName || 'مستخدم جوجل';
+                document.getElementById('profile-email').textContent = user.email || '';
+                updateLastSyncedLabel();
+            } else {
+                headerAvatar.classList.add('hidden');
+                headerIcon.classList.remove('hidden');
+                headerLabel.textContent = 'دخول بجوجل';
+                outBox.classList.remove('hidden');
+                inBox.classList.add('hidden');
+                setSyncStatus('local');
+            }
+        }
+
+        function updateLastSyncedLabel() {
+            const el = document.getElementById('last-synced-label');
+            if (!el) return;
+            el.textContent = lastSyncedAt
+                ? `آخر مزامنة: ${new Date(lastSyncedAt).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`
+                : 'متصل بالسحابة';
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (unsubscribeSnapshot) {
+                unsubscribeSnapshot();
+                unsubscribeSnapshot = null;
+            }
+            currentUser = user;
+            updateAuthUI(user);
+
+            if (!user) {
+                state = loadLocalForAccount(null);
+                renderAll();
                 return;
             }
-            const isGoogle = currentUser && currentUser.providerData?.some(p => p.providerId === 'google.com');
-            if (isGoogle) {
-                await signOut(auth);
-                await signInAnonymously(auth).catch(() => {});
-                showToast('تم تسجيل الخروج', 'تم الرجوع للمزامنة المحلية.', 'amber');
-            } else {
-                try {
-                    const provider = new GoogleAuthProvider();
-                    await signInWithPopup(auth, provider);
-                    showToast('أهلاً بيك! 🎉', 'تم ربط حساب جوجل ومزامنة بياناتك مع السحابة.', 'emerald');
-                } catch (e) {
-                    showToast('تنبيه تسجيل الدخول', 'لم يتم إكمال تسجيل الدخول بجوجل. بياناتك لسه محفوظة محلياً.', 'amber');
+
+            // Load user's isolated local cache first for instant UI
+            const cachedUserState = localStorage.getItem(getStorageKey(user.uid));
+            if (cachedUserState) {
+                state = loadLocalForAccount(user.uid);
+                renderAll();
+            }
+
+            setSyncStatus('syncing');
+            const userDocRef = doc(db, 'users', user.uid);
+
+            try {
+                const snap = await getDoc(userDocRef);
+                if (!snap.exists()) {
+                    // First-time sign-in: upload existing local guest state automatically
+                    const guestState = loadLocalForAccount(null);
+                    state = guestState;
+                    state.updatedAt = Date.now();
+                    saveLocalForAccount(state, user.uid);
+                    await setDoc(userDocRef, state, { merge: true });
+                    lastSyncedAt = Date.now();
+                    updateLastSyncedLabel();
+                    setSyncStatus('synced');
+                    renderAll();
+                    showToast('تم رفع بياناتك للسحابة ☁️', 'مهامك وعدادك دلوقتي متزامنين على حساب جوجل!', 'emerald');
                 }
+
+                // Real-time two-way listener
+                unsubscribeSnapshot = onSnapshot(userDocRef, (docSnap) => {
+                    if (!docSnap.exists()) return;
+                    if (docSnap.metadata.hasPendingWrites) return;
+                    const remoteData = docSnap.data();
+                    if ((remoteData.updatedAt || 0) > (state.updatedAt || 0)) {
+                        isApplyingRemote = true;
+                        state = deepMerge(getDefaultState(), remoteData);
+                        saveLocalForAccount(state, user.uid);
+                        renderAll();
+                        isApplyingRemote = false;
+                    }
+                    lastSyncedAt = Date.now();
+                    updateLastSyncedLabel();
+                    setSyncStatus('synced');
+                }, (err) => {
+                    handleFirebaseError(err);
+                    setSyncStatus('local', 'خطأ مزامنة');
+                });
+            } catch (err) {
+                handleFirebaseError(err);
+                setSyncStatus('local', 'خطأ مزامنة');
+            }
+        });
+
+        window.signInWithGoogle = async function() {
+            try {
+                await signInWithPopup(auth, googleProvider);
+                showToast('أهلاً بيك! 🎉', 'تم تسجيل الدخول بحساب جوجل بنجاح.', 'emerald');
+            } catch (err) {
+                handleFirebaseError(err);
             }
         };
 
-        function updateSyncUI(synced, label) {
-            const dot = document.getElementById('sync-dot');
-            const text = document.getElementById('auth-btn-text');
-            const mText = document.getElementById('auth-btn-text-mobile');
-            const setStatus = document.getElementById('settings-sync-status');
-            const setBtnText = document.getElementById('settings-google-btn-text');
-
-            if (synced) {
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
-                text.textContent = label;
-                mText.textContent = 'متزامن';
-                setStatus.textContent = `الحالة: ${label} ✅ — أي تعديل بيتحفظ تلقائياً على السحابة.`;
-                const isGoogle = currentUser?.providerData?.some(p => p.providerId === 'google.com');
-                setBtnText.textContent = isGoogle ? 'تسجيل الخروج من جوجل' : 'ربط بحساب جوجل للمزامنة بين الأجهزة';
-            } else {
-                dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-                text.textContent = 'حفظ محلي (دخول جوجل)';
-                mText.textContent = 'محلي';
-                setStatus.textContent = 'البيانات محفوظة محلياً على جهازك (localStorage).';
-                setBtnText.textContent = 'تسجيل الدخول بجوجل';
+        window.signOutGoogle = async function() {
+            try {
+                await signOut(auth);
+                showToast('تم تسجيل الخروج', 'رجعنا لوضع الحفظ المحلي (Guest).', 'amber');
+            } catch (err) {
+                handleFirebaseError(err);
             }
-        }
+        };
+
+        window.handleAuthAction = function() {
+            if (currentUser) {
+                switchView('settings');
+            } else {
+                signInWithGoogle();
+            }
+        };
+
+        window.forceCloudSync = function() {
+            if (!currentUser) return;
+            syncToFirestore(currentUser.uid);
+        };
 
         // ==========================================
-        // 3. NAVIGATION & UI HELPERS
+        // 4. NAVIGATION & MODALS
         // ==========================================
         window.switchView = function(view) {
             currentView = view;
             document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
             document.getElementById(`view-${view}`).classList.remove('hidden');
 
-            // Desktop tabs
             document.querySelectorAll('.nav-tab').forEach(btn => {
                 const active = btn.dataset.nav === view;
                 btn.className = active
@@ -907,7 +1057,6 @@
                     : 'nav-tab flex-1 py-2 px-4 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2 transition-all text-slate-400 hover:bg-slate-800/70 hover:text-slate-200';
             });
 
-            // Mobile bottom nav
             document.querySelectorAll('.mnav-btn').forEach(btn => {
                 const active = btn.dataset.mnav === view;
                 btn.className = active
@@ -920,20 +1069,19 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
+        function openModal(id) {
+            const m = document.getElementById(id);
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
         window.closeModal = function(id) {
             const m = document.getElementById(id);
             m.classList.add('hidden');
             m.classList.remove('flex');
         };
 
-        function openModal(id) {
-            const m = document.getElementById(id);
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-        }
-
         // ==========================================
-        // 4. WEB AUDIO & NOTIFICATIONS
+        // 5. AUDIO, TOASTS & BROWSER NOTIFICATIONS
         // ==========================================
         window.playChime = function(type = 'normal') {
             if (!state.settings.soundEnabled) return;
@@ -969,8 +1117,8 @@
 
         function showToast(title, msg, tone = 'emerald') {
             const container = document.getElementById('toast-container');
-            const borders = { emerald: 'border-emerald-500', amber: 'border-amber-500', rose: 'border-rose-500', purple: 'border-purple-500' };
-            const icons = { emerald: '🛡️', amber: '⏰', rose: '🚨', purple: '🏆' };
+            const borders = { emerald: 'border-emerald-500', amber: 'border-amber-500', rose: 'border-rose-500', indigo: 'border-indigo-500' };
+            const icons = { emerald: '🛡️', amber: '⏰', rose: '🚨', indigo: '🏆' };
             const el = document.createElement('div');
             el.className = `pointer-events-auto p-3.5 rounded-2xl bg-slate-900 border border-slate-800 border-r-4 ${borders[tone] || borders.emerald} shadow-2xl flex items-start gap-2.5 transition-all duration-300 opacity-0 -translate-y-2`;
             el.innerHTML = `
@@ -986,16 +1134,14 @@
             setTimeout(() => {
                 el.classList.add('opacity-0', '-translate-y-2');
                 setTimeout(() => el.remove(), 300);
-            }, 5500);
+            }, 6000);
         }
 
         function fireAlert(title, body, tone = 'emerald') {
             playChime(tone === 'rose' ? 'urgent' : 'normal');
             showToast(title, body, tone);
             if ('Notification' in window && Notification.permission === 'granted') {
-                try {
-                    new Notification(title, { body, dir: 'rtl', lang: 'ar' });
-                } catch (e) {}
+                try { new Notification(title, { body, dir: 'rtl', lang: 'ar' }); } catch (e) {}
             }
         }
 
@@ -1012,40 +1158,33 @@
 
         function updateNotifLabel() {
             const el = document.getElementById('notif-perm-label');
+            if (!el) return;
             if (!('Notification' in window)) { el.textContent = 'داخل التطبيق فقط'; return; }
             if (Notification.permission === 'granted') el.textContent = 'إشعارات المتصفح مفعّلة ✅';
-            else if (Notification.permission === 'denied') el.textContent = 'مرفوضة من المتصفح';
+            else if (Notification.permission === 'denied') el.textContent = 'مرفوضة من المتصفح ❌';
             else el.textContent = 'تفعيل إشعارات المتصفح';
         }
 
+        window.testAlertAndSound = function() {
+            fireAlert('تجربة التنبيه والصوت 🔊', 'شغال زي الفل! التنبيهات هتوصلك بالشكل ده.', 'indigo');
+        };
+
         // ==========================================
-        // 5. GAMIFICATION (XP, LEVELS, BADGES)
+        // 6. GAMIFICATION (XP, LEVELS & 8 BADGES)
         // ==========================================
         function getLevelInfo(xp) {
             const safeXp = Math.max(0, xp);
-            let level = 1;
-            let remaining = safeXp;
-            while (remaining >= level * 200) {
-                remaining -= level * 200;
-                level++;
-            }
-            const needed = level * 200;
+            const level = Math.floor(safeXp / 200) + 1;
+            const currentInLevel = safeXp % 200;
             let title = LEVEL_TITLES[0].title;
             for (const lt of LEVEL_TITLES) {
                 if (level >= lt.min) title = lt.title;
             }
-            return { level, title, currentInLevel: remaining, needed, pct: Math.min(100, Math.round((remaining / needed) * 100)) };
+            return { level, title, currentInLevel, needed: 200, pct: Math.round((currentInLevel / 200) * 100) };
         }
 
-        function addXP(delta, reason) {
-            state.gamification.xp = Math.max(0, state.gamification.xp + delta);
-            state.gamification.xpLog.unshift({
-                id: 'xp-' + Date.now() + Math.random(),
-                text: reason,
-                delta,
-                timestamp: Date.now()
-            });
-            if (state.gamification.xpLog.length > 30) state.gamification.xpLog.pop();
+        function addXP(delta) {
+            state.gamification.xp = Math.max(0, (state.gamification.xp || 0) + delta);
             checkBadges();
             updateHeaderXP();
             persistState();
@@ -1058,32 +1197,34 @@
         }
 
         function checkBadges() {
-            const diffDays = (Date.now() - state.sugar.startTime) / (1000 * 60 * 60 * 24);
-            const cleanCheckIns = Object.values(state.sugar.checkIns).filter(v => v === 'clean').length;
-            const survivedCravings = state.sugar.cravings.filter(c => c.survived).length;
-            const onTimeTasks = state.tasks.filter(t => t.completed && t.completedAt && t.completedAt <= new Date(t.deadline).getTime()).length;
-            const subtaskMaster = state.tasks.some(t => t.completed && (t.subtasks?.length || 0) >= 3);
-            const savedKcal = diffDays * state.sugar.dailyKcal;
-            const savedEgp = diffDays * state.sugar.dailyEgp;
-            const lvl = getLevelInfo(state.gamification.xp).level;
+            if (!state.gamification.badges || Array.isArray(state.gamification.badges)) {
+                state.gamification.badges = {};
+            }
+            const cleanDays = Math.max(Date.now() - state.sugar.startTime, state.sugar.bestStreakMs) / 86400000;
+            const sosWins = state.sugar.cravings.filter(c => c.survived).length;
+            const onTimeTasks = state.tasks.filter(t => t.completed && t.completedAt && t.completedAt <= new Date(t.deadline).getTime());
+            const topPriorityOnTime = onTimeTasks.some(t => t.isTopPriority);
 
-            const checks = {
-                first_step: diffDays >= 1 || cleanCheckIns >= 1,
-                clean_week: diffDays >= 7,
-                craving_slayer: survivedCravings >= 3,
-                documented_5: cleanCheckIns >= 5,
-                on_time_3: onTimeTasks >= 3,
-                step_architect: subtaskMaster,
-                saver_hero: savedEgp >= 500 || savedKcal >= 5000,
-                level_5: lvl >= 5
+            const conditions = {
+                first_day: cleanDays >= 1,
+                three_days: cleanDays >= 3,
+                iron_week: cleanDays >= 7,
+                sugar_month: cleanDays >= 30,
+                craving_slayer: sosWins >= 2,
+                first_ontime: onTimeTasks.length >= 1,
+                task_machine: onTimeTasks.length >= 5,
+                priority_sniper: topPriorityOnTime
             };
 
+            let unlockedNew = false;
             BADGES_DEF.forEach(b => {
-                if (checks[b.id] && !state.gamification.badges.includes(b.id)) {
-                    state.gamification.badges.push(b.id);
-                    fireAlert(`وسام جديد مفتوح! ${b.icon}`, `مبروك! فتحت وسام "${b.name}" — ${b.desc}`, 'purple');
+                if (conditions[b.id] && !state.gamification.badges[b.id]) {
+                    state.gamification.badges[b.id] = Date.now();
+                    unlockedNew = true;
+                    fireAlert(`وسام جديد مفتوح! ${b.icon}`, `مبروك! فتحت وسام "${b.name}" — ${b.desc}`, 'indigo');
                 }
             });
+            if (unlockedNew) persistState();
         }
 
         function renderAchievements() {
@@ -1094,69 +1235,39 @@
             document.getElementById('ach-next-level-text').textContent = `باقي ${info.needed - info.currentInLevel} XP للمستوى ${info.level + 1}`;
             document.getElementById('ach-xp-bar').style.width = `${info.pct}%`;
 
-            // Badges
-            document.getElementById('badges-count').textContent = `${state.gamification.badges.length} / ${BADGES_DEF.length}`;
+            // Stats Overview
+            const bestDays = Math.floor(Math.max(state.sugar.bestStreakMs, Date.now() - state.sugar.startTime) / 86400000);
+            const onTimeCount = state.tasks.filter(t => t.completed && t.completedAt && t.completedAt <= new Date(t.deadline).getTime()).length;
+            const sosWins = state.sugar.cravings.filter(c => c.survived).length;
+            const moneySaved = Math.floor(((Date.now() - state.sugar.startTime) / 86400000) * state.sugar.dailyEgp);
+
+            document.getElementById('stat-best-streak').textContent = `${bestDays} يوم`;
+            document.getElementById('stat-ontime-tasks').textContent = onTimeCount;
+            document.getElementById('stat-sos-wins').textContent = sosWins;
+            document.getElementById('stat-total-saved').textContent = `${moneySaved.toLocaleString('ar-EG')} ج.م`;
+
+            // 8 Badges
+            const badgesObj = state.gamification.badges || {};
+            const unlockedCount = Object.keys(badgesObj).length;
+            document.getElementById('badges-count').textContent = `${unlockedCount} / ${BADGES_DEF.length}`;
+
             document.getElementById('badges-grid').innerHTML = BADGES_DEF.map(b => {
-                const unlocked = state.gamification.badges.includes(b.id);
+                const unlockTs = badgesObj[b.id];
+                const unlocked = Boolean(unlockTs);
+                const dateStr = unlocked ? new Date(unlockTs).toLocaleDateString('ar-EG', { month: 'short', day: 'numeric' }) : '';
                 return `
-                    <div class="p-3.5 rounded-2xl border text-center transition-all ${unlocked ? 'bg-purple-500/15 border-purple-500/40' : 'bg-slate-900/60 border-slate-800 opacity-45 grayscale'}">
+                    <div class="p-3.5 rounded-2xl border text-center transition-all ${unlocked ? 'bg-amber-500/15 border-amber-400/50 shadow-lg shadow-amber-500/10' : 'bg-slate-900/60 border-slate-800 opacity-45 grayscale'}">
                         <div class="text-3xl mb-1.5">${b.icon}</div>
                         <div class="text-xs font-black ${unlocked ? 'text-amber-300' : 'text-slate-400'}">${b.name}</div>
                         <div class="text-[10px] text-slate-400 mt-1 leading-snug">${b.desc}</div>
+                        ${unlocked ? `<div class="text-[9px] font-bold text-emerald-400 mt-1.5">فُتح في ${dateStr}</div>` : ''}
                     </div>
                 `;
             }).join('');
-
-            // Craving Insights
-            const survived = state.sugar.cravings.filter(c => c.survived).length;
-            document.getElementById('insight-survived').textContent = survived;
-
-            const peakHour = getPeakCravingHour();
-            document.getElementById('insight-peak-hour').textContent = peakHour !== null ? formatHour12(peakHour) : 'لا توجد بيانات كافية';
-
-            // Reasons Bar Chart
-            const reasonCounts = {};
-            CRAVING_REASONS.forEach(r => reasonCounts[r] = 0);
-            state.sugar.cravings.forEach(c => {
-                reasonCounts[c.reason] = (reasonCounts[c.reason] || 0) + 1;
-            });
-            const maxCount = Math.max(1, ...Object.values(reasonCounts));
-            const totalCravings = state.sugar.cravings.length;
-
-            document.getElementById('craving-reasons-chart').innerHTML = totalCravings === 0
-                ? `<p class="text-xs text-slate-500 text-center py-4">لما تستخدم زرار الـ SOS، هنحلل هنا أكتر أسباب وأوقات بتضعف فيها تلقائياً.</p>`
-                : CRAVING_REASONS.map(r => {
-                    const count = reasonCounts[r] || 0;
-                    const pct = Math.round((count / maxCount) * 100);
-                    return `
-                        <div class="space-y-1">
-                            <div class="flex justify-between text-xs font-bold">
-                                <span class="text-slate-300">${r}</span>
-                                <span class="text-slate-400">${count} مرة</span>
-                            </div>
-                            <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden">
-                                <div class="h-full bg-gradient-to-l from-rose-500 to-amber-400 rounded-full transition-all" style="width: ${pct}%"></div>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-
-            // XP Log
-            const logEl = document.getElementById('xp-log-list');
-            if (state.gamification.xpLog.length === 0) {
-                logEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-3">لسه مفيش نشاط نقط. ابدأ بالتأكيد اليومي أو إنجاز مهمة!</p>`;
-            } else {
-                logEl.innerHTML = state.gamification.xpLog.map(item => `
-                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/80 border border-slate-800/80 text-xs">
-                        <span class="font-bold text-slate-300">${escapeHTML(item.text)}</span>
-                        <span class="font-black ${item.delta >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${item.delta >= 0 ? '+' : ''}${item.delta} XP</span>
-                    </div>
-                `).join('');
-            }
         }
 
         // ==========================================
-        // 6. MODULE 1: SUGAR GUARD LOGIC
+        // 7. SECTION 1: SUGAR GUARD LOGIC
         // ==========================================
         function updateSugarLive() {
             const diff = Math.max(0, Date.now() - state.sugar.startTime);
@@ -1172,17 +1283,31 @@
             document.getElementById('sg-mins').textContent = String(mins).padStart(2, '0');
             document.getElementById('sg-secs').textContent = String(secs).padStart(2, '0');
 
-            const bestDays = Math.floor(state.sugar.bestStreakMs / 86400000);
-            const bestHours = Math.floor((state.sugar.bestStreakMs / 3600000) % 24);
-            document.getElementById('best-streak-text').textContent = bestDays > 0 ? `${bestDays} يوم` : `${bestHours} ساعة`;
+            const fracDays = diff / 86400000;
+            document.getElementById('sg-kcal-saved').textContent = Math.floor(fracDays * state.sugar.dailyKcal).toLocaleString('ar-EG');
+            document.getElementById('sg-money-saved').textContent = Math.floor(fracDays * state.sugar.dailyEgp).toLocaleString('ar-EG');
 
-            // Live Calories & Money Saved
-            const fractionalDays = diff / 86400000;
-            const kcalSaved = Math.floor(fractionalDays * state.sugar.dailyKcal);
-            const moneySaved = Math.floor(fractionalDays * state.sugar.dailyEgp);
-            document.getElementById('sg-kcal-saved').textContent = kcalSaved.toLocaleString('ar-EG');
-            document.getElementById('sg-money-saved').textContent = moneySaved.toLocaleString('ar-EG');
+            // Reminder pill status
+            const pill = document.getElementById('sugar-reminder-pill');
+            const active = state.sugar.reminderIntervalHours > 0;
+            pill.textContent = active ? `🔔 التنبيهات: كل ${state.sugar.reminderIntervalHours} س` : '🔔 التنبيهات: متوقفة';
+            pill.className = active
+                ? 'text-[11px] font-extrabold px-3 py-1 rounded-full border bg-emerald-500/15 text-emerald-400 border-emerald-500/30 transition-all'
+                : 'text-[11px] font-extrabold px-3 py-1 rounded-full border bg-slate-800 text-slate-400 border-slate-700 transition-all';
         }
+
+        window.quickToggleReminders = function() {
+            state.sugar.reminderIntervalHours = state.sugar.reminderIntervalHours > 0 ? 0 : 2;
+            state.sugar.lastPeriodicReminder = Date.now();
+            persistState();
+            updateSugarLive();
+            renderSettings();
+            showToast(
+                state.sugar.reminderIntervalHours > 0 ? 'تم تشغيل التنبيهات 🔔' : 'تم إيقاف التنبيهات الدورية',
+                state.sugar.reminderIntervalHours > 0 ? 'هنبهك كل ساعتين تفضل ثابت بعيد عن السكر.' : 'تقدر تشغلها تاني في أي وقت.',
+                'emerald'
+            );
+        };
 
         function renderDailyCheckIn() {
             const today = getTodayStr();
@@ -1191,13 +1316,11 @@
 
             if (todayStatus === 'clean') {
                 box.innerHTML = `
-                    <div class="flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-2.5">
-                            <span class="text-2xl">✅</span>
-                            <div>
-                                <p class="text-sm font-black text-emerald-400">عاش يا بطل! وثّقت يومك النظيف النهاردة</p>
-                                <p class="text-xs text-slate-400">كمل كده، مستنيينك بكره في نفس الميعاد!</p>
-                            </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl">✅</span>
+                        <div>
+                            <p class="text-sm font-black text-emerald-400">عاش يا بطل! أكدت يومك النظيف النهاردة (+50 XP)</p>
+                            <p class="text-xs text-slate-400">كمل كده، مستنيينك بكره!</p>
                         </div>
                     </div>
                 `;
@@ -1207,25 +1330,24 @@
                         <span class="text-2xl">💪</span>
                         <div>
                             <p class="text-sm font-black text-amber-400">سجّلنا النهاردة.. بكره يوم جديد أقوى!</p>
-                            <p class="text-xs text-slate-400">المهم إنك مكمل ومبتوقفش المحاولة.</p>
+                            <p class="text-xs text-slate-400">الأهم إنك مكمل ومبتستسلمش.</p>
                         </div>
                     </div>
                 `;
             } else {
                 box.innerHTML = `
-                    <p class="text-sm font-black text-slate-100 mb-3 text-center">عدّيت يومك النهاردة من غير سكر؟ 🍬❌</p>
-                    <div class="flex gap-2.5">
-                        <button onclick="recordDailyCheckIn('clean')" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm transition-all">
-                            أيوة، عاش! (+50 XP) ✅
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <button onclick="recordDailyCheckIn('clean')" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm transition-all">
+                            أيوة، عدّيت اليوم من غير سكر! (+50 XP) ✅
                         </button>
-                        <button onclick="recordDailyCheckIn('relapsed')" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-300 font-bold text-xs sm:text-sm transition-all">
-                            لأ، لخبطت 😔
+                        <button onclick="recordDailyCheckIn('relapsed')" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-300 font-bold text-xs sm:text-sm transition-all">
+                            لخبطت 😔
                         </button>
                     </div>
                 `;
             }
 
-            // Documented Streak
+            // Streak count
             let streak = 0;
             const d = new Date();
             if (!state.sugar.checkIns[today]) d.setDate(d.getDate() - 1);
@@ -1235,7 +1357,7 @@
             }
             document.getElementById('checkin-streak').textContent = streak;
 
-            // Last 7 days strip
+            // 7-day strip
             const dayNames = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
             const strip = document.getElementById('seven-day-strip');
             strip.innerHTML = '';
@@ -1249,11 +1371,13 @@
                     ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-400'
                     : st === 'relapsed'
                         ? 'bg-rose-500/15 border-rose-500/40 text-rose-400'
-                        : 'bg-slate-900 border-slate-800 text-slate-500';
+                        : isToday
+                            ? 'bg-amber-500/10 border-amber-500/40 text-amber-300'
+                            : 'bg-slate-900 border-slate-800 text-slate-500';
                 strip.innerHTML += `
-                    <div class="flex flex-col items-center py-2 px-1 rounded-xl border ${cls} ${isToday ? 'ring-2 ring-emerald-500/40' : ''}">
+                    <div class="flex flex-col items-center py-2 px-1 rounded-xl border ${cls}">
                         <span class="text-[10px] font-bold">${dayNames[day.getDay()]}</span>
-                        <span class="text-sm my-0.5">${st === 'clean' ? '✅' : st === 'relapsed' ? '❌' : '⚪'}</span>
+                        <span class="text-sm my-0.5">${st === 'clean' ? '✅' : st === 'relapsed' ? '❌' : isToday ? '⏳' : '⚪'}</span>
                         <span class="text-[10px] font-semibold">${day.getDate()}</span>
                     </div>
                 `;
@@ -1265,12 +1389,12 @@
             if (state.sugar.checkIns[today]) return;
             state.sugar.checkIns[today] = status;
             if (status === 'clean') {
-                addXP(50, 'تأكيد يوم نظيف بدون سكر 🌙');
-                fireAlert('عاش يا بطل! +50 XP 🎉', 'تم توثيق يومك النظيف بنجاح.', 'emerald');
+                addXP(50);
+                fireAlert('عاش يا بطل! +50 XP 🎉', 'تم تأكيد يومك النظيف بنجاح.', 'emerald');
             } else {
                 state.sugar.startTime = Date.now();
                 persistState();
-                showToast('ولا يهمك 💪', 'تم تسجيل اليوم وتصفير العداد لبداية جديدة.', 'amber');
+                showToast('ولا يهمك 💪', 'تم تصفير العداد لبداية جديدة أقوى.', 'amber');
             }
             renderDailyCheckIn();
             updateSugarLive();
@@ -1284,7 +1408,7 @@
             closeModal('relapse-modal');
             updateSugarLive();
             renderDailyCheckIn();
-            showToast('صفحة جديدة 💪', 'تم إعادة ضبط العداد. المهم إنك مكمل!', 'amber');
+            showToast('صفحة جديدة 💪', 'تم تصفير العداد. المهم إنك مكمل!', 'amber');
         };
 
         window.openEditStartModal = function() {
@@ -1296,7 +1420,7 @@
             if (!val) return;
             const ts = new Date(val).getTime();
             if (ts > Date.now()) {
-                showToast('تاريخ غير صحيح', 'اختار تاريخ في الماضي أو دلوقتي.', 'rose');
+                showToast('تاريخ غير صحيح', 'اختار وقت في الماضي أو دلوقتي.', 'rose');
                 return;
             }
             state.sugar.startTime = ts;
@@ -1304,13 +1428,13 @@
             persistState();
             closeModal('edit-start-modal');
             updateSugarLive();
-            showToast('تم التحديث ✅', 'تم تعديل تاريخ البداية بنجاح.', 'emerald');
+            showToast('تم التعديل ✅', 'تم تحديث وقت البداية بنجاح.', 'emerald');
         };
 
-        // SOS Modal & Craving Analytics
+        // SOS Modal & Craving Analyzer
         window.openSOSModal = function() {
             sosSeconds = 60;
-            selectedSOSReason = 'زهق';
+            selectedSOSReason = CRAVING_REASONS[0];
             renderSOSReasons();
             updateSOSUI();
             openModal('sos-modal');
@@ -1321,8 +1445,7 @@
                 updateSOSUI();
                 if (sosSeconds <= 0) {
                     clearInterval(sosInterval);
-                    playChime('normal');
-                    document.getElementById('sos-breath-guide').textContent = 'عدّيت الـ 60 ثانية يا بطل! 🎉';
+                    completeSOS();
                 }
             }, 1000);
         };
@@ -1344,37 +1467,29 @@
 
         function updateSOSUI() {
             document.getElementById('sos-timer-text').textContent = Math.max(0, sosSeconds);
-            const circumference = 326.72;
-            const offset = circumference * (1 - Math.max(0, sosSeconds) / 60);
+            const offset = 326.72 * (1 - Math.max(0, sosSeconds) / 60);
             document.getElementById('sos-ring').style.strokeDashoffset = offset;
 
-            if (sosSeconds > 0) {
-                const cycle = (60 - sosSeconds) % 8;
-                document.getElementById('sos-breath-guide').textContent = cycle < 4 ? 'خد نفس عميق بهدوء (شهيق)... 🌬️' : 'طلّع النفس بالراحة (زفير)... 😌';
-                if (sosSeconds % 12 === 0) {
-                    const tip = SOS_TIPS[Math.floor(Math.random() * SOS_TIPS.length)];
-                    document.getElementById('sos-tip-text').textContent = tip;
-                }
+            const cycle = (60 - sosSeconds) % 8;
+            document.getElementById('sos-breath-guide').textContent = cycle < 4 ? 'خد نفس عميق بهدوء (شهيق)... 🌬️' : 'طلّع النفس بالراحة (زفير)... 😌';
+            if (sosSeconds % 12 === 0) {
+                document.getElementById('sos-tip-text').textContent = SOS_TIPS[Math.floor(Math.random() * SOS_TIPS.length)];
             }
         }
 
-        window.completeSOS = function(survived) {
+        window.completeSOS = function() {
             clearInterval(sosInterval);
-            const now = new Date();
-            state.sugar.cravings.push({
+            state.sugar.cravings.unshift({
                 id: 'crv-' + Date.now(),
                 timestamp: Date.now(),
-                hour: now.getHours(),
+                hour: new Date().getHours(),
                 reason: selectedSOSReason,
-                survived: !!survived
+                survived: true
             });
             closeModal('sos-modal');
-            if (survived) {
-                addXP(25, `تغلبت على رغبة سكر (${selectedSOSReason}) 🛡️`);
-                fireAlert('بطل! +25 XP 🏆', 'انتصرت على الرغبة وسجّلنا الوقت عشان نحميك بعد كده.', 'emerald');
-            }
-            updatePeakCravingBanner();
-            persistState();
+            addXP(15);
+            fireAlert('بطل! +15 XP 🏆', `انتصرت على رغبة السكر (${selectedSOSReason}) وسجّلنا الوقت.`, 'emerald');
+            renderCravingsTracker();
         };
 
         window.closeSOSModal = function() {
@@ -1383,7 +1498,7 @@
         };
 
         function getPeakCravingHour() {
-            if (state.sugar.cravings.length < 2) return null;
+            if (state.sugar.cravings.length === 0) return null;
             const counts = {};
             state.sugar.cravings.forEach(c => { counts[c.hour] = (counts[c.hour] || 0) + 1; });
             let bestH = null, max = 0;
@@ -1393,19 +1508,38 @@
             return bestH;
         }
 
-        function updatePeakCravingBanner() {
-            const banner = document.getElementById('peak-warning-banner');
+        function renderCravingsTracker() {
+            const wins = state.sugar.cravings.filter(c => c.survived).length;
+            document.getElementById('craving-wins-count').textContent = wins;
+
             const peakH = getPeakCravingHour();
-            if (peakH === null) {
+            const banner = document.getElementById('peak-warning-banner');
+            if (peakH !== null) {
+                const hStr = formatHour12(peakH);
+                document.getElementById('sugar-peak-hour').textContent = hStr;
+                document.getElementById('sugar-proactive-info').textContent = `مفعّل تلقائياً قبل الساعة ${hStr} بـ 30 دقيقة`;
+                banner.classList.remove('hidden');
+                document.getElementById('peak-warning-text').textContent = `أكتر وقت بتضعف فيه للسكر هو الساعة ${hStr}. هنبعتلك تنبيه استباقي قبله بنص ساعة!`;
+            } else {
+                document.getElementById('sugar-peak-hour').textContent = 'غير محدد بعد';
                 banner.classList.add('hidden');
-                return;
             }
-            banner.classList.remove('hidden');
-            document.getElementById('peak-warning-text').textContent = `أكتر وقت بتضعف فيه للسكر هو الساعة ${formatHour12(peakH)}. هنبعتلك تنبيه استباقي قبله بنص ساعة عشان تبقى جاهز!`;
+
+            const list = document.getElementById('cravings-recent-list');
+            if (state.sugar.cravings.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-500 text-center py-3">مفيش تسجيلات SOS لسه. لو حسيت برغبة في سكر دوس على زرار الطوارئ فوق.</p>`;
+            } else {
+                list.innerHTML = state.sugar.cravings.slice(0, 8).map(c => `
+                    <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900/80 border border-slate-800 text-xs">
+                        <span class="font-bold text-slate-200">🛡️ ${escapeHTML(c.reason)}</span>
+                        <span class="text-slate-400 font-semibold">${new Date(c.timestamp).toLocaleString('ar-EG', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
+                    </div>
+                `).join('');
+            }
         }
 
         // ==========================================
-        // 7. MODULE 2: TO-DO LIST WITH DEADLINES
+        // 8. SECTION 2: TO-DO LIST WITH DEADLINES
         // ==========================================
         window.openTaskModal = function(editId = null) {
             document.getElementById('tm-id').value = editId || '';
@@ -1414,7 +1548,8 @@
                 if (!t) return;
                 document.getElementById('task-modal-title').textContent = '✏️ تعديل المهمة';
                 document.getElementById('tm-title').value = t.title;
-                document.getElementById('tm-category').value = t.category;
+                document.getElementById('tm-category').value = t.category || 'شخصي';
+                document.getElementById('tm-priority').value = t.priority || 'متوسطة';
                 document.getElementById('tm-deadline').value = t.deadline;
                 document.getElementById('tm-alert-24h').checked = !!t.alerts?.d1;
                 document.getElementById('tm-alert-1h').checked = !!t.alerts?.h1;
@@ -1426,6 +1561,7 @@
                 document.getElementById('task-modal-title').textContent = '📝 إضافة مهمة جديدة';
                 document.getElementById('tm-title').value = '';
                 document.getElementById('tm-category').value = 'دراسة';
+                document.getElementById('tm-priority').value = 'متوسطة';
                 document.getElementById('tm-deadline').value = toLocalDatetimeInput(new Date(Date.now() + 2 * 3600000));
                 document.getElementById('tm-alert-24h').checked = false;
                 document.getElementById('tm-alert-1h').checked = true;
@@ -1456,16 +1592,14 @@
 
         function renderDraftSubtasks() {
             const el = document.getElementById('tm-subtasks-list');
-            if (draftSubtasks.length === 0) {
-                el.innerHTML = `<p class="text-[11px] text-slate-500">مفيش خطوات فرعية لسه (اختياري).</p>`;
-                return;
-            }
-            el.innerHTML = draftSubtasks.map((s, i) => `
-                <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs">
-                    <span class="truncate">${escapeHTML(s.text)}</span>
-                    <button type="button" onclick="removeDraftSubtask(${i})" class="text-rose-400 hover:text-rose-300 font-bold mr-2">✕</button>
-                </div>
-            `).join('');
+            el.innerHTML = draftSubtasks.length === 0
+                ? `<p class="text-[11px] text-slate-500">مفيش خطوات فرعية لسه (اختياري).</p>`
+                : draftSubtasks.map((s, i) => `
+                    <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs">
+                        <span class="truncate">${escapeHTML(s.text)}</span>
+                        <button type="button" onclick="removeDraftSubtask(${i})" class="text-rose-400 hover:text-rose-300 font-bold mr-2">✕</button>
+                    </div>
+                `).join('');
         }
 
         window.handleTaskSave = function(e) {
@@ -1473,6 +1607,7 @@
             const id = document.getElementById('tm-id').value;
             const title = document.getElementById('tm-title').value.trim();
             const category = document.getElementById('tm-category').value;
+            const priority = document.getElementById('tm-priority').value;
             const deadline = document.getElementById('tm-deadline').value;
             const isTopPriority = document.getElementById('tm-top-priority').checked;
             const alerts = {
@@ -1483,32 +1618,25 @@
             };
             if (!title || !deadline) return;
 
-            if (isTopPriority) {
-                state.tasks.forEach(t => t.isTopPriority = false);
-            }
+            if (isTopPriority) state.tasks.forEach(t => t.isTopPriority = false);
 
             if (id) {
                 const idx = state.tasks.findIndex(t => t.id === id);
                 if (idx > -1) {
-                    state.tasks[idx] = {
-                        ...state.tasks[idx],
-                        title, category, deadline, alerts, isTopPriority,
-                        subtasks: draftSubtasks,
-                        alerted: {}
-                    };
+                    state.tasks[idx] = { ...state.tasks[idx], title, category, priority, deadline, alerts, isTopPriority, subtasks: draftSubtasks, alerted: {} };
                 }
-                showToast('تم التعديل ✅', 'تم تحديث المهمة بنجاح.', 'emerald');
+                showToast('تم التعديل ✅', 'تم تحديث المهمة بنجاح.', 'indigo');
             } else {
                 state.tasks.push({
                     id: 'task-' + Date.now(),
-                    title, category, deadline, alerts, alerted: {},
+                    title, category, priority, deadline, alerts, alerted: {},
                     subtasks: draftSubtasks,
                     isTopPriority,
                     completed: false,
                     completedAt: null,
                     latePenaltyApplied: false
                 });
-                showToast('تمت الإضافة 📝', 'المهمة اتضافت وهنبهك حسب المراحل اللي اخترتها.', 'emerald');
+                showToast('تمت الإضافة 📝', 'المهمة اتضافت وهنبهك حسب المراحل المختارة.', 'indigo');
             }
 
             persistState();
@@ -1533,8 +1661,8 @@
             if (t.completed) {
                 t.completedAt = Date.now();
                 const onTime = t.completedAt <= new Date(t.deadline).getTime();
-                const xpGain = onTime ? (t.isTopPriority ? 60 : 40) : 10;
-                addXP(xpGain, `إنجاز مهمة: ${t.title}`);
+                const xpGain = onTime ? (t.isTopPriority ? 50 : 30) : 10;
+                addXP(xpGain);
                 fireAlert(`عاش! +${xpGain} XP 🎉`, onTime ? 'خلصت المهمة قبل الـ Deadline!' : 'مهمة مكتملة (بعد الميعاد).', 'emerald');
             } else {
                 t.completedAt = null;
@@ -1568,8 +1696,8 @@
             if (t.completed) return 'done';
             const diff = new Date(t.deadline).getTime() - Date.now();
             if (diff <= 0) return 'overdue';
-            if (diff <= 2 * 3600000) return 'critical';
-            if (diff <= 24 * 3600000) return 'soon';
+            if (diff < 3600000) return 'critical'; // < 1 hour
+            if (diff < 6 * 3600000) return 'soon'; // < 6 hours
             return 'normal';
         }
 
@@ -1577,13 +1705,13 @@
             const u = getUrgency(t);
             const borderMap = {
                 done: 'border-slate-800 opacity-60',
-                normal: 'border-slate-800 hover:border-emerald-500/40',
+                normal: 'border-slate-800 hover:border-indigo-500/40',
                 soon: 'border-amber-500/50 bg-amber-500/5',
-                critical: 'border-rose-500/70 bg-rose-500/10',
+                critical: 'border-rose-500/75 bg-rose-500/10',
                 overdue: 'border-rose-500 bg-rose-500/15'
             };
             const badgeMap = {
-                normal: 'bg-slate-800 text-slate-300',
+                normal: 'bg-teal-500/15 text-teal-300',
                 soon: 'bg-amber-500/20 text-amber-300',
                 critical: 'bg-rose-500 text-white animate-pulse-slow',
                 overdue: 'bg-rose-600 text-white animate-pulse-slow'
@@ -1597,7 +1725,7 @@
                 <div class="p-4 rounded-2xl border ${isPinnedSlot ? 'border-amber-400/70 bg-gradient-to-br from-amber-500/10 to-slate-900' : borderMap[u]} bg-slate-900/75 transition-all">
                     ${isPinnedSlot ? `<div class="text-[11px] font-black text-amber-400 mb-2 flex items-center gap-1"><span>⭐</span> مهمة اليوم الأهم (Top Priority)</div>` : ''}
                     <div class="flex items-start gap-3">
-                        <button onclick="toggleTaskDone('${t.id}')" class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition-all ${t.completed ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-600 hover:border-emerald-400'}">
+                        <button onclick="toggleTaskDone('${t.id}')" class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition-all ${t.completed ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-600 hover:border-indigo-400'}">
                             ${t.completed ? '✓' : ''}
                         </button>
                         <div class="flex-1 min-w-0">
@@ -1610,7 +1738,8 @@
                             </div>
 
                             <div class="flex flex-wrap items-center gap-2 mt-2 text-[11px] text-slate-400 font-bold">
-                                <span class="px-2 py-0.5 rounded-lg bg-slate-800 text-slate-300">${t.category}</span>
+                                <span class="px-2 py-0.5 rounded-lg bg-slate-800 text-slate-300">${escapeHTML(t.category || 'شخصي')}</span>
+                                <span class="px-2 py-0.5 rounded-lg bg-slate-800 text-slate-300">الأولوية: ${escapeHTML(t.priority || 'متوسطة')}</span>
                                 <span>📅 ${new Date(t.deadline).toLocaleString('ar-EG', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
                             </div>
 
@@ -1618,15 +1747,15 @@
                                 <div class="mt-3 pt-3 border-t border-slate-800/80 space-y-2">
                                     <div class="flex items-center justify-between text-[11px] font-bold">
                                         <span class="text-slate-400">الخطوات الفرعية (${doneSubs}/${subs.length})</span>
-                                        <span class="text-emerald-400">${subPct}%</span>
+                                        <span class="text-indigo-400">${subPct}%</span>
                                     </div>
                                     <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                                        <div class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: ${subPct}%"></div>
+                                        <div class="h-full bg-indigo-500 rounded-full transition-all duration-300" style="width: ${subPct}%"></div>
                                     </div>
                                     <div class="space-y-1.5 pt-1">
                                         ${subs.map(s => `
                                             <label class="flex items-center gap-2 text-xs cursor-pointer ${s.done ? 'line-through text-slate-500' : 'text-slate-300'}">
-                                                <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleSubtask('${t.id}','${s.id}')" class="accent-emerald-500 w-3.5 h-3.5">
+                                                <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleSubtask('${t.id}','${s.id}')" class="accent-indigo-500 w-3.5 h-3.5">
                                                 <span>${escapeHTML(s.text)}</span>
                                             </label>
                                         `).join('')}
@@ -1637,7 +1766,7 @@
 
                         <div class="flex flex-col sm:flex-row items-center gap-1 shrink-0">
                             <button onclick="togglePinTask('${t.id}')" class="p-1.5 rounded-lg hover:bg-amber-500/15 ${t.isTopPriority ? 'text-amber-400' : 'text-slate-500'}" title="تثبيت كمهمة اليوم الأهم">⭐</button>
-                            <button onclick="openTaskModal('${t.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-blue-400 hover:bg-blue-500/10" title="تعديل">✏️</button>
+                            <button onclick="openTaskModal('${t.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-400 hover:bg-indigo-500/10" title="تعديل">✏️</button>
                             <button onclick="deleteTask('${t.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10" title="حذف">🗑️</button>
                         </div>
                     </div>
@@ -1646,15 +1775,23 @@
         }
 
         function renderTasks() {
-            // Update filter buttons style
+            const total = state.tasks.length;
+            const activeCnt = state.tasks.filter(t => !t.completed).length;
+            const completedCnt = state.tasks.filter(t => t.completed).length;
+            const overdueCnt = state.tasks.filter(t => !t.completed && getUrgency(t) === 'overdue').length;
+
+            document.getElementById('cnt-all').textContent = total;
+            document.getElementById('cnt-active').textContent = activeCnt;
+            document.getElementById('cnt-overdue').textContent = overdueCnt;
+            document.getElementById('cnt-completed').textContent = completedCnt;
+
             document.querySelectorAll('.tfilter-btn').forEach(b => {
                 const active = b.dataset.tfilter === taskFilter;
                 b.className = active
-                    ? 'tfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all bg-emerald-500 text-white'
+                    ? 'tfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all bg-indigo-500 text-white'
                     : 'tfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800';
             });
 
-            // Urgent badge on nav
             const urgentCount = state.tasks.filter(t => !t.completed && ['critical', 'overdue'].includes(getUrgency(t))).length;
             ['nav-todo-badge', 'mnav-todo-badge'].forEach(id => {
                 const el = document.getElementById(id);
@@ -1662,7 +1799,6 @@
                 else el.classList.add('hidden');
             });
 
-            // Top Priority Pinned Slot
             const pinned = state.tasks.find(t => t.isTopPriority && !t.completed);
             const pinContainer = document.getElementById('top-priority-container');
             if (pinned) {
@@ -1673,7 +1809,6 @@
                 pinContainer.innerHTML = '';
             }
 
-            // Filter & Search
             const q = (document.getElementById('todo-search')?.value || '').trim().toLowerCase();
             const cat = document.getElementById('todo-cat-filter')?.value || 'all';
 
@@ -1681,7 +1816,7 @@
                 if (pinned && t.id === pinned.id && taskFilter !== 'completed') return false;
                 if (cat !== 'all' && t.category !== cat) return false;
                 if (q && !t.title.toLowerCase().includes(q)) return false;
-                if (taskFilter === 'pending') return !t.completed;
+                if (taskFilter === 'active') return !t.completed;
                 if (taskFilter === 'completed') return t.completed;
                 if (taskFilter === 'overdue') return !t.completed && getUrgency(t) === 'overdue';
                 return true;
@@ -1693,27 +1828,24 @@
             });
 
             const container = document.getElementById('tasks-list');
-            if (list.length === 0) {
-                container.innerHTML = `<div class="text-center py-10 rounded-2xl border border-dashed border-slate-800 text-slate-500 text-sm font-bold">مفيش مهام هنا دلوقتي ✨</div>`;
-            } else {
-                container.innerHTML = list.map(t => renderTaskCard(t, false)).join('');
-            }
+            container.innerHTML = list.length === 0
+                ? `<div class="text-center py-10 rounded-2xl border border-dashed border-slate-800 text-slate-500 text-sm font-bold">مفيش مهام هنا دلوقتي ✨</div>`
+                : list.map(t => renderTaskCard(t, false)).join('');
         }
 
         // ==========================================
-        // 8. SETTINGS & JSON BACKUP
+        // 9. SETTINGS, BACKUP & LOCAL RESET
         // ==========================================
         function renderSettings() {
             document.getElementById('set-daily-kcal').value = state.sugar.dailyKcal;
             document.getElementById('set-daily-egp').value = state.sugar.dailyEgp;
             document.getElementById('set-sound-toggle').checked = state.settings.soundEnabled;
-            document.getElementById('set-reminders-toggle').checked = state.sugar.remindersEnabled;
-            document.getElementById('set-reminder-interval').value = state.sugar.reminderIntervalHours;
+            document.getElementById('set-reminder-interval').value = String(state.sugar.reminderIntervalHours || 0);
             updateNotifLabel();
             renderCustomTimes();
         }
 
-        window.saveCalculatorSettings = function() {
+        window.saveSavingsSettings = function() {
             state.sugar.dailyKcal = Math.max(0, Number(document.getElementById('set-daily-kcal').value) || 0);
             state.sugar.dailyEgp = Math.max(0, Number(document.getElementById('set-daily-egp').value) || 0);
             persistState();
@@ -1726,19 +1858,11 @@
             if (state.settings.soundEnabled) playChime('normal');
         };
 
-        window.toggleSugarReminders = function() {
-            state.sugar.remindersEnabled = document.getElementById('set-reminders-toggle').checked;
-            state.sugar.lastPeriodicReminder = Date.now();
-            persistState();
-            if (state.sugar.remindersEnabled && 'Notification' in window && Notification.permission === 'default') {
-                requestNotifPermission();
-            }
-        };
-
         window.updateReminderInterval = function() {
-            state.sugar.reminderIntervalHours = Number(document.getElementById('set-reminder-interval').value) || 2;
+            state.sugar.reminderIntervalHours = Number(document.getElementById('set-reminder-interval').value) || 0;
             state.sugar.lastPeriodicReminder = Date.now();
             persistState();
+            updateSugarLive();
         };
 
         window.addCustomTime = function() {
@@ -1771,11 +1895,6 @@
                 `).join('');
         }
 
-        window.testSugarAlert = function() {
-            const tip = SOS_TIPS[Math.floor(Math.random() * SOS_TIPS.length)];
-            fireAlert('تذكير حارس السكريات 🛡️', tip, 'emerald');
-        };
-
         window.exportJSON = function() {
             const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
@@ -1800,15 +1919,24 @@
                     renderAll();
                     showToast('تم الاستيراد بنجاح ✅', 'تم استرجاع كل بياناتك ومهامك.', 'emerald');
                 } catch (err) {
-                    showToast('ملف غير صالح ❌', 'تأكد إنك اخترت ملف نسخة احتياطية صحيح (.json).', 'rose');
+                    showToast('ملف غير صالح ❌', 'تأكد إنك اخترت ملف نسخة احتياطية JSON صحيح.', 'rose');
                 }
                 e.target.value = '';
             };
             reader.readAsText(file);
         };
 
+        window.openResetModal = () => openModal('reset-modal');
+        window.confirmLocalReset = function() {
+            state = getDefaultState();
+            persistState();
+            closeModal('reset-modal');
+            renderAll();
+            showToast('تم إعادة الضبط', 'بدأنا من الصفر ببيانات جديدة.', 'amber');
+        };
+
         // ==========================================
-        // 9. HEARTBEAT ENGINE (EVERY 1 SECOND)
+        // 10. BACKGROUND TICKER (EVERY 1 SECOND)
         // ==========================================
         function tick() {
             updateSugarLive();
@@ -1817,7 +1945,6 @@
             let tasksChanged = false;
             let needRerenderTasks = false;
 
-            // Multi-stage Task Alerts & Late Penalty
             state.tasks.forEach(t => {
                 if (t.completed) return;
                 const due = new Date(t.deadline).getTime();
@@ -1847,7 +1974,7 @@
                     }
                     if (!t.latePenaltyApplied) {
                         t.latePenaltyApplied = true; tasksChanged = true; needRerenderTasks = true;
-                        addXP(-15, `تأخير عن ميعاد مهمة: ${t.title}`);
+                        addXP(-15);
                         showToast('خصم -15 XP ⚠️', `عدّى الـ Deadline بتاع "${t.title}"`, 'rose');
                     }
                 }
@@ -1856,39 +1983,41 @@
             if (tasksChanged) persistState();
             if (needRerenderTasks && currentView === 'todo') renderTasks();
 
-            // Sugar Reminders & Proactive Peak Hour Alert
+            // Periodic & Custom Daily Sugar Reminders
             const d = new Date();
             const today = getTodayStr();
             const hhmm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 
-            if (state.sugar.remindersEnabled) {
+            if (state.sugar.reminderIntervalHours > 0) {
                 const intervalMs = state.sugar.reminderIntervalHours * 3600000;
                 if (now - state.sugar.lastPeriodicReminder >= intervalMs) {
                     state.sugar.lastPeriodicReminder = now;
                     persistState();
-                    testSugarAlert();
-                }
-                if (state.sugar.customTimes.includes(hhmm) && state.sugar.lastTriggered[hhmm] !== today) {
-                    state.sugar.lastTriggered[hhmm] = today;
-                    persistState();
-                    fireAlert(`تذكير ${formatTime12h(hhmm)} 🛡️`, 'خليك ثابت وبلاش سكريات دلوقتي!', 'emerald');
+                    const tip = SOS_TIPS[Math.floor(Math.random() * SOS_TIPS.length)];
+                    fireAlert('تذكير حارس السكريات 🛡️', tip, 'emerald');
                 }
             }
 
-            // Proactive 30 mins before Peak Craving Hour
+            if (state.sugar.customTimes.includes(hhmm) && state.sugar.lastTriggered[hhmm] !== today) {
+                state.sugar.lastTriggered[hhmm] = today;
+                persistState();
+                fireAlert(`تذكير ${formatTime12h(hhmm)} 🛡️`, 'خليك ثابت وبلاش سكريات دلوقتي!', 'emerald');
+            }
+
+            // Proactive 30 mins before Peak Weakness Hour
             const peakH = getPeakCravingHour();
             if (peakH !== null) {
                 const preH = (peakH + 23) % 24;
                 if (d.getHours() === preH && d.getMinutes() === 30 && state.sugar.proactiveTriggered[today] !== true) {
                     state.sugar.proactiveTriggered[today] = true;
                     persistState();
-                    fireAlert('تنبيه استباقي لأوقات الضعف ⚠️', `قربت الساعة ${formatHour12(peakH)} (أكتر وقت بتشتهي فيه سكر). جهّز كوباية مية أو مشروب سادة دلوقتي!`, 'amber');
+                    fireAlert('تنبيه استباقي لأوقات الضعف ⚠️', `قربت الساعة ${formatHour12(peakH)}. جهّز كوباية مية أو مشروب سادة دلوقتي!`, 'amber');
                 }
             }
         }
 
         // ==========================================
-        // 10. UTILITIES & INIT
+        // 11. UTILITIES & INITIALIZATION
         // ==========================================
         function getTodayStr() { return toDateStr(new Date()); }
         function toDateStr(d) {
@@ -1913,12 +2042,8 @@
             const h = Math.floor((abs / 3600000) % 24);
             const m = Math.floor((abs / 60000) % 60);
             const s = Math.floor((abs / 1000) % 60);
-            const parts = [];
-            if (d > 0) parts.push(`${d} يوم`);
-            if (h > 0) parts.push(`${h} س`);
-            if (m > 0 || (d === 0 && h > 0)) parts.push(`${m} د`);
-            if (d === 0 && h === 0) parts.push(`${s} ث`);
-            return overdue ? `متأخر بـ ${parts.slice(0, 2).join(' و ')}` : `باقي: ${parts.slice(0, 2).join(' و ')}`;
+            const str = `${d > 0 ? String(d).padStart(2, '0') + 'ي ' : ''}${String(h).padStart(2, '0')}س ${String(m).padStart(2, '0')}د ${String(s).padStart(2, '0')}ث`;
+            return overdue ? `متأخرة منذ ${str}` : `باقي ${str}`;
         }
         function escapeHTML(str) {
             return String(str).replace(/[&<>'"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c]));
@@ -1939,17 +2064,16 @@
             updateHeaderXP();
             updateSugarLive();
             renderDailyCheckIn();
-            updatePeakCravingBanner();
+            renderCravingsTracker();
             renderTasks();
             renderSettings();
             if (currentView === 'achievements') renderAchievements();
         }
 
         window.addEventListener('load', () => {
-            loadLocalState();
+            state = loadLocalForAccount(null);
             switchView('sugar');
             renderAll();
-            initFirebase();
             setInterval(tick, 1000);
         });
     </script>
