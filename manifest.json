@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "حارس السكريات والمهام | Sugar Guard",
+  "short_name": "حارس السكريات",
+  "description": "تطبيق متابعة الامتناع عن السكريات وقائمة المهام بـ Deadline",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "theme_color": "#0f172a",
+  "background_color": "#0f172a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
