@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="dark">
 <head>
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0f172a">
-    <link rel="apple-touch-icon" href="icon-192.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>حارس السكريات والمهام Pro | Sugar Guard & To-Do Pro</title>
+
+    <!-- PWA Meta & Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="apple-touch-icon" href="icon-192.png">
 
     <!-- Google Fonts: Cairo -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,13 +69,6 @@
         }
     </style>
 </head>
-    <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(console.error);
-    });
-  }
-</script>
 <body class="bg-slate-950 text-slate-100 min-h-screen pb-24 md:pb-10 selection:bg-emerald-500/30">
 
     <!-- Ambient Background Glows -->
@@ -107,8 +102,13 @@
                 </div>
             </div>
 
-            <!-- Right Controls: XP Pill + Google Sign-In -->
+            <!-- Right Controls: Audio Badge + XP Pill + Google Sign-In -->
             <div class="flex items-center gap-2 shrink-0">
+                <button onclick="unlockAudio(true)" id="header-audio-badge" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-[10px] sm:text-[11px] font-extrabold text-amber-300 transition-all" title="حالة الصوت">
+                    <span>🔇</span>
+                    <span class="hidden md:inline">اضغط لتفعيل الصوت</span>
+                </button>
+
                 <button onclick="switchView('achievements')" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 hover:bg-amber-500/25 transition-all">
                     <span class="text-sm">🏆</span>
                     <div class="text-right leading-tight">
@@ -175,6 +175,9 @@
                         <button onclick="quickToggleReminders()" id="sugar-reminder-pill" class="text-[11px] font-extrabold px-3 py-1 rounded-full border transition-all">
                             🔔 التنبيهات: متوقفة
                         </button>
+                        <button onclick="openAlarmSettingsJump()" class="px-2.5 py-1 rounded-full bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-[11px] font-extrabold transition-all">
+                            🔊 نغمة الإنذار
+                        </button>
                         <button onclick="openEditStartModal()" class="px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition-all">
                             ✏️ تعديل وقت البداية
                         </button>
@@ -201,36 +204,87 @@
                     </div>
                 </div>
 
-                <!-- Live Calories & Money Saved Cards -->
+                <!-- Savings Counters (Calories & EGP) -->
                 <div class="grid grid-cols-2 gap-3 mb-5">
                     <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between">
                         <div>
                             <p class="text-[11px] font-bold text-emerald-300/80">سعرات وفّرتها</p>
-                            <p id="sg-kcal-saved" class="text-xl sm:text-2xl font-black text-emerald-400 mt-0.5">0</p>
-                            <p class="text-[10px] text-slate-400">سعر حراري (kcal)</p>
+                            <p class="text-lg sm:text-xl font-black text-emerald-400 mt-0.5"><span id="sg-kcal-saved">0</span> <span class="text-xs font-bold">kcal</span></p>
                         </div>
-                        <span class="text-2xl sm:text-3xl">🔥</span>
+                        <span class="text-2xl">🔥</span>
                     </div>
                     <div class="p-3.5 rounded-2xl bg-teal-500/10 border border-teal-500/25 flex items-center justify-between">
                         <div>
                             <p class="text-[11px] font-bold text-teal-300/80">فلوس وفّرتها</p>
-                            <p id="sg-money-saved" class="text-xl sm:text-2xl font-black text-teal-400 mt-0.5">0</p>
-                            <p class="text-[10px] text-slate-400">جنيه مصري (ج.م)</p>
+                            <p class="text-lg sm:text-xl font-black text-teal-400 mt-0.5"><span id="sg-money-saved">0</span> <span class="text-xs font-bold">ج.م</span></p>
                         </div>
-                        <span class="text-2xl sm:text-3xl">💰</span>
+                        <span class="text-2xl">💰</span>
                     </div>
                 </div>
 
-                <!-- Prominent SOS & Relapse Actions -->
+                <!-- Primary Action Buttons: SOS & Relapse -->
                 <div class="flex flex-col sm:flex-row gap-3">
-                    <button onclick="openSOSModal()" class="flex-1 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-rose-600 to-red-500 hover:from-rose-500 hover:to-red-400 text-white font-black text-sm sm:text-base animate-sos-pulse transition-all active:scale-95 flex items-center justify-center gap-2">
+                    <button onclick="openSOSModal()" class="flex-1 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-black text-sm shadow-lg shadow-rose-500/25 animate-sos-pulse transition-all active:scale-95 flex items-center justify-center gap-2">
                         <span>🚨</span>
-                        <span>طوارئ! نفسي في سكر (SOS)</span>
+                        <span>طوارئ! مشتهي سكر دلوقتي (SOS)</span>
                     </button>
-                    <button onclick="openRelapseModal()" class="py-3.5 px-4 rounded-2xl bg-slate-900 hover:bg-rose-500/15 hover:text-rose-400 border border-slate-800 text-slate-400 font-bold text-xs sm:text-sm transition-all">
-                        انتكاسة / تصفير العداد 😔
+                    <button onclick="openRelapseModal()" class="py-3.5 px-4 rounded-2xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 border border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition-all">
+                        😔 لخبطت (تصفير العداد)
                     </button>
                 </div>
+            </div>
+
+            <!-- Loud Alarm Ringtone Quick Card in Sugar Guard -->
+            <div class="glass rounded-3xl border border-rose-500/30 p-5 sm:p-6 bg-gradient-to-br from-rose-950/20 via-slate-900/90 to-slate-900/90">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h3 class="text-base font-black flex items-center gap-2 text-rose-300">
+                            <span>📢</span> إعدادات صوت التنبيه القوي (للـ APK والموبايل)
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-0.5">نغمات عالية النفاذ بترددات مزدوجة + اهتزاز قوي وشاشة إنذار كاملة</p>
+                    </div>
+                    <span id="sg-audio-status-pill" class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[11px] font-extrabold">
+                        اضغط لتفعيل الصوت 🔇
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4">
+                    <button type="button" onclick="selectAlarmTone('siren')" data-tone="siren" class="alarm-tone-btn p-3 rounded-2xl border text-right transition-all">
+                        <div class="text-sm font-black">🚨 إنذار طوارئ قوي</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">صفارة مترددة عالية النفاذ</div>
+                    </button>
+                    <button type="button" onclick="selectAlarmTone('bell')" data-tone="bell" class="alarm-tone-btn p-3 rounded-2xl border text-right transition-all">
+                        <div class="text-sm font-black">⏰ جرس منبه متكرر</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">رنين جرس مزدوج حاد</div>
+                    </button>
+                    <button type="button" onclick="selectAlarmTone('radar')" data-tone="radar" class="alarm-tone-btn p-3 rounded-2xl border text-right transition-all">
+                        <div class="text-sm font-black">📡 نبض عاجل</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">3 نبضات سريعة متتالية</div>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center mb-4">
+                    <div class="p-3 rounded-2xl bg-slate-900/90 border border-slate-800">
+                        <div class="flex items-center justify-between text-xs font-extrabold mb-1.5">
+                            <span>🔊 مستوى قوة الصوت</span>
+                            <span id="sg-vol-label" class="text-emerald-400">100%</span>
+                        </div>
+                        <input type="range" id="sg-vol-slider" min="30" max="100" step="5" value="100" oninput="updateAlarmVolume(this.value)" class="w-full accent-rose-500 cursor-pointer">
+                    </div>
+
+                    <label class="flex items-center justify-between p-3 rounded-2xl bg-slate-900/90 border border-slate-800 cursor-pointer">
+                        <div>
+                            <p class="text-xs font-extrabold text-slate-200">🔁 تكرار الرنين المستمر</p>
+                            <p class="text-[10px] text-slate-400">يفضل يرن لحد 45 ثانية أو لما توقفه</p>
+                        </div>
+                        <input type="checkbox" id="sg-loop-toggle" onchange="toggleAlarmLoop(this.checked)" class="accent-rose-500 w-5 h-5">
+                    </label>
+                </div>
+
+                <button type="button" onclick="testLoudAlarm()" class="w-full py-3 px-5 rounded-2xl bg-gradient-to-r from-rose-600 to-orange-500 hover:from-rose-500 hover:to-orange-400 text-white font-black text-sm shadow-lg shadow-rose-500/25 transition-all active:scale-95 flex items-center justify-center gap-2">
+                    <span>🔊</span>
+                    <span>تجربة الصوت القوي الآن</span>
+                </button>
             </div>
 
             <!-- Daily Check-in Card -->
@@ -439,29 +493,57 @@
             </div>
 
             <!-- Notifications & Sound Settings -->
-            <div class="glass rounded-3xl border border-slate-800 p-5 sm:p-6 space-y-4">
-                <h3 class="text-base font-black flex items-center gap-2">
-                    <span>🔔</span> التنبيهات والصوت
-                </h3>
+            <div id="settings-alarm-card" class="glass rounded-3xl border border-slate-800 p-5 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-base font-black flex items-center gap-2">
+                        <span>🔔</span> التنبيهات والصوت القوي
+                    </h3>
+                    <span id="set-audio-status-pill" class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[11px] font-extrabold">
+                        اضغط لتفعيل الصوت 🔇
+                    </span>
+                </div>
 
                 <div class="flex flex-wrap items-center gap-2.5">
                     <button onclick="requestNotifPermission()" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border border-amber-500/30 text-xs font-extrabold">
                         🔔 <span id="notif-perm-label">تفعيل إشعارات المتصفح</span>
                     </button>
-                    <button onclick="testAlertAndSound()" class="px-3.5 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 text-xs font-extrabold">
-                        🔊 تجربة التنبيه والصوت
+                    <button onclick="testLoudAlarm()" class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-xs font-extrabold">
+                        🔊 تجربة الصوت القوي الآن
                     </button>
                 </div>
 
                 <div class="flex items-center justify-between pt-3 border-t border-slate-800">
                     <div>
-                        <p class="text-sm font-bold">صوت التنبيهات (Web Audio)</p>
-                        <p class="text-xs text-slate-400">تشغيل نغمة عند تنبيهات المهام والسكر</p>
+                        <p class="text-sm font-bold">صوت التنبيهات القوي (Web Audio)</p>
+                        <p class="text-xs text-slate-400">تشغيل نغمة عالية + اهتزاز عند تنبيهات المهام والسكر</p>
                     </div>
                     <label class="relative inline-flex items-center cursor-pointer">
                         <input type="checkbox" id="set-sound-toggle" class="sr-only peer" onchange="toggleSoundSetting()">
                         <div class="w-11 h-6 bg-slate-700 rounded-full peer peer-checked:after:-translate-x-full after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
                     </label>
+                </div>
+
+                <div class="pt-3 border-t border-slate-800 space-y-3">
+                    <p class="text-xs font-bold text-slate-400">اختيار نغمة الإنذار:</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <button type="button" onclick="selectAlarmTone('siren')" data-tone="siren" class="alarm-tone-btn p-2.5 rounded-xl border text-right text-xs font-extrabold transition-all">🚨 إنذار طوارئ قوي</button>
+                        <button type="button" onclick="selectAlarmTone('bell')" data-tone="bell" class="alarm-tone-btn p-2.5 rounded-xl border text-right text-xs font-extrabold transition-all">⏰ جرس منبه متكرر</button>
+                        <button type="button" onclick="selectAlarmTone('radar')" data-tone="radar" class="alarm-tone-btn p-2.5 rounded-xl border text-right text-xs font-extrabold transition-all">📡 نبض عاجل</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-slate-400 mb-1">
+                                <span>قوة الصوت</span>
+                                <span id="set-vol-label" class="text-emerald-400">100%</span>
+                            </div>
+                            <input type="range" id="set-vol-slider" min="30" max="100" step="5" value="100" oninput="updateAlarmVolume(this.value)" class="w-full accent-rose-500 cursor-pointer">
+                        </div>
+                        <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900 border border-slate-800 cursor-pointer text-xs font-bold">
+                            <span>🔁 تكرار الرنين (حتى 45 ثانية)</span>
+                            <input type="checkbox" id="set-loop-toggle" onchange="toggleAlarmLoop(this.checked)" class="accent-rose-500 w-4 h-4">
+                        </label>
+                    </div>
                 </div>
 
                 <div class="pt-3 border-t border-slate-800">
@@ -702,15 +784,44 @@
     </div>
 
     <!-- ========================================== -->
+    <!-- MODAL 4: FULL-SCREEN LOUD ALARM OVERLAY    -->
+    <!-- ========================================== -->
+    <div id="alarm-overlay" class="fixed inset-0 z-[95] hidden items-center justify-center p-4 bg-slate-950/95 backdrop-blur-xl">
+        <div class="w-full max-w-md rounded-3xl border-2 border-rose-500 bg-gradient-to-b from-rose-950/90 via-slate-900 to-slate-950 p-6 sm:p-8 text-center shadow-2xl shadow-rose-500/30 relative overflow-hidden">
+            <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-rose-500/20 border-2 border-rose-500 flex items-center justify-center text-5xl animate-bounce">
+                🚨
+            </div>
+            <span id="alarm-overlay-badge" class="inline-block px-3.5 py-1 rounded-full bg-rose-500/25 text-rose-300 border border-rose-500/40 text-xs font-black mb-2">
+                تنبيه عاجل
+            </span>
+            <h2 id="alarm-overlay-title" class="text-xl sm:text-2xl font-black text-white leading-snug mb-2">
+                ⚠️ تنبيه حارس السكريات!
+            </h2>
+            <p id="alarm-overlay-body" class="text-sm text-slate-300 leading-relaxed mb-6">
+                خليك ثابت وبلاش سكريات دلوقتي!
+            </p>
+
+            <div class="space-y-3">
+                <button onclick="dismissActiveAlarm()" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-base shadow-xl shadow-emerald-500/30 transition-all active:scale-95">
+                    ✅ إيقاف الصوت والتأكيد
+                </button>
+                <button id="alarm-snooze-btn" onclick="snoozeActiveAlarm()" class="w-full py-3.5 px-5 rounded-2xl bg-slate-800 hover:bg-amber-500/20 hover:text-amber-300 border border-slate-700 text-slate-200 font-extrabold text-sm transition-all active:scale-95">
+                    💤 غفوة 5 دقائق (Snooze)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
     <!-- APPLICATION LOGIC (FIREBASE v10.12.2)      -->
     <!-- ========================================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         // ==========================================
-        // 1. HARDCODED FIREBASE CONFIGURATION
+        // 1. SAFE FIREBASE INITIALIZATION
         // ==========================================
         const firebaseConfig = {
             apiKey: "AIzaSyAhPVLgFnATmaQW4qCDZAz7r99LtH7mIeI",
@@ -722,10 +833,19 @@
             measurementId: "G-HLB19QDGF8"
         };
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-        const googleProvider = new GoogleAuthProvider();
+        let app = null;
+        let auth = null;
+        let db = null;
+        let googleProvider = null;
+
+        try {
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+            googleProvider = new GoogleAuthProvider();
+        } catch (initErr) {
+            console.warn('Firebase init fallback to local mode:', initErr);
+        }
 
         // ==========================================
         // 2. CONSTANTS & DEFAULT STATE
@@ -794,10 +914,13 @@
                 ],
                 gamification: {
                     xp: 0,
-                    badges: {} // { badgeId: unlockTimestamp }
+                    badges: {}
                 },
                 settings: {
-                    soundEnabled: true
+                    soundEnabled: true,
+                    alarmTone: 'siren', // 'siren' | 'bell' | 'radar'
+                    alarmVolume: 100,   // 30 to 100
+                    alarmLoop: true
                 }
             };
         }
@@ -814,6 +937,11 @@
         let sosInterval = null;
         let sosSeconds = 60;
         let audioCtx = null;
+        let audioUnlocked = false;
+        let activeAlarmLoopTimer = null;
+        let activeAlarmAutoStopTimer = null;
+        let activeAlarmPayload = null;
+        let snoozedAlerts = [];
 
         // ==========================================
         // 3. ISOLATED STORAGE & FIRESTORE SYNC
@@ -846,6 +974,7 @@
             const dot = document.getElementById('sync-status-dot');
             const text = document.getElementById('sync-status-text');
             const badge = document.getElementById('settings-sync-badge');
+            if (!dot || !text || !badge) return;
 
             if (mode === 'synced') {
                 dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
@@ -870,12 +999,13 @@
             const uid = currentUser ? currentUser.uid : null;
             saveLocalForAccount(state, uid);
 
-            if (pushToCloud && currentUser && !isApplyingRemote) {
+            if (pushToCloud && currentUser && db && !isApplyingRemote) {
                 syncToFirestore(currentUser.uid);
             }
         }
 
         async function syncToFirestore(uid) {
+            if (!db) return;
             try {
                 setSyncStatus('syncing');
                 const userDocRef = doc(db, 'users', uid);
@@ -897,13 +1027,13 @@
             if (code === 'auth/unauthorized-domain') {
                 showToast(
                     'الدومين غير مصرح به في Firebase ⚠️',
-                    'ادخل على Firebase Authentication ← Settings ← Authorized domains وضيف الدومين بتاعك (مثلاً username.github.io).',
+                    'ادخل على Firebase Authentication ← Settings ← Authorized domains وضيف الدومين بتاعك (مثلاً omarw9087-rgb.github.io).',
                     'rose'
                 );
             } else if (code === 'permission-denied') {
                 showToast(
                     'صلاحيات Firestore مقفولة 🔒',
-                    'ادخل على Firestore Database ← Rules وانشر القواعد (Publish) اللي بتسمح للقراءة والكتابة لـ request.auth != null.',
+                    'ادخل على Firestore Database ← Rules وانشر القواعد (Publish) اللي بتسمح لـ request.auth != null.',
                     'rose'
                 );
             } else if (code === 'auth/popup-blocked') {
@@ -912,7 +1042,7 @@
                     'اسمح بالنوافذ المنبثقة (Pop-ups) للموقع ده وحاول تسجّل دخول بجوجل تاني.',
                     'amber'
                 );
-            } else if (code !== 'auth/popup-closed-by-user') {
+            } else if (code !== 'auth/popup-closed-by-user' && code !== 'auth/operation-not-supported-in-this-environment') {
                 showToast('تنبيه Firebase', err?.message || 'حدث خطأ أثناء الاتصال بالسحابة. بياناتك محفوظة محلياً.', 'amber');
             }
         }
@@ -956,81 +1086,98 @@
                 : 'متصل بالسحابة';
         }
 
-        onAuthStateChanged(auth, async (user) => {
-            if (unsubscribeSnapshot) {
-                unsubscribeSnapshot();
-                unsubscribeSnapshot = null;
-            }
-            currentUser = user;
-            updateAuthUI(user);
+        if (auth && db) {
+            onAuthStateChanged(auth, async (user) => {
+                if (unsubscribeSnapshot) {
+                    unsubscribeSnapshot();
+                    unsubscribeSnapshot = null;
+                }
+                currentUser = user;
+                updateAuthUI(user);
 
-            if (!user) {
-                state = loadLocalForAccount(null);
-                renderAll();
-                return;
-            }
-
-            // Load user's isolated local cache first for instant UI
-            const cachedUserState = localStorage.getItem(getStorageKey(user.uid));
-            if (cachedUserState) {
-                state = loadLocalForAccount(user.uid);
-                renderAll();
-            }
-
-            setSyncStatus('syncing');
-            const userDocRef = doc(db, 'users', user.uid);
-
-            try {
-                const snap = await getDoc(userDocRef);
-                if (!snap.exists()) {
-                    // First-time sign-in: upload existing local guest state automatically
-                    const guestState = loadLocalForAccount(null);
-                    state = guestState;
-                    state.updatedAt = Date.now();
-                    saveLocalForAccount(state, user.uid);
-                    await setDoc(userDocRef, state, { merge: true });
-                    lastSyncedAt = Date.now();
-                    updateLastSyncedLabel();
-                    setSyncStatus('synced');
+                if (!user) {
+                    state = loadLocalForAccount(null);
                     renderAll();
-                    showToast('تم رفع بياناتك للسحابة ☁️', 'مهامك وعدادك دلوقتي متزامنين على حساب جوجل!', 'emerald');
+                    return;
                 }
 
-                // Real-time two-way listener
-                unsubscribeSnapshot = onSnapshot(userDocRef, (docSnap) => {
-                    if (!docSnap.exists()) return;
-                    if (docSnap.metadata.hasPendingWrites) return;
-                    const remoteData = docSnap.data();
-                    if ((remoteData.updatedAt || 0) > (state.updatedAt || 0)) {
-                        isApplyingRemote = true;
-                        state = deepMerge(getDefaultState(), remoteData);
+                const cachedUserState = localStorage.getItem(getStorageKey(user.uid));
+                if (cachedUserState) {
+                    state = loadLocalForAccount(user.uid);
+                    renderAll();
+                }
+
+                setSyncStatus('syncing');
+                const userDocRef = doc(db, 'users', user.uid);
+
+                try {
+                    const snap = await getDoc(userDocRef);
+                    if (!snap.exists()) {
+                        const guestState = loadLocalForAccount(null);
+                        state = guestState;
+                        state.updatedAt = Date.now();
                         saveLocalForAccount(state, user.uid);
+                        await setDoc(userDocRef, state, { merge: true });
+                        lastSyncedAt = Date.now();
+                        updateLastSyncedLabel();
+                        setSyncStatus('synced');
                         renderAll();
-                        isApplyingRemote = false;
+                        showToast('تم رفع بياناتك للسحابة ☁️', 'مهامك وعدادك دلوقتي متزامنين على حساب جوجل!', 'emerald');
                     }
-                    lastSyncedAt = Date.now();
-                    updateLastSyncedLabel();
-                    setSyncStatus('synced');
-                }, (err) => {
+
+                    unsubscribeSnapshot = onSnapshot(userDocRef, (docSnap) => {
+                        if (!docSnap.exists()) return;
+                        if (docSnap.metadata.hasPendingWrites) return;
+                        const remoteData = docSnap.data();
+                        if ((remoteData.updatedAt || 0) > (state.updatedAt || 0)) {
+                            isApplyingRemote = true;
+                            state = deepMerge(getDefaultState(), remoteData);
+                            saveLocalForAccount(state, user.uid);
+                            renderAll();
+                            isApplyingRemote = false;
+                        }
+                        lastSyncedAt = Date.now();
+                        updateLastSyncedLabel();
+                        setSyncStatus('synced');
+                    }, (err) => {
+                        handleFirebaseError(err);
+                        setSyncStatus('local', 'خطأ مزامنة');
+                    });
+                } catch (err) {
                     handleFirebaseError(err);
                     setSyncStatus('local', 'خطأ مزامنة');
-                });
-            } catch (err) {
-                handleFirebaseError(err);
-                setSyncStatus('local', 'خطأ مزامنة');
-            }
-        });
+                }
+            });
+
+            getRedirectResult(auth).catch((err) => {
+                if (err) handleFirebaseError(err);
+            });
+        }
 
         window.signInWithGoogle = async function() {
+            if (!auth || !googleProvider) {
+                showToast('وضع المعاينة المحلي', 'تسجيل الدخول بجوجل يشتغل بعد رفع الملف على رابط HTTPS زي GitHub Pages.', 'amber');
+                return;
+            }
             try {
                 await signInWithPopup(auth, googleProvider);
                 showToast('أهلاً بيك! 🎉', 'تم تسجيل الدخول بحساب جوجل بنجاح.', 'emerald');
             } catch (err) {
+                if (err?.code === 'auth/popup-blocked') {
+                    try {
+                        await signInWithRedirect(auth, googleProvider);
+                        return;
+                    } catch (redirErr) {
+                        handleFirebaseError(redirErr);
+                        return;
+                    }
+                }
                 handleFirebaseError(err);
             }
         };
 
         window.signOutGoogle = async function() {
+            if (!auth) return;
             try {
                 await signOut(auth);
                 showToast('تم تسجيل الخروج', 'رجعنا لوضع الحفظ المحلي (Guest).', 'amber');
@@ -1043,7 +1190,7 @@
             if (currentUser) {
                 switchView('settings');
             } else {
-                signInWithGoogle();
+                window.signInWithGoogle();
             }
         };
 
@@ -1053,80 +1200,311 @@
         };
 
         // ==========================================
-        // 4. NAVIGATION & MODALS
+        // 4. LOUD MULTI-TONE WEB AUDIO ALARM SYSTEM
         // ==========================================
-        window.switchView = function(view) {
-            currentView = view;
-            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
-            document.getElementById(`view-${view}`).classList.remove('hidden');
-
-            document.querySelectorAll('.nav-tab').forEach(btn => {
-                const active = btn.dataset.nav === view;
-                btn.className = active
-                    ? 'nav-tab flex-1 py-2 px-4 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2 transition-all bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                    : 'nav-tab flex-1 py-2 px-4 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2 transition-all text-slate-400 hover:bg-slate-800/70 hover:text-slate-200';
-            });
-
-            document.querySelectorAll('.mnav-btn').forEach(btn => {
-                const active = btn.dataset.mnav === view;
-                btn.className = active
-                    ? 'mnav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl transition-all text-emerald-400 bg-emerald-500/10'
-                    : 'mnav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl transition-all text-slate-400';
-            });
-
-            if (view === 'achievements') renderAchievements();
-            if (view === 'todo') renderTasks();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
-
-        function openModal(id) {
-            const m = document.getElementById(id);
-            m.classList.remove('hidden');
-            m.classList.add('flex');
+        function ensureAudioContext() {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            if (!audioCtx) audioCtx = new AC();
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
         }
-        window.closeModal = function(id) {
-            const m = document.getElementById(id);
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        };
 
-        // ==========================================
-        // 5. AUDIO, TOASTS & BROWSER NOTIFICATIONS
-        // ==========================================
-        window.playChime = function(type = 'normal') {
-            if (!state.settings.soundEnabled) return;
-            try {
-                const AC = window.AudioContext || window.webkitAudioContext;
-                if (!audioCtx) audioCtx = new AC();
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-                const now = audioCtx.currentTime;
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
+        function updateAudioStatusUI() {
+            const unlocked = Boolean(audioCtx && audioCtx.state === 'running');
+            audioUnlocked = unlocked;
 
-                if (type === 'urgent') {
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(660, now);
-                    osc.frequency.setValueAtTime(880, now + 0.14);
-                    gain.gain.setValueAtTime(0.2, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-                    osc.start(now);
-                    osc.stop(now + 0.45);
-                } else {
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(523.25, now);
-                    osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.16);
-                    gain.gain.setValueAtTime(0.16, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
-                    osc.start(now);
-                    osc.stop(now + 0.4);
+            const headerBadge = document.getElementById('header-audio-badge');
+            const sgPill = document.getElementById('sg-audio-status-pill');
+            const setPill = document.getElementById('set-audio-status-pill');
+
+            if (unlocked) {
+                if (headerBadge) {
+                    headerBadge.className = 'flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] sm:text-[11px] font-extrabold text-emerald-300 transition-all';
+                    headerBadge.innerHTML = '<span>🔊</span><span class="hidden md:inline">الصوت مفعل</span>';
                 }
-            } catch (e) {}
+                if (sgPill) {
+                    sgPill.className = 'px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-extrabold';
+                    sgPill.textContent = 'الصوت مفعل 🔊';
+                }
+                if (setPill) {
+                    setPill.className = 'px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-extrabold';
+                    setPill.textContent = 'الصوت مفعل 🔊';
+                }
+            } else {
+                if (headerBadge) {
+                    headerBadge.className = 'flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-[10px] sm:text-[11px] font-extrabold text-amber-300 transition-all animate-pulse';
+                    headerBadge.innerHTML = '<span>🔇</span><span class="hidden md:inline">اضغط لتفعيل الصوت</span>';
+                }
+                if (sgPill) {
+                    sgPill.className = 'px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[11px] font-extrabold';
+                    sgPill.textContent = 'اضغط لتفعيل الصوت 🔇';
+                }
+                if (setPill) {
+                    setPill.className = 'px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[11px] font-extrabold';
+                    setPill.textContent = 'اضغط لتفعيل الصوت 🔇';
+                }
+            }
+        }
+
+        window.unlockAudio = function(showFeedback = false) {
+            const ctx = ensureAudioContext();
+            if (!ctx) return;
+            ctx.resume().then(() => {
+                const osc = ctx.createOscillator();
+                const g = ctx.createGain();
+                g.gain.value = 0.0001;
+                osc.connect(g);
+                g.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.02);
+                updateAudioStatusUI();
+                if (showFeedback) {
+                    showToast('الصوت مفعّل وجاهز 🔊', 'نغمة التنبيه القوية هتشتغل بأعلى صوت في ميعادها.', 'emerald');
+                }
+            }).catch(() => {});
         };
+
+        ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
+            window.addEventListener(evt, () => {
+                if (!audioUnlocked) window.unlockAudio(false);
+            }, { passive: true });
+        });
+
+        function playLoudBurst(toneOverride = null) {
+            if (!state.settings.soundEnabled) return;
+            const ctx = ensureAudioContext();
+            if (!ctx) return;
+
+            const tone = toneOverride || state.settings.alarmTone || 'siren';
+            const vol = Math.min(1, Math.max(0.3, (Number(state.settings.alarmVolume) || 100) / 100));
+            const now = ctx.currentTime;
+
+            const masterGain = ctx.createGain();
+            masterGain.gain.setValueAtTime(vol, now);
+            masterGain.connect(ctx.destination);
+
+            if (tone === 'siren') {
+                // Emergency Siren: Alternating 880Hz <-> 1320Hz dual sawtooth/square oscillators
+                const freqs = [880, 1320, 880, 1320];
+                freqs.forEach((f, idx) => {
+                    const t0 = now + idx * 0.22;
+                    const osc1 = ctx.createOscillator();
+                    const osc2 = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    osc1.type = 'sawtooth';
+                    osc2.type = 'square';
+                    osc1.frequency.setValueAtTime(f, t0);
+                    osc2.frequency.setValueAtTime(f * 1.005, t0);
+                    g.gain.setValueAtTime(0.01, t0);
+                    g.gain.linearRampToValueAtTime(0.95, t0 + 0.02);
+                    g.gain.setValueAtTime(0.95, t0 + 0.19);
+                    g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.215);
+                    osc1.connect(g);
+                    osc2.connect(g);
+                    g.connect(masterGain);
+                    osc1.start(t0);
+                    osc2.start(t0);
+                    osc1.stop(t0 + 0.22);
+                    osc2.stop(t0 + 0.22);
+                });
+            } else if (tone === 'bell') {
+                // Classic Alarm Bell: Sharp double-ring bursts (1046Hz + 1568Hz)
+                [0, 0.36].forEach((offset) => {
+                    for (let strike = 0; strike < 4; strike++) {
+                        const t0 = now + offset + strike * 0.065;
+                        const oscA = ctx.createOscillator();
+                        const oscB = ctx.createOscillator();
+                        const g = ctx.createGain();
+                        oscA.type = 'square';
+                        oscB.type = 'triangle';
+                        oscA.frequency.setValueAtTime(1046.5, t0);
+                        oscB.frequency.setValueAtTime(1567.98, t0);
+                        g.gain.setValueAtTime(0.95, t0);
+                        g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.06);
+                        oscA.connect(g);
+                        oscB.connect(g);
+                        g.connect(masterGain);
+                        oscA.start(t0);
+                        oscB.start(t0);
+                        oscA.stop(t0 + 0.062);
+                        oscB.stop(t0 + 0.062);
+                    }
+                });
+            } else {
+                // Urgent Radar Beep: Rapid triple high-pitched beeps (1200Hz)
+                [0, 0.18, 0.36].forEach((offset) => {
+                    const t0 = now + offset;
+                    const osc = ctx.createOscillator();
+                    const sub = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    osc.type = 'square';
+                    sub.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(1200, t0);
+                    sub.frequency.setValueAtTime(2400, t0);
+                    g.gain.setValueAtTime(0.01, t0);
+                    g.gain.linearRampToValueAtTime(0.95, t0 + 0.015);
+                    g.gain.setValueAtTime(0.95, t0 + 0.11);
+                    g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.135);
+                    osc.connect(g);
+                    sub.connect(g);
+                    g.connect(masterGain);
+                    osc.start(t0);
+                    sub.start(t0);
+                    osc.stop(t0 + 0.14);
+                    sub.stop(t0 + 0.14);
+                });
+            }
+        }
+
+        window.playChime = function(type = 'normal') {
+            playLoudBurst(type === 'urgent' ? 'siren' : null);
+        };
+
+        function triggerStrongVibration() {
+            if ('vibrate' in navigator) {
+                try { navigator.vibrate([600, 200, 600, 200, 1000]); } catch (e) {}
+            }
+        }
+
+        function stopActiveAlarmSound() {
+            if (activeAlarmLoopTimer) {
+                clearInterval(activeAlarmLoopTimer);
+                activeAlarmLoopTimer = null;
+            }
+            if (activeAlarmAutoStopTimer) {
+                clearTimeout(activeAlarmAutoStopTimer);
+                activeAlarmAutoStopTimer = null;
+            }
+            if ('vibrate' in navigator) {
+                try { navigator.vibrate(0); } catch (e) {}
+            }
+        }
+
+        function triggerFullAlarmOverlay(title, body, tone = 'rose', badgeText = 'تنبيه عاجل') {
+            stopActiveAlarmSound();
+            activeAlarmPayload = { title, body, tone, badgeText };
+
+            document.getElementById('alarm-overlay-badge').textContent = badgeText;
+            document.getElementById('alarm-overlay-title').textContent = title;
+            document.getElementById('alarm-overlay-body').textContent = body;
+            window.openModal('alarm-overlay');
+
+            playLoudBurst();
+            triggerStrongVibration();
+
+            if (state.settings.alarmLoop !== false && state.settings.soundEnabled) {
+                activeAlarmLoopTimer = setInterval(() => {
+                    playLoudBurst();
+                    triggerStrongVibration();
+                }, 1350);
+
+                // Safety auto-stop after 45 seconds
+                activeAlarmAutoStopTimer = setTimeout(() => {
+                    stopActiveAlarmSound();
+                }, 45000);
+            }
+        }
+
+        window.dismissActiveAlarm = function() {
+            stopActiveAlarmSound();
+            activeAlarmPayload = null;
+            window.closeModal('alarm-overlay');
+        };
+
+        window.snoozeActiveAlarm = function() {
+            const payload = activeAlarmPayload;
+            stopActiveAlarmSound();
+            window.closeModal('alarm-overlay');
+            if (payload) {
+                snoozedAlerts.push({
+                    id: 'snz-' + Date.now(),
+                    triggerAt: Date.now() + 5 * 60000,
+                    title: payload.title,
+                    body: payload.body,
+                    tone: payload.tone,
+                    badgeText: '💤 غفوة 5 دقائق'
+                });
+                showToast('تمت الغفوة 💤', 'هنبهك تاني بصوت عالي بعد 5 دقايق.', 'amber');
+            }
+            activeAlarmPayload = null;
+        };
+
+        window.testLoudAlarm = function() {
+            window.unlockAudio(false);
+            triggerFullAlarmOverlay(
+                '🔊 تجربة صوت الإنذار القوي!',
+                'ده الصوت والاهتزاز اللي هيشتغلوا لما ييجي ميعاد مهمة أو تنبيه السكريات.',
+                'rose',
+                'اختبار الصوت القوي'
+            );
+        };
+
+        window.openAlarmSettingsJump = function() {
+            window.switchView('settings');
+            setTimeout(() => {
+                document.getElementById('settings-alarm-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        };
+
+        window.selectAlarmTone = function(tone) {
+            state.settings.alarmTone = tone;
+            persistState();
+            renderAlarmControlsUI();
+            window.unlockAudio(false);
+            playLoudBurst(tone);
+            triggerStrongVibration();
+        };
+
+        window.updateAlarmVolume = function(val) {
+            state.settings.alarmVolume = Math.min(100, Math.max(30, Number(val) || 100));
+            persistState();
+            renderAlarmControlsUI();
+        };
+
+        window.toggleAlarmLoop = function(checked) {
+            state.settings.alarmLoop = Boolean(checked);
+            persistState();
+            renderAlarmControlsUI();
+        };
+
+        function renderAlarmControlsUI() {
+            const currentTone = state.settings.alarmTone || 'siren';
+            const vol = state.settings.alarmVolume || 100;
+            const loop = state.settings.alarmLoop !== false;
+
+            document.querySelectorAll('.alarm-tone-btn').forEach(btn => {
+                const isSelected = btn.dataset.tone === currentTone;
+                if (btn.classList.contains('p-3')) {
+                    btn.className = isSelected
+                        ? 'alarm-tone-btn p-3 rounded-2xl border text-right transition-all bg-rose-500/20 border-rose-500 text-rose-200 shadow-lg shadow-rose-500/10'
+                        : 'alarm-tone-btn p-3 rounded-2xl border text-right transition-all bg-slate-900/90 border-slate-800 text-slate-300 hover:border-slate-700';
+                } else {
+                    btn.className = isSelected
+                        ? 'alarm-tone-btn p-2.5 rounded-xl border text-right text-xs font-extrabold transition-all bg-rose-500/20 border-rose-500 text-rose-200'
+                        : 'alarm-tone-btn p-2.5 rounded-xl border text-right text-xs font-extrabold transition-all bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-700';
+                }
+            });
+
+            ['sg-vol-slider', 'set-vol-slider'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = vol;
+            });
+            ['sg-vol-label', 'set-vol-label'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = `${vol}%`;
+            });
+            ['sg-loop-toggle', 'set-loop-toggle'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.checked = loop;
+            });
+        }
 
         function showToast(title, msg, tone = 'emerald') {
             const container = document.getElementById('toast-container');
+            if (!container) return;
             const borders = { emerald: 'border-emerald-500', amber: 'border-amber-500', rose: 'border-rose-500', indigo: 'border-indigo-500' };
             const icons = { emerald: '🛡️', amber: '⏰', rose: '🚨', indigo: '🏆' };
             const el = document.createElement('div');
@@ -1147,431 +1525,623 @@
             }, 6000);
         }
 
-        function fireAlert(title, body, tone = 'emerald') {
-            playChime(tone === 'rose' ? 'urgent' : 'normal');
-            showToast(title, body, tone);
+        function fireAlert(title, body, tone = 'emerald', options = {}) {
+            const { loudAlarm = false, badgeText = 'تنبيه عاجل' } = options;
+
+            if (loudAlarm) {
+                triggerFullAlarmOverlay(title, body, tone, badgeText);
+            } else {
+                playLoudBurst();
+                triggerStrongVibration();
+                showToast(title, body, tone);
+            }
+
             if ('Notification' in window && Notification.permission === 'granted') {
-                try { new Notification(title, { body, dir: 'rtl', lang: 'ar' }); } catch (e) {}
+                const notifOpts = {
+                    body,
+                    dir: 'rtl',
+                    lang: 'ar',
+                    icon: 'icon-192.png',
+                    badge: 'icon-192.png',
+                    requireInteraction: true,
+                    vibrate: [600, 200, 600]
+                };
+                if ('serviceWorker' in navigator) {
+                    navigator.serviceWorker.ready
+                        .then(reg => reg.showNotification(title, notifOpts))
+                        .catch(() => { try { new Notification(title, notifOpts); } catch (e) {} });
+                } else {
+                    try { new Notification(title, notifOpts); } catch (e) {}
+                }
             }
         }
 
         window.requestNotifPermission = function() {
             if (!('Notification' in window)) {
-                showToast('تنبيه', 'المتصفح لا يدعم إشعارات النظام، هنستخدم التنبيهات داخل التطبيق.', 'amber');
+                showToast('غير مدعوم', 'المتصفح لا يدعم إشعارات النظام، لكن التنبيهات والصوت القوي شغالين جوه التطبيق.', 'amber');
                 return;
             }
             Notification.requestPermission().then(perm => {
                 updateNotifLabel();
-                if (perm === 'granted') fireAlert('تم تفعيل الإشعارات! 🎉', 'هنبهك في ميعاد مهامك وأوقات منع السكر.');
-            });
+                if (perm === 'granted') {
+                    showToast('تم تفعيل الإشعارات 🔔', 'هتوصلك تنبيهات السكر والمهام في ميعادها.', 'emerald');
+                } else {
+                    showToast('الإشعارات مقفولة', 'فعّلها من إعدادات المتصفح عشان توصلك إشعارات النظام.', 'amber');
+                }
+            }).catch(() => {});
         };
 
         function updateNotifLabel() {
             const el = document.getElementById('notif-perm-label');
             if (!el) return;
-            if (!('Notification' in window)) { el.textContent = 'داخل التطبيق فقط'; return; }
-            if (Notification.permission === 'granted') el.textContent = 'إشعارات المتصفح مفعّلة ✅';
-            else if (Notification.permission === 'denied') el.textContent = 'مرفوضة من المتصفح ❌';
-            else el.textContent = 'تفعيل إشعارات المتصفح';
-        }
-
-        window.testAlertAndSound = function() {
-            fireAlert('تجربة التنبيه والصوت 🔊', 'شغال زي الفل! التنبيهات هتوصلك بالشكل ده.', 'indigo');
-        };
-
-        // ==========================================
-        // 6. GAMIFICATION (XP, LEVELS & 8 BADGES)
-        // ==========================================
-        function getLevelInfo(xp) {
-            const safeXp = Math.max(0, xp);
-            const level = Math.floor(safeXp / 200) + 1;
-            const currentInLevel = safeXp % 200;
-            let title = LEVEL_TITLES[0].title;
-            for (const lt of LEVEL_TITLES) {
-                if (level >= lt.min) title = lt.title;
+            if (!('Notification' in window)) {
+                el.textContent = 'إشعارات النظام غير مدعومة';
+            } else if (Notification.permission === 'granted') {
+                el.textContent = 'إشعارات النظام مفعّلة ✅';
+            } else if (Notification.permission === 'denied') {
+                el.textContent = 'الإشعارات محظورة (من الإعدادات)';
+            } else {
+                el.textContent = 'تفعيل إشعارات المتصفح';
             }
-            return { level, title, currentInLevel, needed: 200, pct: Math.round((currentInLevel / 200) * 100) };
-        }
-
-        function addXP(delta) {
-            state.gamification.xp = Math.max(0, (state.gamification.xp || 0) + delta);
-            checkBadges();
-            updateHeaderXP();
-            persistState();
-        }
-
-        function updateHeaderXP() {
-            const info = getLevelInfo(state.gamification.xp);
-            document.getElementById('header-level').textContent = `مستوى ${info.level}`;
-            document.getElementById('header-xp').textContent = `${state.gamification.xp} XP`;
-        }
-
-        function checkBadges() {
-            if (!state.gamification.badges || Array.isArray(state.gamification.badges)) {
-                state.gamification.badges = {};
-            }
-            const cleanDays = Math.max(Date.now() - state.sugar.startTime, state.sugar.bestStreakMs) / 86400000;
-            const sosWins = state.sugar.cravings.filter(c => c.survived).length;
-            const onTimeTasks = state.tasks.filter(t => t.completed && t.completedAt && t.completedAt <= new Date(t.deadline).getTime());
-            const topPriorityOnTime = onTimeTasks.some(t => t.isTopPriority);
-
-            const conditions = {
-                first_day: cleanDays >= 1,
-                three_days: cleanDays >= 3,
-                iron_week: cleanDays >= 7,
-                sugar_month: cleanDays >= 30,
-                craving_slayer: sosWins >= 2,
-                first_ontime: onTimeTasks.length >= 1,
-                task_machine: onTimeTasks.length >= 5,
-                priority_sniper: topPriorityOnTime
-            };
-
-            let unlockedNew = false;
-            BADGES_DEF.forEach(b => {
-                if (conditions[b.id] && !state.gamification.badges[b.id]) {
-                    state.gamification.badges[b.id] = Date.now();
-                    unlockedNew = true;
-                    fireAlert(`وسام جديد مفتوح! ${b.icon}`, `مبروك! فتحت وسام "${b.name}" — ${b.desc}`, 'indigo');
-                }
-            });
-            if (unlockedNew) persistState();
-        }
-
-        function renderAchievements() {
-            const info = getLevelInfo(state.gamification.xp);
-            document.getElementById('ach-level-num').textContent = `المستوى ${info.level}`;
-            document.getElementById('ach-level-title').textContent = info.title;
-            document.getElementById('ach-total-xp').textContent = `${state.gamification.xp} XP`;
-            document.getElementById('ach-next-level-text').textContent = `باقي ${info.needed - info.currentInLevel} XP للمستوى ${info.level + 1}`;
-            document.getElementById('ach-xp-bar').style.width = `${info.pct}%`;
-
-            // Stats Overview
-            const bestDays = Math.floor(Math.max(state.sugar.bestStreakMs, Date.now() - state.sugar.startTime) / 86400000);
-            const onTimeCount = state.tasks.filter(t => t.completed && t.completedAt && t.completedAt <= new Date(t.deadline).getTime()).length;
-            const sosWins = state.sugar.cravings.filter(c => c.survived).length;
-            const moneySaved = Math.floor(((Date.now() - state.sugar.startTime) / 86400000) * state.sugar.dailyEgp);
-
-            document.getElementById('stat-best-streak').textContent = `${bestDays} يوم`;
-            document.getElementById('stat-ontime-tasks').textContent = onTimeCount;
-            document.getElementById('stat-sos-wins').textContent = sosWins;
-            document.getElementById('stat-total-saved').textContent = `${moneySaved.toLocaleString('ar-EG')} ج.م`;
-
-            // 8 Badges
-            const badgesObj = state.gamification.badges || {};
-            const unlockedCount = Object.keys(badgesObj).length;
-            document.getElementById('badges-count').textContent = `${unlockedCount} / ${BADGES_DEF.length}`;
-
-            document.getElementById('badges-grid').innerHTML = BADGES_DEF.map(b => {
-                const unlockTs = badgesObj[b.id];
-                const unlocked = Boolean(unlockTs);
-                const dateStr = unlocked ? new Date(unlockTs).toLocaleDateString('ar-EG', { month: 'short', day: 'numeric' }) : '';
-                return `
-                    <div class="p-3.5 rounded-2xl border text-center transition-all ${unlocked ? 'bg-amber-500/15 border-amber-400/50 shadow-lg shadow-amber-500/10' : 'bg-slate-900/60 border-slate-800 opacity-45 grayscale'}">
-                        <div class="text-3xl mb-1.5">${b.icon}</div>
-                        <div class="text-xs font-black ${unlocked ? 'text-amber-300' : 'text-slate-400'}">${b.name}</div>
-                        <div class="text-[10px] text-slate-400 mt-1 leading-snug">${b.desc}</div>
-                        ${unlocked ? `<div class="text-[9px] font-bold text-emerald-400 mt-1.5">فُتح في ${dateStr}</div>` : ''}
-                    </div>
-                `;
-            }).join('');
         }
 
         // ==========================================
-        // 7. SECTION 1: SUGAR GUARD LOGIC
+        // 5. SUGAR GUARD LOGIC (COUNTER, CHECK-IN, SOS, CRAVINGS)
         // ==========================================
         function updateSugarLive() {
-            const diff = Math.max(0, Date.now() - state.sugar.startTime);
-            if (diff > state.sugar.bestStreakMs) state.sugar.bestStreakMs = diff;
+            const now = Date.now();
+            const start = state.sugar.startTime || now;
+            const elapsedMs = Math.max(0, now - start);
 
-            const days = Math.floor(diff / 86400000);
-            const hours = Math.floor((diff / 3600000) % 24);
-            const mins = Math.floor((diff / 60000) % 60);
-            const secs = Math.floor((diff / 1000) % 60);
+            if (elapsedMs > (state.sugar.bestStreakMs || 0)) {
+                state.sugar.bestStreakMs = elapsedMs;
+            }
 
-            document.getElementById('sg-days').textContent = days;
-            document.getElementById('sg-hours').textContent = String(hours).padStart(2, '0');
-            document.getElementById('sg-mins').textContent = String(mins).padStart(2, '0');
-            document.getElementById('sg-secs').textContent = String(secs).padStart(2, '0');
+            const totalSecs = Math.floor(elapsedMs / 1000);
+            const days = Math.floor(totalSecs / 86400);
+            const hours = Math.floor((totalSecs % 86400) / 3600);
+            const mins = Math.floor((totalSecs % 3600) / 60);
+            const secs = totalSecs % 60;
 
-            const fracDays = diff / 86400000;
-            document.getElementById('sg-kcal-saved').textContent = Math.floor(fracDays * state.sugar.dailyKcal).toLocaleString('ar-EG');
-            document.getElementById('sg-money-saved').textContent = Math.floor(fracDays * state.sugar.dailyEgp).toLocaleString('ar-EG');
+            const daysEl = document.getElementById('sg-days');
+            const hoursEl = document.getElementById('sg-hours');
+            const minsEl = document.getElementById('sg-mins');
+            const secsEl = document.getElementById('sg-secs');
+            if (daysEl) daysEl.textContent = days;
+            if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+            if (minsEl) minsEl.textContent = String(mins).padStart(2, '0');
+            if (secsEl) secsEl.textContent = String(secs).padStart(2, '0');
 
-            // Reminder pill status
+            // Savings calculation (fractional days)
+            const fracDays = elapsedMs / 86400000;
+            const kcalSaved = Math.floor(fracDays * (Number(state.sugar.dailyKcal) || 0));
+            const moneySaved = Math.floor(fracDays * (Number(state.sugar.dailyEgp) || 0));
+            const kcalEl = document.getElementById('sg-kcal-saved');
+            const moneyEl = document.getElementById('sg-money-saved');
+            if (kcalEl) kcalEl.textContent = kcalSaved.toLocaleString('ar-EG');
+            if (moneyEl) moneyEl.textContent = moneySaved.toLocaleString('ar-EG');
+
+            // Reminder pill visual status
             const pill = document.getElementById('sugar-reminder-pill');
-            const active = state.sugar.reminderIntervalHours > 0;
-            pill.textContent = active ? `🔔 التنبيهات: كل ${state.sugar.reminderIntervalHours} س` : '🔔 التنبيهات: متوقفة';
-            pill.className = active
-                ? 'text-[11px] font-extrabold px-3 py-1 rounded-full border bg-emerald-500/15 text-emerald-400 border-emerald-500/30 transition-all'
-                : 'text-[11px] font-extrabold px-3 py-1 rounded-full border bg-slate-800 text-slate-400 border-slate-700 transition-all';
+            if (pill) {
+                const hrs = Number(state.sugar.reminderIntervalHours) || 0;
+                if (hrs > 0) {
+                    pill.className = 'text-[11px] font-extrabold px-3 py-1 rounded-full border transition-all bg-emerald-500/15 border-emerald-500/40 text-emerald-300';
+                    pill.textContent = `🔔 تنبيه كل ${hrs === 1 ? 'ساعة' : hrs === 2 ? 'ساعتين' : hrs + ' ساعات'}`;
+                } else {
+                    pill.className = 'text-[11px] font-extrabold px-3 py-1 rounded-full border transition-all bg-slate-800 border-slate-700 text-slate-400';
+                    pill.textContent = '🔔 التنبيهات: متوقفة';
+                }
+            }
+
+            checkAndUnlockBadges();
         }
 
         window.quickToggleReminders = function() {
-            state.sugar.reminderIntervalHours = state.sugar.reminderIntervalHours > 0 ? 0 : 2;
+            const cur = Number(state.sugar.reminderIntervalHours) || 0;
+            const next = cur === 0 ? 2 : 0;
+            state.sugar.reminderIntervalHours = next;
             state.sugar.lastPeriodicReminder = Date.now();
             persistState();
             updateSugarLive();
             renderSettings();
             showToast(
-                state.sugar.reminderIntervalHours > 0 ? 'تم تشغيل التنبيهات 🔔' : 'تم إيقاف التنبيهات الدورية',
-                state.sugar.reminderIntervalHours > 0 ? 'هنبهك كل ساعتين تفضل ثابت بعيد عن السكر.' : 'تقدر تشغلها تاني في أي وقت.',
-                'emerald'
+                next > 0 ? 'تم تفعيل تنبيهات السكر 🔔' : 'تم إيقاف التنبيه الدوري',
+                next > 0 ? 'هنفكّرك كل ساعتين بصوت إنذار قوي.' : 'تقدر تشغّله تاني في أي وقت.',
+                next > 0 ? 'emerald' : 'amber'
             );
         };
 
-        function renderDailyCheckIn() {
-            const today = getTodayStr();
-            const todayStatus = state.sugar.checkIns[today];
-            const box = document.getElementById('daily-checkin-box');
-
-            if (todayStatus === 'clean') {
-                box.innerHTML = `
-                    <div class="flex items-center gap-2.5">
-                        <span class="text-2xl">✅</span>
-                        <div>
-                            <p class="text-sm font-black text-emerald-400">عاش يا بطل! أكدت يومك النظيف النهاردة (+50 XP)</p>
-                            <p class="text-xs text-slate-400">كمل كده، مستنيينك بكره!</p>
-                        </div>
-                    </div>
-                `;
-            } else if (todayStatus === 'relapsed') {
-                box.innerHTML = `
-                    <div class="flex items-center gap-2.5">
-                        <span class="text-2xl">💪</span>
-                        <div>
-                            <p class="text-sm font-black text-amber-400">سجّلنا النهاردة.. بكره يوم جديد أقوى!</p>
-                            <p class="text-xs text-slate-400">الأهم إنك مكمل ومبتستسلمش.</p>
-                        </div>
-                    </div>
-                `;
-            } else {
-                box.innerHTML = `
-                    <div class="flex flex-col sm:flex-row gap-2.5">
-                        <button onclick="recordDailyCheckIn('clean')" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm transition-all">
-                            أيوة، عدّيت اليوم من غير سكر! (+50 XP) ✅
-                        </button>
-                        <button onclick="recordDailyCheckIn('relapsed')" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-300 font-bold text-xs sm:text-sm transition-all">
-                            لخبطت 😔
-                        </button>
-                    </div>
-                `;
-            }
-
-            // Streak count
+        function calculateCheckInStreak() {
             let streak = 0;
             const d = new Date();
-            if (!state.sugar.checkIns[today]) d.setDate(d.getDate() - 1);
-            while (state.sugar.checkIns[toDateStr(d)] === 'clean') {
-                streak++;
+            for (let i = 0; i < 365; i++) {
+                const key = toDateStr(d);
+                const val = state.sugar.checkIns?.[key];
+                if (val === 'clean') {
+                    streak++;
+                } else if (i === 0 && !val) {
+                    // Today not checked in yet; keep counting from yesterday
+                } else {
+                    break;
+                }
                 d.setDate(d.getDate() - 1);
             }
-            document.getElementById('checkin-streak').textContent = streak;
+            return streak;
+        }
+
+        function renderDailyCheckIn() {
+            const today = getTodayStr();
+            const status = state.sugar.checkIns?.[today];
+            const box = document.getElementById('daily-checkin-box');
+            const streakEl = document.getElementById('checkin-streak');
+            if (streakEl) streakEl.textContent = calculateCheckInStreak();
+
+            if (box) {
+                if (status === 'clean') {
+                    box.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-2xl">✅</span>
+                                <div>
+                                    <p class="text-sm font-black text-emerald-400">عاش يا بطل! وثّقت يومك النهاردة بدون سكر</p>
+                                    <p class="text-xs text-slate-400">أخدت +50 XP ومكمّل السلسلة بقوة 💪</p>
+                                </div>
+                            </div>
+                            <button onclick="submitDailyCheckIn('relapsed')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 text-[11px] font-bold">تعديل (لخبطت)</button>
+                        </div>
+                    `;
+                } else if (status === 'relapsed') {
+                    box.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-2xl">🔄</span>
+                                <div>
+                                    <p class="text-sm font-black text-rose-400">سجّلت لخبطة النهاردة — ولا يهمك!</p>
+                                    <p class="text-xs text-slate-400">ابدأ صفحة جديدة من دلوقتي وبكرة هيكون أنضف.</p>
+                                </div>
+                            </div>
+                            <button onclick="submitDailyCheckIn('clean')" class="px-3 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 text-[11px] font-bold">تغيير لـ "نظيف"</button>
+                        </div>
+                    `;
+                } else {
+                    box.innerHTML = `
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+                            <p class="text-xs sm:text-sm font-bold text-slate-200">عدّيت النهاردة (<span class="text-emerald-400">${today}</span>) من غير سكريات؟</p>
+                            <div class="flex gap-2 w-full sm:w-auto">
+                                <button onclick="submitDailyCheckIn('clean')" class="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs transition-all">✅ أيوه، صامد (+50 XP)</button>
+                                <button onclick="submitDailyCheckIn('relapsed')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 text-slate-300 font-extrabold text-xs transition-all">😔 لخبطت</button>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
 
             // 7-day strip
-            const dayNames = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
             const strip = document.getElementById('seven-day-strip');
-            strip.innerHTML = '';
-            for (let i = 6; i >= 0; i--) {
-                const day = new Date();
-                day.setDate(day.getDate() - i);
-                const ds = toDateStr(day);
-                const st = state.sugar.checkIns[ds];
-                const isToday = i === 0;
-                const cls = st === 'clean'
-                    ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-400'
-                    : st === 'relapsed'
-                        ? 'bg-rose-500/15 border-rose-500/40 text-rose-400'
-                        : isToday
-                            ? 'bg-amber-500/10 border-amber-500/40 text-amber-300'
+            if (strip) {
+                const dayNames = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+                let html = '';
+                for (let i = 6; i >= 0; i--) {
+                    const d = new Date();
+                    d.setDate(d.getDate() - i);
+                    const key = toDateStr(d);
+                    const st = state.sugar.checkIns?.[key];
+                    const isToday = i === 0;
+                    const cls = st === 'clean'
+                        ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
+                        : st === 'relapsed'
+                            ? 'bg-rose-500/20 border-rose-500/40 text-rose-300'
                             : 'bg-slate-900 border-slate-800 text-slate-500';
-                strip.innerHTML += `
-                    <div class="flex flex-col items-center py-2 px-1 rounded-xl border ${cls}">
-                        <span class="text-[10px] font-bold">${dayNames[day.getDay()]}</span>
-                        <span class="text-sm my-0.5">${st === 'clean' ? '✅' : st === 'relapsed' ? '❌' : isToday ? '⏳' : '⚪'}</span>
-                        <span class="text-[10px] font-semibold">${day.getDate()}</span>
-                    </div>
-                `;
-            }
-        }
-
-        window.recordDailyCheckIn = function(status) {
-            const today = getTodayStr();
-            if (state.sugar.checkIns[today]) return;
-            state.sugar.checkIns[today] = status;
-            if (status === 'clean') {
-                addXP(50);
-                fireAlert('عاش يا بطل! +50 XP 🎉', 'تم تأكيد يومك النظيف بنجاح.', 'emerald');
-            } else {
-                state.sugar.startTime = Date.now();
-                persistState();
-                showToast('ولا يهمك 💪', 'تم تصفير العداد لبداية جديدة أقوى.', 'amber');
-            }
-            renderDailyCheckIn();
-            updateSugarLive();
-        };
-
-        window.openRelapseModal = () => openModal('relapse-modal');
-        window.confirmRelapse = function() {
-            state.sugar.startTime = Date.now();
-            state.sugar.checkIns[getTodayStr()] = 'relapsed';
-            persistState();
-            closeModal('relapse-modal');
-            updateSugarLive();
-            renderDailyCheckIn();
-            showToast('صفحة جديدة 💪', 'تم تصفير العداد. المهم إنك مكمل!', 'amber');
-        };
-
-        window.openEditStartModal = function() {
-            document.getElementById('edit-start-input').value = toLocalDatetimeInput(new Date(state.sugar.startTime));
-            openModal('edit-start-modal');
-        };
-        window.saveStartDate = function() {
-            const val = document.getElementById('edit-start-input').value;
-            if (!val) return;
-            const ts = new Date(val).getTime();
-            if (ts > Date.now()) {
-                showToast('تاريخ غير صحيح', 'اختار وقت في الماضي أو دلوقتي.', 'rose');
-                return;
-            }
-            state.sugar.startTime = ts;
-            checkBadges();
-            persistState();
-            closeModal('edit-start-modal');
-            updateSugarLive();
-            showToast('تم التعديل ✅', 'تم تحديث وقت البداية بنجاح.', 'emerald');
-        };
-
-        // SOS Modal & Craving Analyzer
-        window.openSOSModal = function() {
-            sosSeconds = 60;
-            selectedSOSReason = CRAVING_REASONS[0];
-            renderSOSReasons();
-            updateSOSUI();
-            openModal('sos-modal');
-
-            clearInterval(sosInterval);
-            sosInterval = setInterval(() => {
-                sosSeconds--;
-                updateSOSUI();
-                if (sosSeconds <= 0) {
-                    clearInterval(sosInterval);
-                    completeSOS();
+                    const icon = st === 'clean' ? '✅' : st === 'relapsed' ? '❌' : '•';
+                    html += `
+                        <div class="rounded-2xl border p-2 text-center ${cls} ${isToday ? 'ring-1 ring-amber-400/60' : ''}">
+                            <div class="text-[10px] font-bold">${dayNames[d.getDay()]}</div>
+                            <div class="text-sm my-1">${icon}</div>
+                            <div class="text-[9px] opacity-80">${d.getDate()}/${d.getMonth() + 1}</div>
+                        </div>
+                    `;
                 }
-            }, 1000);
-        };
-
-        function renderSOSReasons() {
-            document.getElementById('sos-reasons-group').innerHTML = CRAVING_REASONS.map(r => `
-                <button type="button" onclick="selectSOSReason('${r}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all ${
-                    selectedSOSReason === r
-                        ? 'bg-rose-500/20 border-rose-500 text-rose-300'
-                        : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
-                }">${r}</button>
-            `).join('');
-        }
-
-        window.selectSOSReason = function(r) {
-            selectedSOSReason = r;
-            renderSOSReasons();
-        };
-
-        function updateSOSUI() {
-            document.getElementById('sos-timer-text').textContent = Math.max(0, sosSeconds);
-            const offset = 326.72 * (1 - Math.max(0, sosSeconds) / 60);
-            document.getElementById('sos-ring').style.strokeDashoffset = offset;
-
-            const cycle = (60 - sosSeconds) % 8;
-            document.getElementById('sos-breath-guide').textContent = cycle < 4 ? 'خد نفس عميق بهدوء (شهيق)... 🌬️' : 'طلّع النفس بالراحة (زفير)... 😌';
-            if (sosSeconds % 12 === 0) {
-                document.getElementById('sos-tip-text').textContent = SOS_TIPS[Math.floor(Math.random() * SOS_TIPS.length)];
+                strip.innerHTML = html;
             }
         }
 
-        window.completeSOS = function() {
-            clearInterval(sosInterval);
-            state.sugar.cravings.unshift({
-                id: 'crv-' + Date.now(),
-                timestamp: Date.now(),
-                hour: new Date().getHours(),
-                reason: selectedSOSReason,
-                survived: true
-            });
-            closeModal('sos-modal');
-            addXP(15);
-            fireAlert('بطل! +15 XP 🏆', `انتصرت على رغبة السكر (${selectedSOSReason}) وسجّلنا الوقت.`, 'emerald');
-            renderCravingsTracker();
-        };
+        window.submitDailyCheckIn = function(result) {
+            const today = getTodayStr();
+            const prev = state.sugar.checkIns?.[today];
+            if (!state.sugar.checkIns) state.sugar.checkIns = {};
+            state.sugar.checkIns[today] = result;
 
-        window.closeSOSModal = function() {
-            clearInterval(sosInterval);
-            closeModal('sos-modal');
+            if (result === 'clean' && prev !== 'clean') {
+                addXP(50);
+                showToast('تأكيد يومي ناجح! 🎉', 'كسبت +50 XP ووثّقت يومك من غير سكر.', 'emerald');
+            } else if (result === 'relapsed') {
+                state.sugar.startTime = Date.now();
+                showToast('ولا يهمك، هنبدأ من جديد 💪', 'تم تسجيل اليوم وتحديث العداد.', 'amber');
+            }
+
+            persistState();
+            renderDailyCheckIn();
+            updateSugarLive();
         };
 
         function getPeakCravingHour() {
-            if (state.sugar.cravings.length === 0) return null;
+            const list = state.sugar.cravings || [];
+            if (list.length < 2) return null;
             const counts = {};
-            state.sugar.cravings.forEach(c => { counts[c.hour] = (counts[c.hour] || 0) + 1; });
-            let bestH = null, max = 0;
-            for (const [h, cnt] of Object.entries(counts)) {
-                if (cnt > max) { max = cnt; bestH = Number(h); }
-            }
+            list.forEach(c => {
+                const h = Number(c.hour);
+                counts[h] = (counts[h] || 0) + 1;
+            });
+            let bestH = null;
+            let bestC = 0;
+            Object.entries(counts).forEach(([h, c]) => {
+                if (c > bestC) { bestC = c; bestH = Number(h); }
+            });
             return bestH;
         }
 
         function renderCravingsTracker() {
-            const wins = state.sugar.cravings.filter(c => c.survived).length;
-            document.getElementById('craving-wins-count').textContent = wins;
+            const list = state.sugar.cravings || [];
+            const wins = list.filter(c => c.survived).length;
+            const winsEl = document.getElementById('craving-wins-count');
+            if (winsEl) winsEl.textContent = wins;
 
             const peakH = getPeakCravingHour();
+            const peakEl = document.getElementById('sugar-peak-hour');
+            const infoEl = document.getElementById('sugar-proactive-info');
             const banner = document.getElementById('peak-warning-banner');
+            const bannerTxt = document.getElementById('peak-warning-text');
+
             if (peakH !== null) {
-                const hStr = formatHour12(peakH);
-                document.getElementById('sugar-peak-hour').textContent = hStr;
-                document.getElementById('sugar-proactive-info').textContent = `مفعّل تلقائياً قبل الساعة ${hStr} بـ 30 دقيقة`;
-                banner.classList.remove('hidden');
-                document.getElementById('peak-warning-text').textContent = `أكتر وقت بتضعف فيه للسكر هو الساعة ${hStr}. هنبعتلك تنبيه استباقي قبله بنص ساعة!`;
+                if (peakEl) peakEl.textContent = formatHour12(peakH);
+                if (infoEl) infoEl.textContent = `هنبعتلك تنبيه استباقي كل يوم الساعة ${formatHour12((peakH + 23) % 24).replace(':00', ':30')}`;
+                const nowH = new Date().getHours();
+                if (banner && bannerTxt && (nowH === peakH || nowH === (peakH + 23) % 24)) {
+                    banner.classList.remove('hidden');
+                    bannerTxt.textContent = `إنت دلوقتي قريب من أكتر وقت بتضعف فيه (${formatHour12(peakH)}). اشرب مية وخليك صاحي لنفسك!`;
+                } else if (banner) {
+                    banner.classList.add('hidden');
+                }
             } else {
-                document.getElementById('sugar-peak-hour').textContent = 'غير محدد بعد';
-                banner.classList.add('hidden');
+                if (peakEl) peakEl.textContent = 'غير محدد بعد (سجّل مرتين SOS)';
+                if (infoEl) infoEl.textContent = 'هيشتغل تلقائياً قبل ساعة الضعف بـ 30 دقيقة';
+                if (banner) banner.classList.add('hidden');
             }
 
-            const list = document.getElementById('cravings-recent-list');
-            if (state.sugar.cravings.length === 0) {
-                list.innerHTML = `<p class="text-xs text-slate-500 text-center py-3">مفيش تسجيلات SOS لسه. لو حسيت برغبة في سكر دوس على زرار الطوارئ فوق.</p>`;
-            } else {
-                list.innerHTML = state.sugar.cravings.slice(0, 8).map(c => `
-                    <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900/80 border border-slate-800 text-xs">
-                        <span class="font-bold text-slate-200">🛡️ ${escapeHTML(c.reason)}</span>
-                        <span class="text-slate-400 font-semibold">${new Date(c.timestamp).toLocaleString('ar-EG', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
+            const recentEl = document.getElementById('cravings-recent-list');
+            if (!recentEl) return;
+            if (list.length === 0) {
+                recentEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-3">لسه مفيش سجلات رغبة (SOS). أول ما تشتهي سكر اضغط زرار الطوارئ وهنساعدك تعديها.</p>`;
+                return;
+            }
+            recentEl.innerHTML = list.slice(0, 6).map(c => {
+                const dt = new Date(c.timestamp);
+                const timeStr = dt.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+                const dateStr = dt.toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' });
+                return `
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs">
+                        <div class="flex items-center gap-2">
+                            <span>${c.survived ? '🛡️' : '⚠️'}</span>
+                            <span class="font-extrabold text-slate-200">${escapeHTML(c.reason || 'رغبة مفاجئة')}</span>
+                        </div>
+                        <span class="text-[11px] text-slate-400 font-bold">${dateStr} • ${timeStr}</span>
                     </div>
-                `).join('');
+                `;
+            }).join('');
+        }
+
+        // SOS 60s Modal
+        window.openSOSModal = function() {
+            window.unlockAudio(false);
+            selectedSOSReason = CRAVING_REASONS[0];
+            renderSOSReasons();
+            sosSeconds = 60;
+            updateSOSVisuals();
+            window.openModal('sos-modal');
+
+            if (sosInterval) clearInterval(sosInterval);
+            sosInterval = setInterval(() => {
+                sosSeconds--;
+                if (sosSeconds <= 0) {
+                    sosSeconds = 0;
+                    clearInterval(sosInterval);
+                    sosInterval = null;
+                    playLoudBurst('bell');
+                }
+                updateSOSVisuals();
+            }, 1000);
+        };
+
+        window.closeSOSModal = function() {
+            if (sosInterval) {
+                clearInterval(sosInterval);
+                sosInterval = null;
+            }
+            window.closeModal('sos-modal');
+        };
+
+        function renderSOSReasons() {
+            const box = document.getElementById('sos-reasons-group');
+            if (!box) return;
+            box.innerHTML = CRAVING_REASONS.map(r => {
+                const active = r === selectedSOSReason;
+                return `<button type="button" onclick="selectSOSReason('${r}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all ${active ? 'bg-rose-500/20 border-rose-500 text-rose-300' : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'}">${r}</button>`;
+            }).join('');
+        }
+
+        window.selectSOSReason = function(reason) {
+            selectedSOSReason = reason;
+            renderSOSReasons();
+        };
+
+        function updateSOSVisuals() {
+            const timerEl = document.getElementById('sos-timer-text');
+            const ringEl = document.getElementById('sos-ring');
+            const breathEl = document.getElementById('sos-breath-guide');
+            const tipEl = document.getElementById('sos-tip-text');
+            if (timerEl) timerEl.textContent = sosSeconds;
+            if (ringEl) {
+                const circ = 326.72;
+                ringEl.style.strokeDashoffset = circ * (1 - sosSeconds / 60);
+            }
+            if (breathEl) {
+                const phase = (60 - sosSeconds) % 8;
+                breathEl.textContent = sosSeconds === 0
+                    ? 'عدّيت الـ 60 ثانية زي الأسد! 💪🎉'
+                    : phase < 4 ? 'خد نفس عميق بهدوء (شهيق)... 🌬️' : 'طلّع النفس بالراحة (زفير)... 😌';
+            }
+            if (tipEl && sosSeconds % 12 === 0) {
+                const tip = SOS_TIPS[Math.floor((60 - sosSeconds) / 12) % SOS_TIPS.length];
+                tipEl.textContent = tip;
             }
         }
 
+        window.completeSOS = function() {
+            const now = new Date();
+            if (!state.sugar.cravings) state.sugar.cravings = [];
+            state.sugar.cravings.unshift({
+                id: 'crv-' + Date.now(),
+                timestamp: now.getTime(),
+                hour: now.getHours(),
+                reason: selectedSOSReason,
+                survived: true
+            });
+            addXP(15);
+            persistState();
+            window.closeSOSModal();
+            renderCravingsTracker();
+            checkAndUnlockBadges();
+            showToast('بطل والله! 🛡️', 'انتصرت على رغبة السكر وكسبت +15 XP.', 'emerald');
+        };
+
+        window.openRelapseModal = function() { window.openModal('relapse-modal'); };
+
+        window.confirmRelapse = function() {
+            const today = getTodayStr();
+            state.sugar.startTime = Date.now();
+            if (!state.sugar.checkIns) state.sugar.checkIns = {};
+            state.sugar.checkIns[today] = 'relapsed';
+            persistState();
+            window.closeModal('relapse-modal');
+            updateSugarLive();
+            renderDailyCheckIn();
+            showToast('بداية جديدة أقوى 💪', 'تم تصفير العداد. المهم إنك وقفت وبتكمل!', 'amber');
+        };
+
+        window.openEditStartModal = function() {
+            const input = document.getElementById('edit-start-input');
+            if (input) input.value = toLocalDatetimeInput(new Date(state.sugar.startTime || Date.now()));
+            window.openModal('edit-start-modal');
+        };
+
+        window.saveStartDate = function() {
+            const val = document.getElementById('edit-start-input')?.value;
+            if (!val) return;
+            const ts = new Date(val).getTime();
+            if (isNaN(ts) || ts > Date.now()) {
+                showToast('تاريخ غير صالح', 'اختار وقت في الماضي أو دلوقتي.', 'rose');
+                return;
+            }
+            state.sugar.startTime = ts;
+            persistState();
+            window.closeModal('edit-start-modal');
+            updateSugarLive();
+            showToast('تم تحديث وقت البداية ✅', 'عداد الامتناع والتوفير اتحدثوا تلقائياً.', 'emerald');
+        };
+
         // ==========================================
-        // 8. SECTION 2: TO-DO LIST WITH DEADLINES
+        // 6. TO-DO LIST WITH DEADLINES & SUBTASKS
         // ==========================================
+        window.setTaskFilter = function(f) {
+            taskFilter = f;
+            renderTasks();
+        };
+
+        window.renderTasks = function() {
+            const search = (document.getElementById('todo-search')?.value || '').trim().toLowerCase();
+            const catFilter = document.getElementById('todo-cat-filter')?.value || 'all';
+            const now = Date.now();
+
+            const allTasks = state.tasks || [];
+            const activeTasks = allTasks.filter(t => !t.completed);
+            const overdueTasks = activeTasks.filter(t => new Date(t.deadline).getTime() <= now);
+            const completedTasks = allTasks.filter(t => t.completed);
+
+            // Counters & Badges
+            const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+            setTxt('cnt-all', allTasks.length);
+            setTxt('cnt-active', activeTasks.length);
+            setTxt('cnt-overdue', overdueTasks.length);
+            setTxt('cnt-completed', completedTasks.length);
+
+            ['nav-todo-badge', 'mnav-todo-badge'].forEach(id => {
+                const badge = document.getElementById(id);
+                if (!badge) return;
+                if (activeTasks.length > 0) {
+                    badge.textContent = activeTasks.length;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            });
+
+            // Filter buttons styling
+            document.querySelectorAll('.tfilter-btn').forEach(btn => {
+                const active = btn.dataset.tfilter === taskFilter;
+                btn.className = active
+                    ? 'tfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all bg-indigo-500 text-white shadow-md shadow-indigo-500/25'
+                    : 'tfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all bg-slate-900 border border-slate-800 text-slate-400 hover:text-slate-200';
+            });
+
+            // Top Priority Spotlight
+            const topContainer = document.getElementById('top-priority-container');
+            const topTask = activeTasks.find(t => t.isTopPriority);
+            if (topContainer) {
+                if (topTask) {
+                    topContainer.classList.remove('hidden');
+                    topContainer.innerHTML = `
+                        <div class="rounded-3xl border-2 border-amber-500/50 bg-gradient-to-br from-amber-950/40 via-slate-900/95 to-slate-900 p-4 sm:p-5 shadow-xl">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-black">⭐ مهمة اليوم الأهم (+50 XP)</span>
+                                <span id="cd-${topTask.id}" class="text-xs font-black ${new Date(topTask.deadline).getTime() <= now ? 'text-rose-400' : 'text-amber-300'}">${formatCountdown(topTask.deadline)}</span>
+                            </div>
+                            ${buildTaskInnerHTML(topTask, true)}
+                        </div>
+                    `;
+                } else {
+                    topContainer.classList.add('hidden');
+                    topContainer.innerHTML = '';
+                }
+            }
+
+            // Filtered List
+            let filtered = allTasks.filter(t => {
+                if (taskFilter === 'active' && t.completed) return false;
+                if (taskFilter === 'overdue' && (t.completed || new Date(t.deadline).getTime() > now)) return false;
+                if (taskFilter === 'completed' && !t.completed) return false;
+                if (catFilter !== 'all' && t.category !== catFilter) return false;
+                if (search && !t.title.toLowerCase().includes(search)) return false;
+                return true;
+            });
+
+            // Sort: active first, then earliest deadline
+            filtered.sort((a, b) => {
+                if (a.completed !== b.completed) return a.completed ? 1 : -1;
+                return new Date(a.deadline).getTime() - new Date(b.deadline).getTime();
+            });
+
+            const listEl = document.getElementById('tasks-list');
+            if (!listEl) return;
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="glass rounded-3xl border border-slate-800 p-8 text-center">
+                        <div class="text-4xl mb-2">🎯</div>
+                        <p class="text-sm font-black text-slate-300">مفيش مهام في القسم ده حالياً</p>
+                        <p class="text-xs text-slate-500 mt-1">اضغط "+ مهمة جديدة" عشان تضيف مهمة بـ Deadline وتنبيه صوتي قوي.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(t => {
+                const diff = new Date(t.deadline).getTime() - now;
+                let borderCls = 'border-slate-800';
+                if (t.completed) borderCls = 'border-emerald-500/30 opacity-75';
+                else if (diff <= 0) borderCls = 'border-rose-500/60 bg-rose-950/15';
+                else if (diff <= 3600000) borderCls = 'border-amber-500/50 bg-amber-950/15';
+
+                return `
+                    <div class="glass rounded-2xl border ${borderCls} p-4 transition-all">
+                        ${buildTaskInnerHTML(t, false)}
+                    </div>
+                `;
+            }).join('');
+        };
+
+        function buildTaskInnerHTML(t, isSpotlight) {
+            const now = Date.now();
+            const diff = new Date(t.deadline).getTime() - now;
+            const isOverdue = !t.completed && diff <= 0;
+            const subs = t.subtasks || [];
+            const doneSubs = subs.filter(s => s.done).length;
+            const pct = subs.length > 0 ? Math.round((doneSubs / subs.length) * 100) : 0;
+
+            const prioColors = {
+                'عالية': 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+                'متوسطة': 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+                'عادية': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+            };
+
+            const subtasksHTML = subs.length > 0 ? `
+                <div class="mt-3 pt-2.5 border-t border-slate-800/80 space-y-2">
+                    <div class="flex items-center justify-between text-[11px] font-bold text-slate-400">
+                        <span>التقدم (${doneSubs}/${subs.length})</span>
+                        <span class="text-indigo-400">${pct}%</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-indigo-500 rounded-full transition-all" style="width:${pct}%"></div>
+                    </div>
+                    <div class="space-y-1.5 pt-1">
+                        ${subs.map(s => `
+                            <label class="flex items-center gap-2 text-xs cursor-pointer ${s.done ? 'line-through text-slate-500' : 'text-slate-300'}">
+                                <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleSubtask('${t.id}', '${s.id}')" class="accent-indigo-500 w-3.5 h-3.5 rounded">
+                                <span>${escapeHTML(s.text)}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            ` : '';
+
+            return `
+                <div class="flex items-start gap-3">
+                    <button onclick="toggleTaskComplete('${t.id}')" class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition-all ${t.completed ? 'bg-emerald-500 border-emerald-500 text-slate-950 font-black' : 'border-slate-600 hover:border-indigo-400'}">
+                        ${t.completed ? '✓' : ''}
+                    </button>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h4 class="text-sm sm:text-base font-black ${t.completed ? 'line-through text-slate-500' : 'text-slate-100'}">${escapeHTML(t.title)}</h4>
+                            ${!isSpotlight ? `<span id="cd-${t.id}" class="text-[11px] font-black px-2.5 py-0.5 rounded-full ${t.completed ? 'bg-emerald-500/15 text-emerald-400' : isOverdue ? 'bg-rose-500/20 text-rose-300' : 'bg-slate-800 text-indigo-300'}">${t.completed ? 'مكتملة ✅' : formatCountdown(t.deadline)}</span>` : ''}
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                            <span class="px-2 py-0.5 rounded-lg bg-slate-800/90 text-slate-300 text-[10px] font-bold">${escapeHTML(t.category)}</span>
+                            <span class="px-2 py-0.5 rounded-lg border text-[10px] font-bold ${prioColors[t.priority] || prioColors['متوسطة']}">${escapeHTML(t.priority)}</span>
+                            <span class="text-[10px] text-slate-400 font-bold">⏰ ${new Date(t.deadline).toLocaleString('ar-EG', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
+                        </div>
+                        ${subtasksHTML}
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-1 shrink-0">
+                        ${!t.completed ? `<button onclick="pinTopPriority('${t.id}')" title="تثبيت كمهمة اليوم الأهم" class="w-8 h-8 rounded-lg ${t.isTopPriority ? 'bg-amber-500/25 text-amber-300' : 'bg-slate-800 text-slate-400 hover:text-amber-300'} text-xs">⭐</button>` : ''}
+                        <button onclick="openTaskModal('${t.id}')" title="تعديل" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-indigo-500/20 text-slate-400 hover:text-indigo-300 text-xs">✏️</button>
+                        <button onclick="deleteTask('${t.id}')" title="حذف" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 text-xs">🗑️</button>
+                    </div>
+                </div>
+            `;
+        }
+
         window.openTaskModal = function(editId = null) {
-            document.getElementById('tm-id').value = editId || '';
+            const form = document.getElementById('task-form');
+            if (form) form.reset();
+
             if (editId) {
-                const t = state.tasks.find(x => x.id === editId);
-                if (!t) return;
+                const task = state.tasks.find(t => t.id === editId);
+                if (!task) return;
                 document.getElementById('task-modal-title').textContent = '✏️ تعديل المهمة';
-                document.getElementById('tm-title').value = t.title;
-                document.getElementById('tm-category').value = t.category || 'شخصي';
-                document.getElementById('tm-priority').value = t.priority || 'متوسطة';
-                document.getElementById('tm-deadline').value = t.deadline;
-                document.getElementById('tm-alert-24h').checked = !!t.alerts?.d1;
-                document.getElementById('tm-alert-1h').checked = !!t.alerts?.h1;
-                document.getElementById('tm-alert-15m').checked = !!t.alerts?.m15;
-                document.getElementById('tm-alert-0m').checked = !!t.alerts?.m0;
-                document.getElementById('tm-top-priority').checked = !!t.isTopPriority;
-                draftSubtasks = (t.subtasks || []).map(s => ({ ...s }));
+                document.getElementById('tm-id').value = task.id;
+                document.getElementById('tm-title').value = task.title;
+                document.getElementById('tm-category').value = task.category;
+                document.getElementById('tm-priority').value = task.priority;
+                document.getElementById('tm-deadline').value = task.deadline;
+                document.getElementById('tm-alert-24h').checked = Boolean(task.alerts?.d1);
+                document.getElementById('tm-alert-1h').checked = Boolean(task.alerts?.h1);
+                document.getElementById('tm-alert-15m').checked = Boolean(task.alerts?.m15);
+                document.getElementById('tm-alert-0m').checked = Boolean(task.alerts?.m0);
+                document.getElementById('tm-top-priority').checked = Boolean(task.isTopPriority);
+                draftSubtasks = (task.subtasks || []).map(s => ({ ...s }));
             } else {
                 document.getElementById('task-modal-title').textContent = '📝 إضافة مهمة جديدة';
-                document.getElementById('tm-title').value = '';
-                document.getElementById('tm-category').value = 'دراسة';
-                document.getElementById('tm-priority').value = 'متوسطة';
+                document.getElementById('tm-id').value = '';
                 document.getElementById('tm-deadline').value = toLocalDatetimeInput(new Date(Date.now() + 2 * 3600000));
                 document.getElementById('tm-alert-24h').checked = false;
                 document.getElementById('tm-alert-1h').checked = true;
@@ -1580,17 +2150,18 @@
                 document.getElementById('tm-top-priority').checked = false;
                 draftSubtasks = [];
             }
+
             renderDraftSubtasks();
-            openModal('task-modal');
+            window.openModal('task-modal');
         };
 
-        window.closeTaskModal = () => closeModal('task-modal');
+        window.closeTaskModal = function() { window.closeModal('task-modal'); };
 
         window.addDraftSubtask = function() {
             const inp = document.getElementById('tm-subtask-input');
-            const txt = inp.value.trim();
+            const txt = (inp?.value || '').trim();
             if (!txt) return;
-            draftSubtasks.push({ id: 'st-' + Date.now() + Math.random(), text: txt, done: false });
+            draftSubtasks.push({ id: 'st-' + Date.now() + Math.random().toString(36).slice(2, 5), text: txt, done: false });
             inp.value = '';
             renderDraftSubtasks();
         };
@@ -1601,15 +2172,18 @@
         };
 
         function renderDraftSubtasks() {
-            const el = document.getElementById('tm-subtasks-list');
-            el.innerHTML = draftSubtasks.length === 0
-                ? `<p class="text-[11px] text-slate-500">مفيش خطوات فرعية لسه (اختياري).</p>`
-                : draftSubtasks.map((s, i) => `
-                    <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs">
-                        <span class="truncate">${escapeHTML(s.text)}</span>
-                        <button type="button" onclick="removeDraftSubtask(${i})" class="text-rose-400 hover:text-rose-300 font-bold mr-2">✕</button>
-                    </div>
-                `).join('');
+            const list = document.getElementById('tm-subtasks-list');
+            if (!list) return;
+            if (draftSubtasks.length === 0) {
+                list.innerHTML = `<p class="text-[11px] text-slate-500">مفيش خطوات فرعية (اختياري)</p>`;
+                return;
+            }
+            list.innerHTML = draftSubtasks.map((s, idx) => `
+                <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs">
+                    <span class="truncate">${escapeHTML(s.text)}</span>
+                    <button type="button" onclick="removeDraftSubtask(${idx})" class="text-rose-400 hover:text-rose-300 font-bold">✕</button>
+                </div>
+            `).join('');
         }
 
         window.handleTaskSave = function(e) {
@@ -1626,67 +2200,82 @@
                 m15: document.getElementById('tm-alert-15m').checked,
                 m0: document.getElementById('tm-alert-0m').checked
             };
+
             if (!title || !deadline) return;
 
-            if (isTopPriority) state.tasks.forEach(t => t.isTopPriority = false);
+            if (isTopPriority) {
+                state.tasks.forEach(t => { t.isTopPriority = false; });
+            }
 
             if (id) {
                 const idx = state.tasks.findIndex(t => t.id === id);
-                if (idx > -1) {
-                    state.tasks[idx] = { ...state.tasks[idx], title, category, priority, deadline, alerts, isTopPriority, subtasks: draftSubtasks, alerted: {} };
+                if (idx !== -1) {
+                    const deadlineChanged = state.tasks[idx].deadline !== deadline;
+                    state.tasks[idx] = {
+                        ...state.tasks[idx],
+                        title, category, priority, deadline, alerts, isTopPriority,
+                        subtasks: draftSubtasks,
+                        alerted: deadlineChanged ? {} : (state.tasks[idx].alerted || {}),
+                        latePenaltyApplied: deadlineChanged ? false : state.tasks[idx].latePenaltyApplied
+                    };
                 }
-                showToast('تم التعديل ✅', 'تم تحديث المهمة بنجاح.', 'indigo');
+                showToast('تم تعديل المهمة ✅', title, 'indigo');
             } else {
                 state.tasks.push({
                     id: 'task-' + Date.now(),
-                    title, category, priority, deadline, alerts, alerted: {},
+                    title, category, priority, deadline, alerts,
+                    alerted: {},
                     subtasks: draftSubtasks,
                     isTopPriority,
                     completed: false,
                     completedAt: null,
                     latePenaltyApplied: false
                 });
-                showToast('تمت الإضافة 📝', 'المهمة اتضافت وهنبهك حسب المراحل المختارة.', 'indigo');
+                showToast('تمت إضافة المهمة 📝', 'هنبعتلك إنذار صوتي قوي قبل الـ Deadline.', 'indigo');
             }
 
             persistState();
-            closeTaskModal();
+            window.closeTaskModal();
             renderTasks();
         };
 
-        window.togglePinTask = function(id) {
-            const target = state.tasks.find(t => t.id === id);
-            if (!target) return;
-            const willPin = !target.isTopPriority;
-            state.tasks.forEach(t => t.isTopPriority = false);
-            target.isTopPriority = willPin;
-            persistState();
-            renderTasks();
-        };
-
-        window.toggleTaskDone = function(id) {
-            const t = state.tasks.find(x => x.id === id);
-            if (!t) return;
-            t.completed = !t.completed;
-            if (t.completed) {
-                t.completedAt = Date.now();
-                const onTime = t.completedAt <= new Date(t.deadline).getTime();
-                const xpGain = onTime ? (t.isTopPriority ? 50 : 30) : 10;
-                addXP(xpGain);
-                fireAlert(`عاش! +${xpGain} XP 🎉`, onTime ? 'خلصت المهمة قبل الـ Deadline!' : 'مهمة مكتملة (بعد الميعاد).', 'emerald');
+        window.toggleTaskComplete = function(id) {
+            const task = state.tasks.find(t => t.id === id);
+            if (!task) return;
+            task.completed = !task.completed;
+            if (task.completed) {
+                task.completedAt = Date.now();
+                const onTime = task.completedAt <= new Date(task.deadline).getTime();
+                if (onTime) {
+                    const reward = task.isTopPriority ? 50 : 30;
+                    addXP(reward);
+                    showToast(`عاش! خلّصتها في ميعادها (+${reward} XP) ⚡`, task.title, 'emerald');
+                } else {
+                    addXP(10);
+                    showToast('تم إنهاء المهمة (+10 XP) ✅', 'المهم إنها خلصت! الجاية في ميعادها.', 'indigo');
+                }
             } else {
-                t.completedAt = null;
-                persistState();
+                task.completedAt = null;
             }
+            persistState();
             renderTasks();
+            checkAndUnlockBadges();
         };
 
         window.toggleSubtask = function(taskId, subId) {
-            const t = state.tasks.find(x => x.id === taskId);
-            if (!t) return;
-            const st = (t.subtasks || []).find(s => s.id === subId);
-            if (!st) return;
-            st.done = !st.done;
+            const task = state.tasks.find(t => t.id === taskId);
+            if (!task) return;
+            const sub = (task.subtasks || []).find(s => s.id === subId);
+            if (!sub) return;
+            sub.done = !sub.done;
+            persistState();
+            renderTasks();
+        };
+
+        window.pinTopPriority = function(id) {
+            state.tasks.forEach(t => {
+                t.isTopPriority = (t.id === id) ? !t.isTopPriority : false;
+            });
             persistState();
             renderTasks();
         };
@@ -1695,215 +2284,190 @@
             state.tasks = state.tasks.filter(t => t.id !== id);
             persistState();
             renderTasks();
+            showToast('تم حذف المهمة', 'اتشالت من قائمتك.', 'amber');
         };
 
-        window.setTaskFilter = function(f) {
-            taskFilter = f;
-            renderTasks();
-        };
-
-        function getUrgency(t) {
-            if (t.completed) return 'done';
-            const diff = new Date(t.deadline).getTime() - Date.now();
-            if (diff <= 0) return 'overdue';
-            if (diff < 3600000) return 'critical'; // < 1 hour
-            if (diff < 6 * 3600000) return 'soon'; // < 6 hours
-            return 'normal';
+        // ==========================================
+        // 7. GAMIFICATION (XP, LEVELS & 8 BADGES)
+        // ==========================================
+        function getLevelInfo(xp) {
+            const safeXP = Math.max(0, Number(xp) || 0);
+            const level = Math.floor(safeXP / 200) + 1;
+            const currentInLevel = safeXP % 200;
+            const nextNeed = 200 - currentInLevel;
+            let title = LEVEL_TITLES[0].title;
+            LEVEL_TITLES.forEach(lt => { if (level >= lt.min) title = lt.title; });
+            return { level, title, safeXP, currentInLevel, nextNeed, pct: Math.round((currentInLevel / 200) * 100) };
         }
 
-        function renderTaskCard(t, isPinnedSlot = false) {
-            const u = getUrgency(t);
-            const borderMap = {
-                done: 'border-slate-800 opacity-60',
-                normal: 'border-slate-800 hover:border-indigo-500/40',
-                soon: 'border-amber-500/50 bg-amber-500/5',
-                critical: 'border-rose-500/75 bg-rose-500/10',
-                overdue: 'border-rose-500 bg-rose-500/15'
-            };
-            const badgeMap = {
-                normal: 'bg-teal-500/15 text-teal-300',
-                soon: 'bg-amber-500/20 text-amber-300',
-                critical: 'bg-rose-500 text-white animate-pulse-slow',
-                overdue: 'bg-rose-600 text-white animate-pulse-slow'
-            };
-
-            const subs = t.subtasks || [];
-            const doneSubs = subs.filter(s => s.done).length;
-            const subPct = subs.length ? Math.round((doneSubs / subs.length) * 100) : 0;
-
-            return `
-                <div class="p-4 rounded-2xl border ${isPinnedSlot ? 'border-amber-400/70 bg-gradient-to-br from-amber-500/10 to-slate-900' : borderMap[u]} bg-slate-900/75 transition-all">
-                    ${isPinnedSlot ? `<div class="text-[11px] font-black text-amber-400 mb-2 flex items-center gap-1"><span>⭐</span> مهمة اليوم الأهم (Top Priority)</div>` : ''}
-                    <div class="flex items-start gap-3">
-                        <button onclick="toggleTaskDone('${t.id}')" class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition-all ${t.completed ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-600 hover:border-indigo-400'}">
-                            ${t.completed ? '✓' : ''}
-                        </button>
-                        <div class="flex-1 min-w-0">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <h4 class="text-sm sm:text-base font-extrabold break-words ${t.completed ? 'line-through text-slate-500' : 'text-slate-100'}">${escapeHTML(t.title)}</h4>
-                                ${!t.completed
-                                    ? `<span id="cd-${t.id}" class="text-[11px] font-black px-2.5 py-1 rounded-xl whitespace-nowrap ${badgeMap[u]}">${formatCountdown(t.deadline)}</span>`
-                                    : `<span class="text-[11px] font-black px-2.5 py-1 rounded-xl bg-emerald-500/15 text-emerald-400">مكتملة ✅</span>`
-                                }
-                            </div>
-
-                            <div class="flex flex-wrap items-center gap-2 mt-2 text-[11px] text-slate-400 font-bold">
-                                <span class="px-2 py-0.5 rounded-lg bg-slate-800 text-slate-300">${escapeHTML(t.category || 'شخصي')}</span>
-                                <span class="px-2 py-0.5 rounded-lg bg-slate-800 text-slate-300">الأولوية: ${escapeHTML(t.priority || 'متوسطة')}</span>
-                                <span>📅 ${new Date(t.deadline).toLocaleString('ar-EG', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
-                            </div>
-
-                            ${subs.length > 0 ? `
-                                <div class="mt-3 pt-3 border-t border-slate-800/80 space-y-2">
-                                    <div class="flex items-center justify-between text-[11px] font-bold">
-                                        <span class="text-slate-400">الخطوات الفرعية (${doneSubs}/${subs.length})</span>
-                                        <span class="text-indigo-400">${subPct}%</span>
-                                    </div>
-                                    <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                                        <div class="h-full bg-indigo-500 rounded-full transition-all duration-300" style="width: ${subPct}%"></div>
-                                    </div>
-                                    <div class="space-y-1.5 pt-1">
-                                        ${subs.map(s => `
-                                            <label class="flex items-center gap-2 text-xs cursor-pointer ${s.done ? 'line-through text-slate-500' : 'text-slate-300'}">
-                                                <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleSubtask('${t.id}','${s.id}')" class="accent-indigo-500 w-3.5 h-3.5">
-                                                <span>${escapeHTML(s.text)}</span>
-                                            </label>
-                                        `).join('')}
-                                    </div>
-                                </div>
-                            ` : ''}
-                        </div>
-
-                        <div class="flex flex-col sm:flex-row items-center gap-1 shrink-0">
-                            <button onclick="togglePinTask('${t.id}')" class="p-1.5 rounded-lg hover:bg-amber-500/15 ${t.isTopPriority ? 'text-amber-400' : 'text-slate-500'}" title="تثبيت كمهمة اليوم الأهم">⭐</button>
-                            <button onclick="openTaskModal('${t.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-400 hover:bg-indigo-500/10" title="تعديل">✏️</button>
-                            <button onclick="deleteTask('${t.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10" title="حذف">🗑️</button>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderTasks() {
-            const total = state.tasks.length;
-            const activeCnt = state.tasks.filter(t => !t.completed).length;
-            const completedCnt = state.tasks.filter(t => t.completed).length;
-            const overdueCnt = state.tasks.filter(t => !t.completed && getUrgency(t) === 'overdue').length;
-
-            document.getElementById('cnt-all').textContent = total;
-            document.getElementById('cnt-active').textContent = activeCnt;
-            document.getElementById('cnt-overdue').textContent = overdueCnt;
-            document.getElementById('cnt-completed').textContent = completedCnt;
-
-            document.querySelectorAll('.tfilter-btn').forEach(b => {
-                const active = b.dataset.tfilter === taskFilter;
-                b.className = active
-                    ? 'tfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all bg-indigo-500 text-white'
-                    : 'tfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800';
-            });
-
-            const urgentCount = state.tasks.filter(t => !t.completed && ['critical', 'overdue'].includes(getUrgency(t))).length;
-            ['nav-todo-badge', 'mnav-todo-badge'].forEach(id => {
-                const el = document.getElementById(id);
-                if (urgentCount > 0) { el.textContent = urgentCount; el.classList.remove('hidden'); }
-                else el.classList.add('hidden');
-            });
-
-            const pinned = state.tasks.find(t => t.isTopPriority && !t.completed);
-            const pinContainer = document.getElementById('top-priority-container');
-            if (pinned) {
-                pinContainer.classList.remove('hidden');
-                pinContainer.innerHTML = renderTaskCard(pinned, true);
-            } else {
-                pinContainer.classList.add('hidden');
-                pinContainer.innerHTML = '';
+        function addXP(delta) {
+            const oldLvl = getLevelInfo(state.gamification.xp).level;
+            state.gamification.xp = Math.max(0, (state.gamification.xp || 0) + delta);
+            const newInfo = getLevelInfo(state.gamification.xp);
+            updateHeaderXP();
+            if (newInfo.level > oldLvl) {
+                showToast(`🎉 ترقية للمستوى ${newInfo.level}!`, `لقبك الجديد: "${newInfo.title}" — كمل يا بطل!`, 'indigo');
             }
+        }
 
-            const q = (document.getElementById('todo-search')?.value || '').trim().toLowerCase();
-            const cat = document.getElementById('todo-cat-filter')?.value || 'all';
+        function updateHeaderXP() {
+            const info = getLevelInfo(state.gamification.xp);
+            const lvlEl = document.getElementById('header-level');
+            const xpEl = document.getElementById('header-xp');
+            if (lvlEl) lvlEl.textContent = `مستوى ${info.level}`;
+            if (xpEl) xpEl.textContent = `${info.safeXP} XP`;
+        }
 
-            let list = state.tasks.filter(t => {
-                if (pinned && t.id === pinned.id && taskFilter !== 'completed') return false;
-                if (cat !== 'all' && t.category !== cat) return false;
-                if (q && !t.title.toLowerCase().includes(q)) return false;
-                if (taskFilter === 'active') return !t.completed;
-                if (taskFilter === 'completed') return t.completed;
-                if (taskFilter === 'overdue') return !t.completed && getUrgency(t) === 'overdue';
-                return true;
+        function checkAndUnlockBadges() {
+            if (!state.gamification.badges) state.gamification.badges = {};
+            const bestDays = (state.sugar.bestStreakMs || 0) / 86400000;
+            const sosWins = (state.sugar.cravings || []).filter(c => c.survived).length;
+            const onTimeTasks = (state.tasks || []).filter(t => t.completed && t.completedAt && t.completedAt <= new Date(t.deadline).getTime());
+            const topOnTime = onTimeTasks.some(t => t.isTopPriority);
+
+            const checks = {
+                first_day: bestDays >= 1,
+                three_days: bestDays >= 3,
+                iron_week: bestDays >= 7,
+                sugar_month: bestDays >= 30,
+                craving_slayer: sosWins >= 2,
+                first_ontime: onTimeTasks.length >= 1,
+                task_machine: onTimeTasks.length >= 5,
+                priority_sniper: topOnTime
+            };
+
+            let unlockedNew = false;
+            BADGES_DEF.forEach(b => {
+                if (checks[b.id] && !state.gamification.badges[b.id]) {
+                    state.gamification.badges[b.id] = Date.now();
+                    unlockedNew = true;
+                    showToast(`🏅 وسام جديد: ${b.name}!`, b.desc, 'indigo');
+                }
             });
 
-            list.sort((a, b) => {
-                if (a.completed !== b.completed) return a.completed ? 1 : -1;
-                return new Date(a.deadline).getTime() - new Date(b.deadline).getTime();
-            });
+            if (unlockedNew) {
+                persistState();
+                if (currentView === 'achievements') renderAchievements();
+            }
+        }
 
-            const container = document.getElementById('tasks-list');
-            container.innerHTML = list.length === 0
-                ? `<div class="text-center py-10 rounded-2xl border border-dashed border-slate-800 text-slate-500 text-sm font-bold">مفيش مهام هنا دلوقتي ✨</div>`
-                : list.map(t => renderTaskCard(t, false)).join('');
+        function renderAchievements() {
+            const info = getLevelInfo(state.gamification.xp);
+            const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+            setTxt('ach-level-num', `المستوى ${info.level}`);
+            setTxt('ach-level-title', info.title);
+            setTxt('ach-total-xp', `${info.safeXP} XP`);
+            setTxt('ach-next-level-text', `باقي ${info.nextNeed} XP للمستوى ${info.level + 1}`);
+            const bar = document.getElementById('ach-xp-bar');
+            if (bar) bar.style.width = `${info.pct}%`;
+
+            const bestDays = Math.floor((state.sugar.bestStreakMs || 0) / 86400000);
+            const onTimeCount = (state.tasks || []).filter(t => t.completed && t.completedAt && t.completedAt <= new Date(t.deadline).getTime()).length;
+            const sosWins = (state.sugar.cravings || []).filter(c => c.survived).length;
+            const totalSaved = Math.floor(((Date.now() - (state.sugar.startTime || Date.now())) / 86400000) * (Number(state.sugar.dailyEgp) || 0));
+
+            setTxt('stat-best-streak', `${bestDays} يوم`);
+            setTxt('stat-ontime-tasks', onTimeCount);
+            setTxt('stat-sos-wins', sosWins);
+            setTxt('stat-total-saved', `${Math.max(0, totalSaved)} ج.م`);
+
+            const badgesMap = state.gamification.badges || {};
+            const unlockedCount = BADGES_DEF.filter(b => Boolean(badgesMap[b.id])).length;
+            setTxt('badges-count', `${unlockedCount} / ${BADGES_DEF.length}`);
+
+            const grid = document.getElementById('badges-grid');
+            if (!grid) return;
+            grid.innerHTML = BADGES_DEF.map(b => {
+                const unlocked = Boolean(badgesMap[b.id]);
+                return `
+                    <div class="p-3.5 rounded-2xl border text-center transition-all ${unlocked ? 'bg-amber-500/10 border-amber-500/40' : 'bg-slate-900/70 border-slate-800 opacity-50 grayscale'}">
+                        <div class="text-3xl mb-1.5">${b.icon}</div>
+                        <div class="text-xs font-black ${unlocked ? 'text-amber-300' : 'text-slate-400'}">${b.name}</div>
+                        <div class="text-[10px] text-slate-400 mt-1 leading-snug">${b.desc}</div>
+                    </div>
+                `;
+            }).join('');
         }
 
         // ==========================================
-        // 9. SETTINGS, BACKUP & LOCAL RESET
+        // 8. SETTINGS, BACKUP & LOCAL RESET
         // ==========================================
         function renderSettings() {
-            document.getElementById('set-daily-kcal').value = state.sugar.dailyKcal;
-            document.getElementById('set-daily-egp').value = state.sugar.dailyEgp;
-            document.getElementById('set-sound-toggle').checked = state.settings.soundEnabled;
-            document.getElementById('set-reminder-interval').value = String(state.sugar.reminderIntervalHours || 0);
+            const kcalEl = document.getElementById('set-daily-kcal');
+            const egpEl = document.getElementById('set-daily-egp');
+            const soundEl = document.getElementById('set-sound-toggle');
+            const remEl = document.getElementById('set-reminder-interval');
+            if (kcalEl) kcalEl.value = state.sugar.dailyKcal;
+            if (egpEl) egpEl.value = state.sugar.dailyEgp;
+            if (soundEl) soundEl.checked = state.settings.soundEnabled;
+            if (remEl) remEl.value = String(state.sugar.reminderIntervalHours || 0);
             updateNotifLabel();
             renderCustomTimes();
+            renderAlarmControlsUI();
+            updateAudioStatusUI();
         }
 
         window.saveSavingsSettings = function() {
-            state.sugar.dailyKcal = Math.max(0, Number(document.getElementById('set-daily-kcal').value) || 0);
-            state.sugar.dailyEgp = Math.max(0, Number(document.getElementById('set-daily-egp').value) || 0);
+            state.sugar.dailyKcal = Math.max(0, Number(document.getElementById('set-daily-kcal')?.value) || 0);
+            state.sugar.dailyEgp = Math.max(0, Number(document.getElementById('set-daily-egp')?.value) || 0);
             persistState();
             updateSugarLive();
+            showToast('تم حفظ إعدادات التوفير ✅', 'تم تحديث حساب السعرات والفلوس الموفرة.', 'emerald');
         };
 
         window.toggleSoundSetting = function() {
-            state.settings.soundEnabled = document.getElementById('set-sound-toggle').checked;
+            state.settings.soundEnabled = Boolean(document.getElementById('set-sound-toggle')?.checked);
             persistState();
-            if (state.settings.soundEnabled) playChime('normal');
+            if (state.settings.soundEnabled) {
+                window.unlockAudio(false);
+                playLoudBurst();
+            }
         };
 
         window.updateReminderInterval = function() {
-            state.sugar.reminderIntervalHours = Number(document.getElementById('set-reminder-interval').value) || 0;
+            state.sugar.reminderIntervalHours = Number(document.getElementById('set-reminder-interval')?.value) || 0;
             state.sugar.lastPeriodicReminder = Date.now();
             persistState();
             updateSugarLive();
+            showToast('تم تحديث التنبيه الدوري 🔔', state.sugar.reminderIntervalHours > 0 ? `هيشتغل كل ${state.sugar.reminderIntervalHours} ساعة.` : 'تم إيقاف التنبيه الدوري.', 'emerald');
         };
+
+        function renderCustomTimes() {
+            const box = document.getElementById('custom-times-list');
+            if (!box) return;
+            const times = state.sugar.customTimes || [];
+            if (times.length === 0) {
+                box.innerHTML = `<span class="text-xs text-slate-500">مفيش مواعيد يومية مضافة.</span>`;
+                return;
+            }
+            box.innerHTML = times.map(t => `
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold">
+                    ⏰ ${formatTime12h(t)}
+                    <button onclick="removeCustomTime('${t}')" class="text-rose-400 hover:text-rose-300 font-black">✕</button>
+                </span>
+            `).join('');
+        }
 
         window.addCustomTime = function() {
             const inp = document.getElementById('custom-time-input');
-            if (!inp.value) return;
-            if (!state.sugar.customTimes.includes(inp.value)) {
-                state.sugar.customTimes.push(inp.value);
+            const val = inp?.value;
+            if (!val) return;
+            if (!state.sugar.customTimes) state.sugar.customTimes = [];
+            if (!state.sugar.customTimes.includes(val)) {
+                state.sugar.customTimes.push(val);
                 state.sugar.customTimes.sort();
                 persistState();
                 renderCustomTimes();
+                showToast('تم إضافة الميعاد ⏰', `هنبهك كل يوم الساعة ${formatTime12h(val)} بصوت قوي.`, 'emerald');
             }
             inp.value = '';
         };
 
         window.removeCustomTime = function(t) {
-            state.sugar.customTimes = state.sugar.customTimes.filter(x => x !== t);
+            state.sugar.customTimes = (state.sugar.customTimes || []).filter(x => x !== t);
             persistState();
             renderCustomTimes();
         };
-
-        function renderCustomTimes() {
-            const el = document.getElementById('custom-times-list');
-            el.innerHTML = state.sugar.customTimes.length === 0
-                ? `<span class="text-xs text-slate-500">مفيش مواعيد مخصصة.</span>`
-                : state.sugar.customTimes.map(t => `
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-900 border border-slate-800 text-xs font-bold">
-                        ⏰ ${formatTime12h(t)}
-                        <button onclick="removeCustomTime('${t}')" class="text-slate-500 hover:text-rose-400 mr-1">✕</button>
-                    </span>
-                `).join('');
-        }
 
         window.exportJSON = function() {
             const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -1913,40 +2477,40 @@
             a.download = `sugar-guard-backup-${getTodayStr()}.json`;
             a.click();
             URL.revokeObjectURL(url);
-            showToast('تم التصدير 💾', 'تم تحميل ملف النسخة الاحتياطية على جهازك.', 'emerald');
+            showToast('تم تحميل النسخة الاحتياطية 💾', 'احتفظ بالملف في مكان آمن.', 'emerald');
         };
 
-        window.importJSON = function(e) {
-            const file = e.target.files?.[0];
+        window.importJSON = function(event) {
+            const file = event.target.files?.[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = (ev) => {
+            reader.onload = (e) => {
                 try {
-                    const parsed = JSON.parse(ev.target.result);
-                    if (!parsed || !parsed.sugar || !Array.isArray(parsed.tasks)) throw new Error('Invalid');
+                    const parsed = JSON.parse(e.target.result);
                     state = deepMerge(getDefaultState(), parsed);
                     persistState();
                     renderAll();
-                    showToast('تم الاستيراد بنجاح ✅', 'تم استرجاع كل بياناتك ومهامك.', 'emerald');
+                    showToast('تم استرجاع النسخة بنجاح ✅', 'كل بياناتك ومهامك رجعت مكانها.', 'emerald');
                 } catch (err) {
-                    showToast('ملف غير صالح ❌', 'تأكد إنك اخترت ملف نسخة احتياطية JSON صحيح.', 'rose');
+                    showToast('ملف غير صالح ⚠️', 'تأكد إنك مختار ملف JSON صح من التطبيق.', 'rose');
                 }
-                e.target.value = '';
+                event.target.value = '';
             };
             reader.readAsText(file);
         };
 
-        window.openResetModal = () => openModal('reset-modal');
+        window.openResetModal = function() { window.openModal('reset-modal'); };
+
         window.confirmLocalReset = function() {
             state = getDefaultState();
             persistState();
-            closeModal('reset-modal');
+            window.closeModal('reset-modal');
             renderAll();
-            showToast('تم إعادة الضبط', 'بدأنا من الصفر ببيانات جديدة.', 'amber');
+            showToast('تمت إعادة الضبط 🔄', 'بدأنا من الصفر ببيانات جديدة.', 'amber');
         };
 
         // ==========================================
-        // 10. BACKGROUND TICKER (EVERY 1 SECOND)
+        // 9. BACKGROUND TICKER (EVERY 1 SECOND)
         // ==========================================
         function tick() {
             updateSugarLive();
@@ -1955,7 +2519,7 @@
             let tasksChanged = false;
             let needRerenderTasks = false;
 
-            state.tasks.forEach(t => {
+            (state.tasks || []).forEach(t => {
                 if (t.completed) return;
                 const due = new Date(t.deadline).getTime();
                 const diff = due - now;
@@ -1967,20 +2531,20 @@
 
                 if (t.alerts?.d1 && diff <= 86400000 && diff > 3600000 && !t.alerted.d1) {
                     t.alerted.d1 = true; tasksChanged = true;
-                    fireAlert('تنبيه قبل يوم 📅', `باقي أقل من 24 ساعة على: "${t.title}"`, 'amber');
+                    fireAlert(`⏰ تذكير قبل يوم: ${t.title}`, 'باقي أقل من 24 ساعة على تسليم المهمة!', 'amber', { loudAlarm: true, badgeText: 'تذكير مهمة (قبل بيوم)' });
                 }
                 if (t.alerts?.h1 && diff <= 3600000 && diff > 900000 && !t.alerted.h1) {
                     t.alerted.h1 = true; tasksChanged = true;
-                    fireAlert('تنبيه قبل ساعة ⏰', `باقي أقل من ساعة على: "${t.title}"`, 'amber');
+                    fireAlert(`⏰ باقي ساعة على: ${t.title}`, 'شد حيلك! باقي أقل من ساعة على الـ Deadline.', 'amber', { loudAlarm: true, badgeText: 'تذكير مهمة (قبل ساعة)' });
                 }
                 if (t.alerts?.m15 && diff <= 900000 && diff > 0 && !t.alerted.m15) {
                     t.alerted.m15 = true; tasksChanged = true;
-                    fireAlert('باقي 15 دقيقة! 🔥', `ميعاد "${t.title}" قرب جداً!`, 'rose');
+                    fireAlert(`🔥 باقي 15 دقيقة: ${t.title}`, 'ميعاد المهمة قرب جداً! خلّصها دلوقتي.', 'rose', { loudAlarm: true, badgeText: 'تحذير Deadline (15 دقيقة)' });
                 }
                 if (diff <= 0) {
                     if (t.alerts?.m0 && !t.alerted.m0) {
                         t.alerted.m0 = true; tasksChanged = true; needRerenderTasks = true;
-                        fireAlert('انتهى الـ Deadline! 🚨', `فات ميعاد مهمة: "${t.title}"`, 'rose');
+                        fireAlert(`⏰ حان موعد المهمة: ${t.title}`, 'انتهى وقت الـ Deadline المحدد للمهمة!', 'rose', { loudAlarm: true, badgeText: '🚨 انتهى الـ Deadline' });
                     }
                     if (!t.latePenaltyApplied) {
                         t.latePenaltyApplied = true; tasksChanged = true; needRerenderTasks = true;
@@ -1993,6 +2557,16 @@
             if (tasksChanged) persistState();
             if (needRerenderTasks && currentView === 'todo') renderTasks();
 
+            // Check snoozed alarms
+            if (snoozedAlerts.length > 0) {
+                const dueSnoozes = snoozedAlerts.filter(s => now >= s.triggerAt);
+                if (dueSnoozes.length > 0) {
+                    snoozedAlerts = snoozedAlerts.filter(s => now < s.triggerAt);
+                    const next = dueSnoozes[0];
+                    fireAlert(next.title, next.body, next.tone, { loudAlarm: true, badgeText: next.badgeText });
+                }
+            }
+
             // Periodic & Custom Daily Sugar Reminders
             const d = new Date();
             const today = getTodayStr();
@@ -2004,46 +2578,99 @@
                     state.sugar.lastPeriodicReminder = now;
                     persistState();
                     const tip = SOS_TIPS[Math.floor(Math.random() * SOS_TIPS.length)];
-                    fireAlert('تذكير حارس السكريات 🛡️', tip, 'emerald');
+                    fireAlert('⚠️ تنبيه حارس السكريات!', tip, 'emerald', { loudAlarm: true, badgeText: '🛡️ تنبيه منع السكريات' });
                 }
             }
 
-            if (state.sugar.customTimes.includes(hhmm) && state.sugar.lastTriggered[hhmm] !== today) {
+            if ((state.sugar.customTimes || []).includes(hhmm) && state.sugar.lastTriggered?.[hhmm] !== today) {
+                if (!state.sugar.lastTriggered) state.sugar.lastTriggered = {};
                 state.sugar.lastTriggered[hhmm] = today;
                 persistState();
-                fireAlert(`تذكير ${formatTime12h(hhmm)} 🛡️`, 'خليك ثابت وبلاش سكريات دلوقتي!', 'emerald');
+                fireAlert(`⚠️ تنبيه حارس السكريات (${formatTime12h(hhmm)})!`, 'خليك ثابت وبلاش سكريات دلوقتي! اشرب مية وحافظ على السلسلة.', 'emerald', { loudAlarm: true, badgeText: '🛡️ ميعاد تنبيه السكر' });
             }
 
             // Proactive 30 mins before Peak Weakness Hour
             const peakH = getPeakCravingHour();
             if (peakH !== null) {
                 const preH = (peakH + 23) % 24;
-                if (d.getHours() === preH && d.getMinutes() === 30 && state.sugar.proactiveTriggered[today] !== true) {
+                if (d.getHours() === preH && d.getMinutes() === 30 && state.sugar.proactiveTriggered?.[today] !== true) {
+                    if (!state.sugar.proactiveTriggered) state.sugar.proactiveTriggered = {};
                     state.sugar.proactiveTriggered[today] = true;
                     persistState();
-                    fireAlert('تنبيه استباقي لأوقات الضعف ⚠️', `قربت الساعة ${formatHour12(peakH)}. جهّز كوباية مية أو مشروب سادة دلوقتي!`, 'amber');
+                    fireAlert('⚠️ تنبيه استباقي لأوقات الضعف!', `قربت الساعة ${formatHour12(peakH)}. جهّز كوباية مية أو مشروب سادة دلوقتي!`, 'amber', { loudAlarm: true, badgeText: '🧠 حماية استباقية' });
                 }
             }
         }
 
         // ==========================================
-        // 11. UTILITIES & INITIALIZATION
+        // 10. NAVIGATION, MODALS & DATE HELPERS
         // ==========================================
-        function getTodayStr() { return toDateStr(new Date()); }
-        function toDateStr(d) {
-            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        window.switchView = function(view) {
+            currentView = view;
+            document.querySelectorAll('.view-section').forEach(sec => {
+                sec.classList.toggle('hidden', sec.id !== `view-${view}`);
+            });
+
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                const active = tab.dataset.nav === view;
+                tab.className = active
+                    ? 'nav-tab flex-1 py-2 px-4 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2 transition-all bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                    : 'nav-tab flex-1 py-2 px-4 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2 transition-all text-slate-400 hover:text-slate-200 hover:bg-slate-800/50';
+            });
+
+            document.querySelectorAll('.mnav-btn').forEach(btn => {
+                const active = btn.dataset.mnav === view;
+                btn.className = active
+                    ? 'mnav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl transition-all bg-emerald-500/20 text-emerald-300'
+                    : 'mnav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl transition-all text-slate-400';
+            });
+
+            if (view === 'achievements') renderAchievements();
+        };
+
+        window.openModal = function(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        };
+
+        window.closeModal = function(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        };
+
+        function toDateStr(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const day = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
         }
-        function toLocalDatetimeInput(date) {
-            const offset = date.getTimezoneOffset() * 60000;
-            return new Date(date.getTime() - offset).toISOString().slice(0, 16);
+
+        function getTodayStr() {
+            return toDateStr(new Date());
         }
+
+        function toLocalDatetimeInput(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const day = String(dateObj.getDate()).padStart(2, '0');
+            const hh = String(dateObj.getHours()).padStart(2, '0');
+            const mm = String(dateObj.getMinutes()).padStart(2, '0');
+            return `${y}-${m}-${day}T${hh}:${mm}`;
+        }
+
         function formatTime12h(t24) {
             const [h, m] = t24.split(':').map(Number);
             return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h >= 12 ? 'م' : 'ص'}`;
         }
+
         function formatHour12(h) {
             return `${h % 12 || 12}:00 ${h >= 12 ? 'مساءً' : 'صباحاً'}`;
         }
+
         function formatCountdown(deadlineStr) {
             const diff = new Date(deadlineStr).getTime() - Date.now();
             const overdue = diff <= 0;
@@ -2055,9 +2682,11 @@
             const str = `${d > 0 ? String(d).padStart(2, '0') + 'ي ' : ''}${String(h).padStart(2, '0')}س ${String(m).padStart(2, '0')}د ${String(s).padStart(2, '0')}ث`;
             return overdue ? `متأخرة منذ ${str}` : `باقي ${str}`;
         }
+
         function escapeHTML(str) {
             return String(str).replace(/[&<>'"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c]));
         }
+
         function deepMerge(target, source) {
             const out = { ...target };
             for (const key of Object.keys(source || {})) {
@@ -2077,15 +2706,33 @@
             renderCravingsTracker();
             renderTasks();
             renderSettings();
+            renderAlarmControlsUI();
+            updateAudioStatusUI();
             if (currentView === 'achievements') renderAchievements();
         }
 
-        window.addEventListener('load', () => {
+        // Initialize app immediately on load (works whether DOMContentLoaded fired or not)
+        function initApp() {
             state = loadLocalForAccount(null);
-            switchView('sugar');
+            window.switchView('sugar');
             renderAll();
             setInterval(tick, 1000);
-        });
+        }
+
+        if (document.readyState === 'loading') {
+            window.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+
+    <!-- Service Worker Registration for PWA/APK -->
+    <script>
+        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
     </script>
 </body>
 </html>
