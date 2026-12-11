@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sugar-guard-v2';
+const CACHE_NAME = 'sugar-guard-v3';
 const ASSETS = [
   './',
   './index.html',
